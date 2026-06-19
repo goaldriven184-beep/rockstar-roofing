@@ -1,0 +1,3953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rockstar Roofing — South Florida Roofing Experts | Dade, Broward & Palm Beach</title>
+  <meta name="description" content="Rockstar Roofing — 24 years of combined experience serving Dade, Broward & Palm Beach. Residential & commercial roofing, repairs, inspections & maintenance. Free estimates · Financing available. Call (954) 559-1847.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #fff; }
+    img { max-width: 100%; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     1. PROMO BANNER
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rs-banner *, .rs-banner *::before, .rs-banner *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  .rs-banner {
+    width: 100%;
+    background: #4a90c4;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    z-index: 10000;
+    overflow: hidden;
+  }
+
+  /* Subtle shimmer sweep */
+  .rs-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    animation: rs-shimmer 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes rs-shimmer {
+    0%   { left: -60%; }
+    100% { left: 130%; }
+  }
+
+  .rs-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 9px clamp(16px, 4vw, 48px);
+    position: relative;
+    z-index: 1;
+    min-height: 40px;
+  }
+
+  /* Leaf icon */
+  .rs-banner-icon {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  /* Main text */
+  .rs-banner-text {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.95);
+    letter-spacing: 0.01em;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .rs-banner-text strong {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Pill CTA */
+  .rs-banner-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff;
+    color: #4a90c4;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.16s, color 0.16s;
+  }
+  .rs-banner-cta:hover {
+    background: rgba(255,255,255,0.88);
+  }
+
+  /* Divider dot */
+  .rs-banner-sep {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    flex-shrink: 0;
+  }
+
+  /* Close button */
+  .rs-banner-close {
+    position: absolute;
+    right: clamp(12px, 3vw, 32px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.15s, background 0.15s;
+    line-height: 1;
+    font-size: 1rem;
+  }
+  .rs-banner-close:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* Collapsed state */
+  .rs-banner.rs-banner-hidden {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .rs-banner-sep { display: none; }
+    .rs-banner-inner { gap: 10px; padding-right: 44px; }
+    .rs-banner-text { font-size: 0.74rem; text-align: left; }
+    .rs-banner-cta { font-size: 0.7rem; padding: 5px 12px; }
+  }
+</style>
+
+<div class="rs-banner" id="rs-banner" role="banner" aria-label="Promotional banner">
+  <div class="rs-banner-inner">
+
+    <span class="rs-banner-icon" aria-hidden="true">🌿</span>
+
+    <p class="rs-banner-text">
+      <strong>Spring Roof Special:</strong> Free inspection + 10% off any repair booked before May 31st.
+    </p>
+
+    <span class="rs-banner-sep" aria-hidden="true"></span>
+
+    <a href="#contact" class="rs-banner-cta">
+      Claim Offer
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 5h8M5.5 1.5L9 5l-3.5 3.5"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <button class="rs-banner-close" id="rs-banner-close" aria-label="Dismiss banner">✕</button>
+</div>
+
+<script>
+(function() {
+  var banner = document.getElementById('rs-banner');
+  var close  = document.getElementById('rs-banner-close');
+
+  // Respect dismissed state across page loads
+  if (sessionStorage.getItem('rs-banner-dismissed') === '1') {
+    banner.classList.add('rs-banner-hidden');
+  }
+
+  close.addEventListener('click', function() {
+    banner.style.transition = 'max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease';
+    banner.style.maxHeight  = banner.offsetHeight + 'px';
+    banner.style.overflow   = 'hidden';
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        banner.style.maxHeight = '0';
+        banner.style.opacity   = '0';
+        banner.style.padding   = '0';
+      });
+    });
+    setTimeout(function() {
+      banner.classList.add('rs-banner-hidden');
+      sessionStorage.setItem('rs-banner-dismissed', '1');
+    }, 320);
+  });
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     2. NAVIGATION
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  :root {
+    --rs-blue: #4a90c4;
+    --rs-blue-dk: #3a7db0;
+    --rs-nav-h: 68px;
+    --rs-text: #171a20;
+    --rs-muted: #5c5e62;
+    --rs-border: #e8e8e8;
+  }
+
+  .rs-nav *, .rs-nav *::before, .rs-nav *::after,
+  .rs-drop *, .rs-drop *::before, .rs-drop *::after,
+  .rs-mob-menu *, .rs-mob-menu *::before, .rs-mob-menu *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  /* ── NAV BAR ─────────────────────────────────── */
+  .rs-nav {
+    width: 100%;
+    height: var(--rs-nav-h);
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rs-border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(16px, 4vw, 48px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    z-index: 9999;
+    overflow: visible;
+  }
+
+  /* ── LOGO ────────────────────────────────────── */
+  .rs-logo-wrap {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    margin-top: -18px;
+  }
+  .rs-logo-wrap img {
+    height: 84px;
+    width: auto;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  .rs-logo-wrap:hover img { transform: scale(1.03); }
+
+  /* ── CENTER NAV ──────────────────────────────── */
+  .rs-nav-center {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .rs-nav-item { position: static; }
+
+  .rs-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: var(--rs-nav-h);
+    padding: 0 16px;
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: var(--rs-text);
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s;
+    text-decoration: none;
+  }
+  .rs-nav-btn:hover { color: var(--rs-blue); }
+  .rs-nav-btn svg {
+    width: 10px; height: 10px;
+    color: var(--rs-muted);
+    transition: transform 0.22s ease;
+    flex-shrink: 0;
+  }
+  .rs-nav-item.rs-open .rs-nav-btn svg { transform: rotate(180deg); }
+  .rs-nav-item.rs-open .rs-nav-btn { color: var(--rs-blue); }
+
+  /* ── RIGHT CTA ───────────────────────────────── */
+  .rs-nav-right {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rs-btn-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 20px;
+    background: var(--rs-blue);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.81rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.16s;
+  }
+  .rs-btn-call:hover { background: var(--rs-blue-dk); }
+  .rs-btn-call svg { width: 13px; height: 13px; }
+
+  /* ── DROPDOWNS ───────────────────────────────── */
+  .rs-drop {
+    position: fixed;
+    left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--rs-border);
+    border-bottom: 1px solid var(--rs-border);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.10);
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .rs-drop.rs-drop-open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+  }
+
+  .rs-drop-inner { max-width: 1280px; margin: 0 auto; width: 100%; }
+  .rs-drop-inner.roof     { padding: 28px clamp(24px, 5vw, 72px) 24px; }
+  .rs-drop-inner.services { padding: 28px clamp(24px, 5vw, 72px) 24px; }
+
+  .rs-view-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--rs-blue);
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .rs-view-more:hover { gap: 10px; }
+  .rs-view-more svg { width: 13px; height: 13px; }
+
+  .rs-svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 48px;
+  }
+
+  .rs-svc-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    font-size: 0.86rem;
+    font-weight: 400;
+    color: var(--rs-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rs-border);
+    transition: color 0.15s, padding-left 0.18s;
+    font-family: inherit;
+  }
+  .rs-svc-link:hover { color: var(--rs-blue); padding-left: 4px; }
+
+  .rs-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--rs-blue);
+    flex-shrink: 0;
+    opacity: 0.5;
+    transition: opacity 0.15s;
+  }
+  .rs-svc-link:hover .rs-dot { opacity: 1; }
+
+  /* ── BACKDROP ────────────────────────────────── */
+  .rs-backdrop {
+    position: fixed; inset: 0;
+    z-index: 9995; display: none;
+    background: rgba(0,0,0,0.22);
+  }
+  .rs-backdrop.rs-show { display: block; }
+
+  /* ── HAMBURGER ───────────────────────────────── */
+  .rs-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .rs-burger:hover { background: #f0f0f0; }
+  .rs-burger span {
+    display: block;
+    width: 22px; height: 1.5px;
+    background: var(--rs-text);
+    border-radius: 2px;
+    transition: transform 0.22s, opacity 0.22s;
+  }
+  .rs-burger.rs-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .rs-burger.rs-open span:nth-child(2) { opacity: 0; }
+  .rs-burger.rs-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ── MOBILE DRAWER ───────────────────────────── */
+  .rs-mob-menu {
+    position: fixed;
+    top: 0; bottom: 0; right: 0;
+    width: min(360px, 100vw);
+    background: #fff;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.12);
+  }
+  .rs-mob-menu.rs-open { transform: translateX(0); }
+
+  /* Header */
+  .rs-mob-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    height: var(--rs-nav-h);
+    border-bottom: 1px solid var(--rs-border);
+    flex-shrink: 0;
+  }
+  .rs-mob-header-logo { height: 48px; width: auto; display: block; }
+
+  .rs-mob-close {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px;
+    background: #f5f5f5; border: none; cursor: pointer;
+    border-radius: 50%; padding: 0; transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .rs-mob-close:hover { background: #e8e8e8; }
+  .rs-mob-close svg { width: 14px; height: 14px; color: var(--rs-text); }
+
+  /* Section label */
+  .rs-mob-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rs-muted);
+    padding: 20px 18px 8px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  /* Links */
+  .rs-mob-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--rs-text);
+    text-decoration: none;
+    border-bottom: 1px solid #f2f2f2;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.12s, color 0.12s;
+    line-height: 1;
+  }
+  .rs-mob-link:hover { background: #f7f8fa; color: var(--rs-blue); }
+  .rs-mob-link:last-of-type { border-bottom: none; }
+  .rs-mob-link .rs-dot { opacity: 0.35; flex-shrink: 0; }
+  .rs-mob-link:hover .rs-dot { opacity: 1; }
+
+  .rs-mob-link-accent {
+    color: var(--rs-blue);
+    font-weight: 500;
+    font-size: 0.82rem;
+  }
+
+  /* Divider */
+  .rs-mob-divider {
+    height: 1px;
+    background: var(--rs-border);
+    margin: 8px 0;
+    flex-shrink: 0;
+  }
+
+  /* CTA at bottom */
+  .rs-mob-cta-wrap {
+    padding: 20px 18px 28px;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+  .rs-mob-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 50px;
+    background: var(--rs-blue);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.16s;
+  }
+  .rs-mob-cta:hover { background: var(--rs-blue-dk); }
+  .rs-mob-cta svg { width: 15px; height: 15px; }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 860px) {
+    .rs-nav-center { display: none; }
+    .rs-burger { display: flex; }
+    .rs-drop { display: none !important; }
+  }
+  @media (min-width: 861px) {
+    .rs-mob-menu { display: none !important; }
+  }
+</style>
+
+<!-- Backdrop -->
+<div class="rs-backdrop" id="rs-backdrop"></div>
+
+<!-- Dropdowns (desktop) -->
+<div class="rs-drop" id="rs-drop-roof" role="region" aria-label="Roof types">
+  <div class="rs-drop-inner roof">
+    <div class="rs-svc-grid">
+      <a href="#roof-types" class="rs-svc-link"><span class="rs-dot"></span>Tile</a>
+      <a href="#roof-types" class="rs-svc-link"><span class="rs-dot"></span>Shingle</a>
+      <a href="#roof-types" class="rs-svc-link"><span class="rs-dot"></span>Metal</a>
+    </div>
+  </div>
+</div>
+
+<div class="rs-drop" id="rs-drop-services" role="region" aria-label="Services">
+  <div class="rs-drop-inner services">
+    <div class="rs-svc-grid">
+      <a href="#services" class="rs-svc-link"><span class="rs-dot"></span>Residential Roofing</a>
+      <a href="#services" class="rs-svc-link"><span class="rs-dot"></span>Commercial Roofing</a>
+      <a href="#services" class="rs-svc-link"><span class="rs-dot"></span>Roof Replacement</a>
+      <a href="#services" class="rs-svc-link"><span class="rs-dot"></span>Roof Repairs</a>
+      <a href="#services" class="rs-svc-link"><span class="rs-dot"></span>Roof Inspection</a>
+      <a href="#services" class="rs-svc-link"><span class="rs-dot"></span>Maintenance Plans</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV BAR -->
+<nav class="rs-nav" role="navigation" aria-label="Main navigation">
+  <a href="https://rockstarfl.com" class="rs-logo-wrap" aria-label="Rockstar Roofing — Go to homepage">
+    <img src="https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/65e897b18d3ac71900b55aa0.png" alt="Rockstar Roofing">
+  </a>
+
+  <div class="rs-nav-center">
+    <div class="rs-nav-item" id="rs-item-roof">
+      <button class="rs-nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="rs-drop-roof">
+        Roof Types
+        <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <div class="rs-nav-item" id="rs-item-services">
+      <button class="rs-nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="rs-drop-services">
+        Services
+        <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+      </button>
+    </div>
+    <a href="#" class="rs-nav-btn rs-to-top">About Us</a>
+    <a href="#contact" class="rs-nav-btn">Contact Us</a>
+  </div>
+
+  <div class="rs-nav-right">
+    <a href="tel:+19545591847" class="rs-btn-call">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/></svg>
+      Call Us
+    </a>
+    <button class="rs-burger" id="rs-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile drawer — slides in from right, max 360px wide -->
+<div class="rs-mob-menu" id="rs-mob-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+
+  <div class="rs-mob-header">
+    <a href="https://rockstarfl.com" aria-label="Rockstar Roofing homepage">
+      <img src="https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/65e897b18d3ac71900b55aa0.png" alt="Rockstar Roofing" class="rs-mob-header-logo">
+    </a>
+    <button class="rs-mob-close" id="rs-mob-close" aria-label="Close menu">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 1l12 12M13 1L1 13"/>
+      </svg>
+    </button>
+  </div>
+
+  <p class="rs-mob-label">Roof Types</p>
+  <a href="#roof-types" class="rs-mob-link"><span class="rs-dot"></span>Tile</a>
+  <a href="#roof-types" class="rs-mob-link"><span class="rs-dot"></span>Shingle</a>
+  <a href="#roof-types" class="rs-mob-link"><span class="rs-dot"></span>Metal</a>
+
+  <div class="rs-mob-divider"></div>
+
+  <p class="rs-mob-label">Services</p>
+  <a href="#services" class="rs-mob-link"><span class="rs-dot"></span>Residential Roofing</a>
+  <a href="#services" class="rs-mob-link"><span class="rs-dot"></span>Commercial Roofing</a>
+  <a href="#services" class="rs-mob-link"><span class="rs-dot"></span>Roof Replacement</a>
+  <a href="#services" class="rs-mob-link"><span class="rs-dot"></span>Roof Repairs</a>
+  <a href="#services" class="rs-mob-link"><span class="rs-dot"></span>Roof Inspection</a>
+  <a href="#services" class="rs-mob-link"><span class="rs-dot"></span>Maintenance Plans</a>
+
+  <div class="rs-mob-divider"></div>
+
+  <p class="rs-mob-label">More</p>
+  <a href="#"        class="rs-mob-link rs-to-top"><span class="rs-dot"></span>About Us</a>
+  <a href="#contact" class="rs-mob-link"><span class="rs-dot"></span>Contact Us</a>
+
+  <div class="rs-mob-cta-wrap">
+    <a href="tel:+19545591847" class="rs-mob-cta">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/>
+      </svg>
+      Call (954) 559-1847
+    </a>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var nav      = document.querySelector('.rs-nav');
+  var backdrop = document.getElementById('rs-backdrop');
+  var burger   = document.getElementById('rs-burger');
+  var mobMenu  = document.getElementById('rs-mob-menu');
+  var mobClose = document.getElementById('rs-mob-close');
+
+  var map = [
+    { item: document.getElementById('rs-item-roof'),     drop: document.getElementById('rs-drop-roof') },
+    { item: document.getElementById('rs-item-services'), drop: document.getElementById('rs-drop-services') }
+  ];
+
+  function positionDrops() {
+    var bottom = nav.getBoundingClientRect().bottom;
+    map.forEach(function(m) { m.drop.style.top = bottom + 'px'; });
+  }
+  positionDrops();
+  window.addEventListener('scroll', positionDrops, { passive: true });
+  window.addEventListener('resize', positionDrops, { passive: true });
+
+  function closeAll() {
+    map.forEach(function(m) {
+      m.item.classList.remove('rs-open');
+      m.item.querySelector('.rs-nav-btn').setAttribute('aria-expanded', 'false');
+      m.drop.classList.remove('rs-drop-open');
+    });
+    backdrop.classList.remove('rs-show');
+  }
+
+  function closeMob() {
+    mobMenu.classList.remove('rs-open');
+    burger.classList.remove('rs-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+    backdrop.classList.remove('rs-show');
+    document.body.style.overflow = '';
+  }
+
+  map.forEach(function(m) {
+    m.item.querySelector('.rs-nav-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      var wasOpen = m.item.classList.contains('rs-open');
+      closeAll();
+      if (!wasOpen) {
+        positionDrops();
+        m.item.classList.add('rs-open');
+        m.item.querySelector('.rs-nav-btn').setAttribute('aria-expanded', 'true');
+        m.drop.classList.add('rs-drop-open');
+        backdrop.classList.add('rs-show');
+      }
+    });
+  });
+
+  backdrop.addEventListener('click', function() { closeAll(); closeMob(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeAll(); closeMob(); } });
+
+  // About Us → smooth scroll to top of page (hero video)
+  document.querySelectorAll('.rs-to-top').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      closeAll();
+      closeMob();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  burger.addEventListener('click', function() {
+    var open = mobMenu.classList.toggle('rs-open');
+    burger.classList.toggle('rs-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    backdrop.classList.toggle('rs-show', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) closeAll();
+  });
+
+  mobClose.addEventListener('click', closeMob);
+  mobMenu.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      if (!a.href.startsWith('tel:') && !a.href.includes('rockstarfl.com') && !a.classList.contains('rs-to-top')) closeMob();
+    });
+  });
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     3. HERO
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .hero-section *, .hero-section *::before, .hero-section *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .hero-section {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    --hero-h: 600px;
+  }
+  @media (max-width: 640px) { .hero-section { --hero-h: 500px; } }
+
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: var(--hero-h);
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* ── VIDEO BACKGROUND ───────────────────────── */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+  }
+
+  /* ── OVERLAY ────────────────────────────────── */
+  .hero .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  /* ── CONTENT ────────────────────────────────── */
+  .hero-content {
+    position: absolute;
+    top: 12%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 clamp(20px, 6vw, 100px);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    margin-bottom: 12px;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12em;
+    flex-wrap: wrap;
+  }
+
+  /* ── FLIP WORD ──────────────────────────────── */
+  .flip-wrap {
+    display: inline-block;
+    position: relative;
+    height: 1.2em;
+    overflow: visible;
+    vertical-align: middle;
+    min-width: 4ch;
+  }
+
+  .flip-word {
+    display: block;
+    position: absolute;
+    top: 0; left: 0;
+    white-space: nowrap;
+    transform-origin: top center;
+    backface-visibility: hidden;
+    opacity: 0;
+    transform: rotateX(90deg);
+    transition: none;
+  }
+
+  .flip-word.flip-active {
+    opacity: 1;
+    transform: rotateX(0deg);
+    transition: transform 0.38s cubic-bezier(0.23,1,0.32,1), opacity 0.18s ease;
+  }
+
+  .flip-word.flip-exit {
+    opacity: 0;
+    transform: rotateX(-90deg);
+    transition: transform 0.32s cubic-bezier(0.55,0,1,0.45), opacity 0.18s ease 0.14s;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    font-weight: 400;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.65;
+    max-width: 560px;
+    margin-bottom: 28px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.25);
+  }
+
+  /* ── BUTTONS ────────────────────────────────── */
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 196px;
+    height: 44px;
+    padding: 0 28px;
+    border-radius: 4px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.16s, opacity 0.16s;
+  }
+
+  .hero .btn-primary { background: #4a90c4; color: #fff; }
+  .hero .btn-primary:hover { background: #3a7db0; }
+
+  .hero .btn-secondary { background: rgba(255,255,255,0.9); color: #171a20; }
+  .hero .btn-secondary:hover { background: #fff; }
+
+  /* ── INFO DRAWER ────────────────────────────── */
+  .hero-drawer {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: min(380px, 88vw);
+    z-index: 20;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 8px 0 40px rgba(0,0,0,0.18);
+    transform: translateX(-100%);
+    transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .hero-drawer.open { transform: translateX(0); }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid #e8e8e8;
+    flex-shrink: 0;
+  }
+
+  .drawer-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.015em;
+  }
+
+  .drawer-close {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #5c5e62;
+    line-height: 1;
+    padding: 0;
+    transition: background 0.15s;
+  }
+  .drawer-close:hover { background: #ebebeb; }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .drawer-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .drawer-stat {
+    background: #f7f8fa;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .drawer-stat-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4a90c4;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .drawer-stat-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #5c5e62;
+    letter-spacing: 0.02em;
+  }
+
+  .drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .drawer-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .drawer-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: #eaf3fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .drawer-item-text strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #171a20;
+    margin-bottom: 2px;
+  }
+
+  .drawer-item-text span {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: #5c5e62;
+    line-height: 1.45;
+  }
+
+  .drawer-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    background: #4a90c4;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    gap: 8px;
+    transition: background 0.16s;
+    flex-shrink: 0;
+  }
+  .drawer-cta:hover { background: #3a7db0; }
+
+  .drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 19;
+    background: transparent;
+    pointer-events: none;
+  }
+  .hero-drawer.open ~ .drawer-backdrop { pointer-events: all; }
+
+  /* ── BOTTOM BAR ─────────────────────────────── */
+  .hero-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    z-index: 10;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(16px, 4vw, 40px);
+  }
+
+  .hero-bar .dots {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Pause button only (no slide arrows needed for single video) */
+  .pause-btn {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.85);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.16s;
+  }
+  .pause-btn:hover { background: #fff; }
+  .pause-btn svg { width: 11px; height: 11px; color: #171a20; }
+
+  .hero-bar .bar-left, .hero-bar .bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── MOBILE ─────────────────────────────────── */
+  @media (max-width: 640px) {
+    .hero-content { top: 8%; }
+    .hero h1 {
+      font-size: 1.7rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.08em;
+    }
+    .flip-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-sub { font-size: 0.8rem; margin-bottom: 22px; }
+    .hero-btns { flex-direction: column; align-items: center; width: 100%; gap: 10px; }
+    .hero .btn { width: 100%; max-width: 310px; min-width: 0; height: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-word, .flip-word.flip-active, .flip-word.flip-exit { transition: none; }
+  }
+</style>
+
+<div class="hero-section">
+<section class="hero" aria-label="Rockstar Roofing hero">
+
+  <!-- Video Background -->
+  <video
+    class="hero-video"
+    id="heroBgVideo"
+    src="https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/69d01ef94e5df422becc7780.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    aria-hidden="true"
+  ></video>
+
+  <!-- Light overlay -->
+  <div class="overlay" aria-hidden="true"></div>
+
+  <!-- Centered top content -->
+  <div class="hero-content">
+    <h1>
+      #Roofing Made
+      <span class="flip-wrap" id="flipWrap" aria-live="polite">
+        <span class="flip-word flip-active" id="fw-0">Easy</span>
+        <span class="flip-word"             id="fw-1">Fast</span>
+        <span class="flip-word"             id="fw-2">Right</span>
+        <span class="flip-word"             id="fw-3">Fun</span>
+      </span>
+    </h1>
+    <p class="hero-sub">We are roofers who love what we do and guarantee you peace of mind through high quality, reliable and logistically expedited roofing services. We operate in Dade-Broward-Palm Beach areas with 24 years of combined roof experience.</p>
+    <div class="hero-btns">
+      <a href="tel:+19545591847" class="btn btn-primary">Get a Quote</a>
+      <button class="btn btn-secondary" id="openDrawer">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Info Drawer -->
+  <div class="hero-drawer" id="heroDrawer" aria-label="About Rockstar Roofing">
+    <div class="drawer-header">
+      <span class="drawer-title">About Rockstar Roofing</span>
+      <button class="drawer-close" id="closeDrawer" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-stats">
+        <div class="drawer-stat">
+          <div class="drawer-stat-num">24</div>
+          <div class="drawer-stat-label">Years of combined experience</div>
+        </div>
+        <div class="drawer-stat">
+          <div class="drawer-stat-num">★ 5.0</div>
+          <div class="drawer-stat-label">Google rating · 663 reviews</div>
+        </div>
+        <div class="drawer-stat">
+          <div class="drawer-stat-num">500+</div>
+          <div class="drawer-stat-label">Projects completed</div>
+        </div>
+        <div class="drawer-stat">
+          <div class="drawer-stat-num">3</div>
+          <div class="drawer-stat-label">Counties served: Dade, Broward, Palm Beach</div>
+        </div>
+      </div>
+
+      <div class="drawer-list">
+        <div class="drawer-item">
+          <div class="drawer-icon">🏠</div>
+          <div class="drawer-item-text">
+            <strong>Residential &amp; Commercial</strong>
+            <span>From single-family homes to large commercial buildings — we do it all with the same standard of excellence.</span>
+          </div>
+        </div>
+        <div class="drawer-item">
+          <div class="drawer-icon">🛡️</div>
+          <div class="drawer-item-text">
+            <strong>Licensed &amp; Fully Insured</strong>
+            <span>State-certified roofing contractor. CCC1333039 · CGC1530151. Your investment is protected.</span>
+          </div>
+        </div>
+        <div class="drawer-item">
+          <div class="drawer-icon">⚡</div>
+          <div class="drawer-item-text">
+            <strong>Fast &amp; Reliable</strong>
+            <span>Most replacements completed in 1–3 days. 24-hour response for storm emergencies.</span>
+          </div>
+        </div>
+        <div class="drawer-item">
+          <div class="drawer-icon">💰</div>
+          <div class="drawer-item-text">
+            <strong>Free Estimates · Financing Available</strong>
+            <span>No obligation quotes. 0% financing options available — we work with your budget.</span>
+          </div>
+        </div>
+        <div class="drawer-item">
+          <div class="drawer-icon">📍</div>
+          <div class="drawer-item-text">
+            <strong>Pembroke Pines, FL</strong>
+            <span>13791 NW 19 CT · Mon–Fri 8am–6pm · (954) 559-1847</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="tel:+19545591847" class="drawer-cta">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/></svg>
+        Call Now · (954) 559-1847
+      </a>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Bottom bar — video pause control only -->
+  <div class="hero-bar">
+    <div class="bar-left"></div>
+    <div class="dots"></div>
+    <div class="bar-right">
+      <button class="pause-btn" id="pauseBtn" aria-label="Pause video">
+        <svg id="iconPause" viewBox="0 0 12 12" fill="currentColor">
+          <rect x="1"   y="1" width="3.5" height="10" rx="0.8"/>
+          <rect x="7.5" y="1" width="3.5" height="10" rx="0.8"/>
+        </svg>
+        <svg id="iconPlay" viewBox="0 0 12 12" fill="currentColor" style="display:none">
+          <path d="M2 1l9 5-9 5V1z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<script>
+  // ── VIDEO PAUSE/PLAY ─────────────────────────────
+  var video     = document.getElementById('heroBgVideo');
+  var pauseBtn  = document.getElementById('pauseBtn');
+  var iconPause = document.getElementById('iconPause');
+  var iconPlay  = document.getElementById('iconPlay');
+  var paused    = false;
+
+  pauseBtn.addEventListener('click', function() {
+    paused = !paused;
+    if (paused) {
+      video.pause();
+      iconPause.style.display = 'none';
+      iconPlay.style.display  = '';
+      pauseBtn.setAttribute('aria-label', 'Play video');
+    } else {
+      video.play();
+      iconPause.style.display = '';
+      iconPlay.style.display  = 'none';
+      pauseBtn.setAttribute('aria-label', 'Pause video');
+    }
+  });
+
+  // Pause when tab is hidden, resume when visible
+  document.addEventListener('visibilitychange', function() {
+    if (!paused) {
+      document.hidden ? video.pause() : video.play();
+    }
+  });
+
+  // ── INFO DRAWER ──────────────────────────────────
+  var heroDrawer     = document.getElementById('heroDrawer');
+  var openDrawerBtn  = document.getElementById('openDrawer');
+  var closeDrawerBtn = document.getElementById('closeDrawer');
+  var drawerBack     = document.getElementById('drawerBackdrop');
+
+  function openDrawer()  { heroDrawer.classList.add('open'); }
+  function closeDrawer() { heroDrawer.classList.remove('open'); }
+
+  if (openDrawerBtn)  openDrawerBtn.addEventListener('click', openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+  if (drawerBack)     drawerBack.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  // ── FLIP CLOCK WORD ──────────────────────────────
+  (function() {
+    var words   = document.querySelectorAll('.flip-word');
+    var wrap    = document.getElementById('flipWrap');
+    var current = 0;
+    var total   = words.length;
+
+    function sizeWrap() {
+      var max = 0;
+      words.forEach(function(w) {
+        var prev = { position: w.style.position, opacity: w.style.opacity, transform: w.style.transform, visibility: w.style.visibility };
+        w.style.position   = 'static';
+        w.style.opacity    = '0';
+        w.style.transform  = 'none';
+        w.style.visibility = 'hidden';
+        var measured = w.getBoundingClientRect().width;
+        if (measured > max) max = measured;
+        w.style.position   = prev.position;
+        w.style.opacity    = prev.opacity;
+        w.style.transform  = prev.transform;
+        w.style.visibility = prev.visibility;
+      });
+      if (max > 0) wrap.style.width = Math.ceil(max) + 'px';
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(sizeWrap);
+    } else {
+      setTimeout(sizeWrap, 200);
+    }
+    window.addEventListener('resize', sizeWrap);
+
+    function flipNext() {
+      var prev = current;
+      current  = (current + 1) % total;
+      words[prev].classList.remove('flip-active');
+      words[prev].classList.add('flip-exit');
+      words[current].classList.add('flip-active');
+      setTimeout(function() { words[prev].classList.remove('flip-exit'); }, 500);
+    }
+
+    setInterval(flipNext, 2200);
+  })();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     4. ROOF TYPES CAROUSEL
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rs-rt *, .rs-rt *::before, .rs-rt *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  .rs-rt {
+    width: 100%;
+    background: #fff;
+    padding: clamp(20px, 3vw, 36px) 0 0 clamp(16px, 5vw, 64px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── OUTER WRAPPER — positions arrows ───────────── */
+  .rs-rt-outer {
+    position: relative;
+  }
+
+  /* ── SCROLL ARROWS ──────────────────────────────── */
+  .rs-rt-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.10);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s, box-shadow 0.18s, transform 0.18s, opacity 0.18s;
+    opacity: 0.85;
+  }
+  .rs-rt-arrow:hover {
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+    transform: translateY(-50%) scale(1.06);
+    opacity: 1;
+  }
+  .rs-rt-arrow:active { transform: translateY(-50%) scale(0.97); }
+  .rs-rt-arrow svg { width: 14px; height: 14px; color: #171a20; }
+
+  .rs-rt-arrow.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .rs-rt-arrow-prev { left: -18px; }
+  .rs-rt-arrow-next { right: 10px; }
+
+  @media (max-width: 640px) {
+    .rs-rt-arrow { display: none; }
+  }
+
+  /* ── SCROLL TRACK ───────────────────────────────── */
+  .rs-rt-track {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 12px 8px 0;
+  }
+  .rs-rt-track::-webkit-scrollbar { display: none; }
+
+  /* ── CARD ───────────────────────────────────────── */
+  .rs-rt-card {
+    flex: 0 0 clamp(300px, 38vw, 560px);
+    height: clamp(340px, 45vw, 580px);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    scroll-snap-align: start;
+    cursor: default;
+    display: block;
+    text-decoration: none;
+  }
+
+  .rs-rt-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .rs-rt-card:hover img { transform: scale(1.04); }
+
+  .rs-rt-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 30%),
+      linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 45%);
+    pointer-events: none;
+  }
+
+  .rs-rt-tag {
+    position: absolute;
+    top: 18px; left: 20px;
+    z-index: 2;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+  }
+
+  .rs-rt-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 2;
+    padding: 20px 24px 24px;
+  }
+
+  .rs-rt-name {
+    font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .rs-rt-btns { display: flex; gap: 10px; }
+
+  .rs-rt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 22px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: opacity 0.16s, background 0.16s;
+    white-space: nowrap;
+  }
+
+  .rs-rt-btn-blue { background: #4a90c4; color: #fff; }
+  .rs-rt-btn-blue:hover { background: #3a7db0; }
+  .rs-rt-btn-white { background: rgba(255,255,255,0.92); color: #171a20; }
+  .rs-rt-btn-white:hover { background: #fff; }
+
+  .rs-rt-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── LIGHTBOX ───────────────────────────────────── */
+  .rs-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .rs-lb.rs-lb-open { opacity: 1; pointer-events: all; }
+
+  .rs-lb-modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 860px;
+    max-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+    transform: scale(0.96) translateY(10px);
+    transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .rs-lb.rs-lb-open .rs-lb-modal { transform: scale(1) translateY(0); }
+
+  .rs-lb-img { position: relative; overflow: hidden; min-height: 320px; }
+  .rs-lb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .rs-lb-info {
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+  }
+
+  .rs-lb-close {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0;
+    transition: background 0.15s;
+    z-index: 2;
+  }
+  .rs-lb-close:hover { background: rgba(0,0,0,0.7); }
+
+  .rs-lb-series {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #4a90c4;
+  }
+
+  .rs-lb-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .rs-lb-divider { height: 1px; background: #f0f0f0; }
+
+  .rs-lb-features { display: flex; flex-direction: column; gap: 10px; }
+
+  .rs-lb-feat { display: flex; gap: 10px; align-items: flex-start; }
+
+  .rs-lb-feat-icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: #eaf3fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .rs-lb-feat-text strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #171a20;
+    margin-bottom: 1px;
+  }
+  .rs-lb-feat-text span {
+    font-size: 0.72rem;
+    color: #5c5e62;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .rs-lb-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .rs-lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 8px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    flex: 1;
+    min-width: 120px;
+    transition: background 0.16s;
+  }
+  .rs-lb-btn-blue  { background: #4a90c4; color: #fff; }
+  .rs-lb-btn-blue:hover { background: #3a7db0; }
+  .rs-lb-btn-ghost { background: #f5f5f5; color: #171a20; }
+  .rs-lb-btn-ghost:hover { background: #ebebeb; }
+  .rs-lb-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 640px) {
+    .rs-rt-card { flex: 0 0 82vw; height: clamp(260px, 68vw, 380px); }
+    .rs-rt-name { font-size: 1.2rem; }
+    .rs-rt-btn  { height: 36px; padding: 0 16px; font-size: 0.76rem; }
+    .rs-lb-modal { grid-template-columns: 1fr; max-height: 94vh; }
+    .rs-lb-img   { min-height: 200px; max-height: 240px; }
+  }
+  @media (max-width: 380px) {
+    .rs-rt-card { flex: 0 0 88vw; }
+  }
+</style>
+
+<!-- Lightbox -->
+<div class="rs-lb" id="rs-lb">
+  <div class="rs-lb-modal">
+    <div class="rs-lb-img">
+      <img id="rs-lb-img" src="" alt="">
+      <button class="rs-lb-close" id="rs-lb-close">✕</button>
+    </div>
+    <div class="rs-lb-info">
+      <p class="rs-lb-series" id="rs-lb-series"></p>
+      <h2 class="rs-lb-name" id="rs-lb-name"></h2>
+      <div class="rs-lb-divider"></div>
+      <div class="rs-lb-features">
+        <div class="rs-lb-feat">
+          <div class="rs-lb-feat-icon">🏠</div>
+          <div class="rs-lb-feat-text">
+            <strong>Residential &amp; Commercial</strong>
+            <span>Suitable for homes and commercial properties across South Florida.</span>
+          </div>
+        </div>
+        <div class="rs-lb-feat">
+          <div class="rs-lb-feat-icon">☀️</div>
+          <div class="rs-lb-feat-text">
+            <strong>Florida Climate Rated</strong>
+            <span>Engineered to handle South Florida heat, humidity, and hurricane-force winds.</span>
+          </div>
+        </div>
+        <div class="rs-lb-feat">
+          <div class="rs-lb-feat-icon">🛡️</div>
+          <div class="rs-lb-feat-text">
+            <strong>Backed by Warranty</strong>
+            <span>Manufacturer warranty + Rockstar Roofing workmanship guarantee.</span>
+          </div>
+        </div>
+        <div class="rs-lb-feat">
+          <div class="rs-lb-feat-icon">💰</div>
+          <div class="rs-lb-feat-text">
+            <strong>Free Estimate · Financing Available</strong>
+            <span>Get a no-obligation quote on this exact style — 0% financing options available.</span>
+          </div>
+        </div>
+      </div>
+      <div class="rs-lb-actions">
+        <a class="rs-lb-btn rs-lb-btn-blue" id="rs-lb-quote" href="tel:+19545591847">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (954) 559-1847
+        </a>
+        <button class="rs-lb-btn rs-lb-btn-ghost" id="rs-lb-cancel">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="rs-rt" id="roof-types">
+  <div class="rs-rt-outer">
+
+    <!-- Prev arrow -->
+    <button class="rs-rt-arrow rs-rt-arrow-prev disabled" id="rtPrev" aria-label="Scroll left">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 2L4 7l5 5"/>
+      </svg>
+    </button>
+
+    <div class="rs-rt-track" id="rs-rt-track"></div>
+
+    <!-- Next arrow -->
+    <button class="rs-rt-arrow rs-rt-arrow-next" id="rtNext" aria-label="Scroll right">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 2l5 5-5 5"/>
+      </svg>
+    </button>
+
+  </div>
+</section>
+
+<script>
+(function() {
+
+  var PHONE = '+19545591847';
+
+  var phoneSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/>' +
+    '</svg>';
+
+  var tiles = [
+    { series:'Westlake Villa 900',  name:'Espresso Blend',    img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b4d786956d9c6a427.jpeg' },
+    { series:'Westlake Villa 900',  name:'Sterling',          img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65ef51c4ff376b5093a66f6f.png' },
+    { series:'Westlake Saxony 900', name:'Dark Charcoal',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b1a919543c38c2f0a.jpeg' },
+    { series:'Westlake Villa 900',  name:'Casa Grande Blend', img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65ef582260dfe6f458896da8.png' },
+    { series:'Westlake Saxony 900', name:'Espresso Blend',    img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65ef56ca9849907a1e2d9415.png' },
+    { series:'Westlake Villa 900',  name:'Gold Dust Blend',   img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b1a919529fe8c2f0b.jpeg' },
+    { series:'Westlake Villa 900',  name:'Arizona Clay',      img:'https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/699e407e2837e84e784f0d66.jpeg' },
+    { series:'Drexel 150SS',        name:'Antique Bronze',    img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b953439d8bfed7886.jpeg' },
+    { series:'Drexel 150SS',        name:'Charcoal Gray',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f91bc71f72887a3eb.jpeg' },
+    { series:'Drexel 150SS',        name:'Medium Bronze',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f963a1960dda9ab04.jpeg' },
+    { series:'Drexel 150SS',        name:'Midnight Bronze',   img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f0013ad1a079a6432.jpeg' },
+    { series:'Drexel 150SS',        name:'Slate Gray',        img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa71804d78693f65c6a59d.jpeg' },
+    { series:'Drexel 150SS',        name:'Dark Bronze',       img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b1a91951ea78c2f09.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'ShakeWood',         img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b4d78690da4c6a428.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'Charcoal Gray',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f8fbeaee851487200.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'Pewter Gray',       img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db899b881ac82d6069.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'Charcoal Gray',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db772de954c3a37f1b.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'Barkwood',          img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db24813c29c11d134e.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'Birchwood',         img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db899b887ae62d6068.jpeg' },
+    { series:'GAF Timberline HDZ',  name:'Hickory',           img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db772de914e2a37f1a.jpeg' },
+  ];
+
+  var track = document.getElementById('rs-rt-track');
+  var lb    = document.getElementById('rs-lb');
+  var lbImg = document.getElementById('rs-lb-img');
+  var lbSer = document.getElementById('rs-lb-series');
+  var lbNam = document.getElementById('rs-lb-name');
+  var prev  = document.getElementById('rtPrev');
+  var next  = document.getElementById('rtNext');
+
+  // Build cards
+  tiles.forEach(function(t, i) {
+    var card = document.createElement('div');
+    card.className = 'rs-rt-card';
+    card.innerHTML =
+      '<img src="' + t.img + '" alt="' + t.series + ' ' + t.name + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">' +
+      '<span class="rs-rt-tag">' + t.series + '</span>' +
+      '<div class="rs-rt-bottom">' +
+        '<p class="rs-rt-name">' + t.name + '</p>' +
+        '<div class="rs-rt-btns">' +
+          '<a class="rs-rt-btn rs-rt-btn-blue" href="tel:' + PHONE + '">' + phoneSvg + 'Call Now</a>' +
+          '<button class="rs-rt-btn rs-rt-btn-white rs-learn-btn">Learn More</button>' +
+        '</div>' +
+      '</div>';
+
+    // Stop the call link from bubbling to the card
+    card.querySelector('a.rs-rt-btn-blue').addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+
+    // Learn More → lightbox
+    card.querySelector('.rs-learn-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      lbImg.src = t.img;
+      lbImg.alt = t.series + ' ' + t.name;
+      lbSer.textContent = t.series;
+      lbNam.textContent = t.name;
+      lb.classList.add('rs-lb-open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    track.appendChild(card);
+  });
+
+  // ── ARROWS ──────────────────────────────────────
+  function scrollAmt() { return track.clientWidth * 0.6; }
+
+  prev.addEventListener('click', function() {
+    track.scrollBy({ left: -scrollAmt(), behavior: 'smooth' });
+  });
+  next.addEventListener('click', function() {
+    track.scrollBy({ left: scrollAmt(), behavior: 'smooth' });
+  });
+
+  function updateArrows() {
+    var atStart = track.scrollLeft <= 4;
+    var atEnd   = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    prev.classList.toggle('disabled', atStart);
+    next.classList.toggle('disabled', atEnd);
+  }
+
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+
+  // ── LIGHTBOX CLOSE ──────────────────────────────
+  function closeLb() {
+    lb.classList.remove('rs-lb-open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('rs-lb-close').addEventListener('click', closeLb);
+  document.getElementById('rs-lb-cancel').addEventListener('click', closeLb);
+  // Call button is a tel: link — let it dial, then close the lightbox
+  document.getElementById('rs-lb-quote').addEventListener('click', function() {
+    closeLb();
+  });
+  lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLb(); });
+
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     5. SERVICES
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rs-svc *,
+  .rs-svc *::before,
+  .rs-svc *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .rs-svc {
+    width: 100%;
+    background: #fff;
+    padding: clamp(20px, 3vw, 36px) 0 clamp(48px, 7vw, 88px) clamp(16px, 5vw, 64px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ───────────────────────────────────────── */
+  .rs-svc-header {
+    text-align: center;
+    margin-bottom: clamp(32px, 5vw, 56px);
+    padding-right: clamp(16px, 5vw, 64px); /* balance left padding of .rs-svc */
+  }
+
+  .rs-svc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #4a90c4;
+    margin-bottom: 14px;
+  }
+  .rs-svc-eyebrow::before,
+  .rs-svc-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: #4a90c4;
+    opacity: 0.5;
+  }
+
+  .rs-svc-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: #171a20;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* ── SCROLL WRAPPER — holds track + arrows ────────── */
+  .rs-svc-wrap {
+    position: relative;
+  }
+
+  /* ── ARROWS ───────────────────────────────────────── */
+  .rs-svc-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.10);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s, box-shadow 0.18s, transform 0.18s, opacity 0.18s;
+    opacity: 0.85;
+  }
+  .rs-svc-arrow:hover {
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+    transform: translateY(-50%) scale(1.06);
+    opacity: 1;
+  }
+  .rs-svc-arrow:active { transform: translateY(-50%) scale(0.97); }
+  .rs-svc-arrow svg { width: 14px; height: 14px; color: #171a20; }
+
+  .rs-svc-arrow.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .rs-svc-arrow-prev { left: -18px; }
+  .rs-svc-arrow-next { right: 10px; }
+
+  @media (max-width: 600px) {
+    .rs-svc-arrow { display: none; }
+  }
+
+  /* ── SCROLL TRACK ─────────────────────────────────── */
+  .rs-svc-track {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 12px 4px 0;
+  }
+  .rs-svc-track::-webkit-scrollbar { display: none; }
+
+  /* ── CARD ─────────────────────────────────────────── */
+  .rs-card {
+    background: #f2f2f2;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 0 0 clamp(280px, 44vw, 520px);
+    min-height: 200px;
+    scroll-snap-align: start;
+    transition: box-shadow 0.22s;
+    text-decoration: none;
+  }
+  .rs-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+  }
+
+  .rs-card-body {
+    flex: 1;
+    padding: clamp(24px, 3.5vw, 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .rs-card-title {
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .rs-card-desc {
+    font-size: clamp(0.78rem, 1.2vw, 0.88rem);
+    font-weight: 400;
+    color: #5c5e62;
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .rs-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    background: #fff;
+    color: #171a20;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.16s, color 0.16s;
+    width: fit-content;
+    min-width: 140px;
+  }
+  .rs-card-btn:hover { background: #171a20; color: #fff; }
+
+  .rs-card-visual {
+    width: clamp(140px, 28%, 260px);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .rs-card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .rs-card:hover .rs-card-visual img { transform: scale(1.04); }
+
+  .rs-card-cta { background: #4a90c4; }
+  .rs-card-cta .rs-card-title { color: #fff; }
+  .rs-card-cta .rs-card-desc  { color: rgba(255,255,255,0.78); }
+  .rs-card-cta .rs-card-btn   { background: #fff; color: #4a90c4; }
+  .rs-card-cta .rs-card-btn:hover { background: rgba(255,255,255,0.88); color: #3a7db0; }
+
+  @media (max-width: 600px) {
+    .rs-card { flex: 0 0 82vw; min-height: 170px; }
+  }
+  @media (max-width: 380px) {
+    .rs-card { flex: 0 0 88vw; }
+  }
+</style>
+
+<section class="rs-svc" id="services">
+
+  <div class="rs-svc-header">
+    <p class="rs-svc-eyebrow">What We Do</p>
+    <h2 class="rs-svc-title">Our Services Tailored For Your Needs</h2>
+  </div>
+
+  <div class="rs-svc-wrap">
+
+    <!-- Prev arrow -->
+    <button class="rs-svc-arrow rs-svc-arrow-prev disabled" id="svcPrev" aria-label="Scroll left">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 2L4 7l5 5"/>
+      </svg>
+    </button>
+
+    <div class="rs-svc-track" id="svcTrack">
+
+      <!-- 1. Residential -->
+      <div class="rs-card">
+        <div class="rs-card-body">
+          <h3 class="rs-card-title">Residential Roofing</h3>
+          <p class="rs-card-desc">Expert residential roofing solutions: quality materials, skilled craftsmanship, and reliable service for lasting protection.</p>
+          <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
+        </div>
+        <div class="rs-card-visual">
+          <img src="https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db24813c29c11d134e.jpeg" alt="Residential Roofing" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 2. Commercial -->
+      <div class="rs-card">
+        <div class="rs-card-body">
+          <h3 class="rs-card-title">Commercial Roofing</h3>
+          <p class="rs-card-desc">Commercial roofing expertise: durable solutions, professional installation, and trusted service for businesses seeking long-term reliability.</p>
+          <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
+        </div>
+        <div class="rs-card-visual">
+          <img src="https://images.unsplash.com/photo-1672269012288-3a4b18eb949e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyNzQ4Mjd8MHwxfHNlYXJjaHwxfHxjb21tZXJjaWFsJTIwcm9vZmluZ3xlbnwwfHx8fDE3NzQ0OTkwMTV8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Commercial Roofing" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 3. Repairs -->
+      <div class="rs-card">
+        <div class="rs-card-body">
+          <h3 class="rs-card-title">Repairs</h3>
+          <p class="rs-card-desc">Efficient repair solutions: timely response, skilled technicians, and dependable service for restoring your roof's integrity.</p>
+          <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
+        </div>
+        <div class="rs-card-visual">
+          <img src="https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyNzQ4Mjd8MHwxfHNlYXJjaHwxfHxyb29maW5nfGVufDB8fHx8MTc3NDQ5OTA3OXww&ixlib=rb-4.1.0&q=80&w=1080" alt="Roof Repairs" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 4. Maintenance -->
+      <div class="rs-card">
+        <div class="rs-card-body">
+          <h3 class="rs-card-title">Maintenance</h3>
+          <p class="rs-card-desc">Proactive maintenance services: tailored plans, thorough inspections, and expert care for extending your roof's lifespan.</p>
+          <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
+        </div>
+        <div class="rs-card-visual">
+          <img src="https://images.unsplash.com/photo-1633759593085-1eaeb724fc88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyNzQ4Mjd8MHwxfHNlYXJjaHw4fHxyb29maW5nfGVufDB8fHx8MTc3NDQ5OTA3OXww&ixlib=rb-4.1.0&q=80&w=1080" alt="Roof Maintenance" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 5. Roof Inspection -->
+      <div class="rs-card">
+        <div class="rs-card-body">
+          <h3 class="rs-card-title">Roof Inspection</h3>
+          <p class="rs-card-desc">Enhance curb appeal: thorough roof inspection, eco-friendly methods, and meticulous attention to detail for lasting beauty.</p>
+          <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
+        </div>
+        <div class="rs-card-visual">
+          <img src="https://images.unsplash.com/photo-1635424709870-cdc6e64f0e20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wyNzQ4Mjd8MHwxfHNlYXJjaHwxNHx8cm9vZmluZ3xlbnwwfHx8fDE3NzQ0OTkwNzl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Roof Inspection" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 6. CTA card -->
+      <div class="rs-card rs-card-cta">
+        <div class="rs-card-body">
+          <h3 class="rs-card-title">Not sure which service you need?</h3>
+          <p class="rs-card-desc">Our team will assess your roof and recommend the right solution — at no cost to you. Serving Dade, Broward &amp; Palm Beach.</p>
+          <a href="tel:+19545591847" class="rs-card-btn">Get a Free Estimate</a>
+        </div>
+        <div class="rs-card-visual">
+          <img src="https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/65ef29cd7473a13307a0a404.png" alt="Get a Free Estimate" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Next arrow -->
+    <button class="rs-svc-arrow rs-svc-arrow-next" id="svcNext" aria-label="Scroll right">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 2l5 5-5 5"/>
+      </svg>
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+  (function () {
+    var track = document.getElementById('svcTrack');
+    var prev  = document.getElementById('svcPrev');
+    var next  = document.getElementById('svcNext');
+
+    function scrollAmt() { return track.clientWidth * 0.6; }
+
+    prev.addEventListener('click', function () {
+      track.scrollBy({ left: -scrollAmt(), behavior: 'smooth' });
+    });
+
+    next.addEventListener('click', function () {
+      track.scrollBy({ left: scrollAmt(), behavior: 'smooth' });
+    });
+
+    function updateBtns() {
+      var atStart = track.scrollLeft <= 4;
+      var atEnd   = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      prev.classList.toggle('disabled', atStart);
+      next.classList.toggle('disabled', atEnd);
+    }
+
+    track.addEventListener('scroll', updateBtns, { passive: true });
+    window.addEventListener('resize', updateBtns);
+    updateBtns();
+  })();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     6. REVIEWS
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rs-rev *, .rs-rev *::before, .rs-rev *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  .rs-rev {
+    width: 100%;
+    background: #f7f7f7;
+   padding: clamp(20px, 3vw, 36px) clamp(16px, 5vw, 64px) clamp(16px, 2vw, 24px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .rs-rev-header {
+    text-align: center;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .rs-rev-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #4a90c4;
+    margin-bottom: 14px;
+  }
+  .rs-rev-eyebrow::before, .rs-rev-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: #4a90c4;
+    opacity: 0.5;
+  }
+
+  .rs-rev-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: #171a20;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .rs-rev-sub {
+    font-size: 0.88rem;
+    color: #5c5e62;
+    font-weight: 300;
+  }
+  .rs-rev-stars-inline { color: #f5b400; }
+
+  /* ── WIDGET WRAPPER ─────────────────────────────────── */
+  .rs-widget-wrap {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e8e8e8;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .rs-widget-wrap iframe.lc_reviews_widget {
+    display: block;
+    width: 100% !important;
+    min-width: 100% !important;
+    border: none !important;
+    border-radius: 0;
+  }
+</style>
+
+<section class="rs-rev" id="reviews">
+
+  <!-- Header -->
+  <div class="rs-rev-header">
+    <p class="rs-rev-eyebrow">Customer Reviews</p>
+    <h2 class="rs-rev-title">What Our Customers Say</h2>
+  </div>
+
+  <!-- Widget -->
+  <div class="rs-widget-wrap">
+    <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
+    <iframe
+      class='lc_reviews_widget'
+      src='https://reputationhub.site/reputation/widgets/review_widget/UwYxWLuUDmneA84VhDjP?widgetId=69c4c30bf946e086d20e249b'
+      frameborder='0'
+      scrolling='no'
+      style='min-width:100%;width:100%;border:0;display:block;'>
+    </iframe>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     7. FOLD CARDS (24 Years / Roof Repair)
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rs-fold *, .rs-fold *::before, .rs-fold *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  .rs-fold {
+    width: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(16px, 5vw, 64px);
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+  }
+
+  /* ── CARD SHELL ─────────────────────────────────────── */
+  .rs-fc {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    min-height: clamp(360px, 52vw, 560px);
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+  }
+
+  /* Background image */
+  .rs-fc-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .rs-fc-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .rs-fc:hover .rs-fc-bg img { transform: scale(1.04); }
+
+  /* Gradient overlay — text always legible */
+  .rs-fc-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.08) 0%,
+      rgba(0,0,0,0.12) 35%,
+      rgba(0,0,0,0.72) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Content sits at bottom */
+  .rs-fc-body {
+    position: relative;
+    z-index: 2;
+    padding: clamp(24px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Eyebrow */
+  .rs-fc-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Headline */
+  .rs-fc-title {
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+  }
+
+  /* Stat badge */
+  .rs-fc-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 6px;
+    padding: 7px 14px;
+    margin-bottom: 4px;
+  }
+  .rs-fc-stat-num {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f5c842;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .rs-fc-stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.3;
+    max-width: 140px;
+  }
+
+  /* Desc */
+  .rs-fc-desc {
+    font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  /* Buttons row */
+  .rs-fc-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .rs-fc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 42px;
+    padding: 0 24px;
+    border-radius: 5px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.18s, background 0.18s, opacity 0.18s;
+  }
+  .rs-fc-btn:hover { transform: translateY(-2px); }
+  .rs-fc-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  .rs-btn-blue  { background: #4a90c4; color: #fff; }
+  .rs-btn-blue:hover { background: #3a7db0; }
+
+  .rs-btn-ghost {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .rs-btn-ghost:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .rs-fold {
+      grid-template-columns: 1fr;
+      padding: 10px;
+      gap: 10px;
+    }
+    .rs-fc { min-height: 380px; }
+    .rs-fc-title { font-size: 1.55rem; }
+  }
+</style>
+
+<div class="rs-fold">
+
+  <!-- ── CARD 1: 24 Years ─────────────────────────────── -->
+  <div class="rs-fc">
+    <div class="rs-fc-bg">
+      <img src="https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/698ee22a24813c8c851ca7e2.jpeg"
+           alt="24 years roofing experience" loading="lazy">
+    </div>
+    <div class="rs-fc-overlay"></div>
+    <div class="rs-fc-body">
+      <span class="rs-fc-eyebrow">Our Track Record</span>
+      <div class="rs-fc-stat">
+        <span class="rs-fc-stat-num">★</span>
+        <span class="rs-fc-stat-label">Rated #1 in South Florida</span>
+      </div>
+      <h2 class="rs-fc-title">With 24 Years of<br>Experience!</h2>
+      <p class="rs-fc-desc">Seasoned expertise across Dade, Broward &amp; Palm Beach. Whether it's repair, installation, or maintenance — trust us to deliver excellence every time.</p>
+      <div class="rs-fc-btns">
+        <a href="tel:+19545591847" class="rs-fc-btn rs-btn-blue">
+          Get Free Estimate
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+        </a>
+        <a href="#services" class="rs-fc-btn rs-btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CARD 2: Roof Repair ──────────────────────────── -->
+  <div class="rs-fc">
+    <div class="rs-fc-bg">
+      <img src="https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/65ef29cd7473a13307a0a404.png"
+           alt="Roof repair services" loading="lazy">
+    </div>
+    <div class="rs-fc-overlay"></div>
+    <div class="rs-fc-body">
+      <span class="rs-fc-eyebrow">Roof Repair</span>
+      <h2 class="rs-fc-title">Looking For<br>Roof Repair?</h2>
+      <p class="rs-fc-desc">We handle roofing so you can focus on what matters most. Expert repairs that protect your home's integrity, safety, and curb appeal.</p>
+      <div class="rs-fc-btns">
+        <a href="tel:+19545591847" class="rs-fc-btn rs-btn-blue">
+          Get Free Estimate
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     8. ROOF VISUALIZER
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rv *, .rv *::before, .rv *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  .rv {
+    width: 100%;
+    background: #fff;
+    padding: clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(16px, 5vw, 64px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .rv-header {
+    text-align: center;
+    margin-bottom: clamp(16px, 2.5vw, 28px);
+    padding-right: clamp(12px, 2vw, 24px);
+  }
+
+  .rv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #4a90c4;
+    margin-bottom: 12px;
+  }
+  .rv-eyebrow::before, .rv-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: #4a90c4; opacity: 0.5;
+  }
+
+  .rv-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin-bottom: 8px;
+  }
+
+  .rv-sub {
+    font-size: 0.88rem;
+    color: #5c5e62;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── BODY LAYOUT ────────────────────────────────────── */
+  .rv-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── LEFT: BIG PREVIEW ──────────────────────────────── */
+  .rv-preview {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e8e8e8;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .rv-big-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/11;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+
+  .rv-big-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.45s ease, transform 0.55s ease;
+  }
+  .rv-big-img.fading {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+
+  /* Floating info badge — bottom left over image */
+  .rv-info-badge {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    z-index: 5;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+
+  .rv-info-series {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 3px;
+  }
+
+  .rv-info-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  /* CTA strip below image */
+  .rv-cta-strip {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .rv-cta-copy {
+    font-size: 0.82rem;
+    color: #5c5e62;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+  .rv-cta-copy strong { color: #171a20; font-weight: 600; }
+
+  .rv-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 42px;
+    padding: 0 22px;
+    background: #4a90c4;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.16s;
+  }
+  .rv-cta-btn:hover { background: #3a7db0; }
+  .rv-cta-btn svg { width: 12px; height: 12px; }
+
+  /* ── RIGHT: SWATCHES ────────────────────────────────── */
+  .rv-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Brand tabs */
+  .rv-tabs {
+    display: flex;
+    gap: 6px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e8e8e8;
+    padding: 5px;
+  }
+
+  .rv-tab {
+    flex: 1;
+    height: 32px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #5c5e62;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .rv-tab.active {
+    background: #4a90c4;
+    color: #fff;
+  }
+
+  /* Swatch count + label */
+  .rv-picker-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    padding: 0 2px;
+  }
+
+  /* Scrollable swatch list */
+  .rv-swatch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 460px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #e8e8e8 transparent;
+    padding-right: 2px;
+  }
+
+  /* Each swatch — horizontal rectangle like a nail color strip */
+  .rv-swatch {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: #fff;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.15s;
+    height: 54px;
+    flex-shrink: 0;
+  }
+  .rv-swatch:hover {
+    transform: translateX(3px);
+    box-shadow: 0 3px 14px rgba(0,0,0,0.1);
+  }
+  .rv-swatch.selected {
+    border-color: #4a90c4;
+    box-shadow: 0 0 0 3px rgba(74,144,196,0.16);
+  }
+
+  /* Color swatch strip — left side */
+  .rv-swatch-color {
+    width: 72px;
+    height: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .rv-swatch-color img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Text — right side */
+  .rv-swatch-info {
+    flex: 1;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rv-swatch-series {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    line-height: 1;
+  }
+
+  .rv-swatch-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #171a20;
+    line-height: 1.2;
+  }
+
+  /* Selected checkmark */
+  .rv-swatch-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4a90c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .rv-swatch.selected .rv-swatch-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .rv-swatch-check svg { width: 10px; height: 10px; color: #fff; }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .rv-body { grid-template-columns: 1fr; }
+    .rv-swatch-list { max-height: 280px; }
+  }
+
+  @media (max-width: 480px) {
+    .rv { padding: 10px; }
+    .rv-swatch { height: 48px; }
+    .rv-swatch-color { width: 60px; }
+  }
+</style>
+
+<section class="rv" id="roof-visualizer">
+
+  <div class="rv-header">
+    <p class="rv-eyebrow">Pick Your Style</p>
+    <h2 class="rv-title">Find Your Perfect Roof</h2>
+    <p class="rv-sub">Browse every style we carry. Click any swatch to see it full size, then get a free quote on your favourite.</p>
+  </div>
+
+  <div class="rv-body">
+
+    <!-- LEFT: Big preview -->
+    <div class="rv-preview">
+      <div class="rv-big-img-wrap">
+        <img class="rv-big-img" id="rv-big" alt="Selected roof style"
+             src="https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b4d786956d9c6a427.jpeg">
+        <div class="rv-info-badge">
+          <p class="rv-info-series" id="rv-series">Westlake Villa 900</p>
+          <p class="rv-info-name"   id="rv-name">Espresso Blend</p>
+        </div>
+      </div>
+      <div class="rv-cta-strip">
+        <p class="rv-cta-copy">Love this look? <strong>Get a free estimate on this exact style.</strong></p>
+        <button class="rv-cta-btn" onclick="window.rqOpen && window.rqOpen()">
+          Get a Quote
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Swatch picker -->
+    <div class="rv-picker">
+
+      <div class="rv-tabs">
+        <button class="rv-tab active" data-cat="westlake">Westlake</button>
+        <button class="rv-tab" data-cat="drexel">Drexel</button>
+        <button class="rv-tab" data-cat="gaf">GAF</button>
+      </div>
+
+      <p class="rv-picker-label" id="rv-count">7 styles</p>
+
+      <div class="rv-swatch-list" id="rv-swatch-list"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function() {
+
+  var catalog = {
+    westlake: [
+      { series:'Westlake Villa 900',  name:'Espresso Blend',    img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b4d786956d9c6a427.jpeg' },
+      { series:'Westlake Villa 900',  name:'Sterling',          img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65ef51c4ff376b5093a66f6f.png' },
+      { series:'Westlake Saxony 900', name:'Dark Charcoal',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b1a919543c38c2f0a.jpeg' },
+      { series:'Westlake Villa 900',  name:'Casa Grande Blend', img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65ef582260dfe6f458896da8.png' },
+      { series:'Westlake Saxony 900', name:'Espresso Blend',    img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65ef56ca9849907a1e2d9415.png' },
+      { series:'Westlake Villa 900',  name:'Gold Dust Blend',   img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b1a919529fe8c2f0b.jpeg' },
+      { series:'Westlake Villa 900',  name:'Arizona Clay',      img:'https://assets.cdn.filesafe.space/UwYxWLuUDmneA84VhDjP/media/699e407e2837e84e784f0d66.jpeg' },
+    ],
+    drexel: [
+      { series:'Drexel 150SS', name:'Antique Bronze',  img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b953439d8bfed7886.jpeg' },
+      { series:'Drexel 150SS', name:'Charcoal Gray',   img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f91bc71f72887a3eb.jpeg' },
+      { series:'Drexel 150SS', name:'Medium Bronze',   img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f963a1960dda9ab04.jpeg' },
+      { series:'Drexel 150SS', name:'Midnight Bronze', img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f0013ad1a079a6432.jpeg' },
+      { series:'Drexel 150SS', name:'Slate Gray',      img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa71804d78693f65c6a59d.jpeg' },
+      { series:'Drexel 150SS', name:'Dark Bronze',     img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b1a91951ea78c2f09.jpeg' },
+    ],
+    gaf: [
+      { series:'GAF Timberline HDZ', name:'ShakeWood',      img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65fa6c4b4d78690da4c6a428.jpeg' },
+      { series:'GAF Timberline HDZ', name:'Charcoal Gray',  img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/65f46a3f8fbeaee851487200.jpeg' },
+      { series:'GAF Timberline HDZ', name:'Pewter Gray',    img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db899b881ac82d6069.jpeg' },
+      { series:'GAF Timberline HDZ', name:'Barkwood',       img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db24813c29c11d134e.jpeg' },
+      { series:'GAF Timberline HDZ', name:'Birchwood',      img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db899b887ae62d6068.jpeg' },
+      { series:'GAF Timberline HDZ', name:'Hickory',        img:'https://storage.googleapis.com/msgsndr/UwYxWLuUDmneA84VhDjP/media/698ee2db772de914e2a37f1a.jpeg' },
+    ]
+  };
+
+  var bigImg    = document.getElementById('rv-big');
+  var seriesEl  = document.getElementById('rv-series');
+  var nameEl    = document.getElementById('rv-name');
+  var swatchList= document.getElementById('rv-swatch-list');
+  var countEl   = document.getElementById('rv-count');
+  var tabs      = document.querySelectorAll('.rv-tab');
+
+  var activeCat = 'westlake';
+  var activeIdx = 0;
+
+  function select(cat, idx) {
+    activeCat = cat;
+    activeIdx = idx;
+    var item = catalog[cat][idx];
+
+    // Crossfade
+    bigImg.classList.add('fading');
+    setTimeout(function() {
+      bigImg.src = item.img;
+      bigImg.classList.remove('fading');
+    }, 230);
+
+    seriesEl.textContent = item.series;
+    nameEl.textContent   = item.name;
+
+    // Update swatches
+    document.querySelectorAll('.rv-swatch').forEach(function(s, i) {
+      s.classList.toggle('selected', i === idx);
+    });
+  }
+
+  function renderSwatches(cat) {
+    swatchList.innerHTML = '';
+    var items = catalog[cat];
+    countEl.textContent = items.length + ' style' + (items.length !== 1 ? 's' : '');
+
+    items.forEach(function(item, i) {
+      var sw = document.createElement('div');
+      sw.className = 'rv-swatch' + (cat === activeCat && i === activeIdx ? ' selected' : '');
+
+      sw.innerHTML =
+        '<div class="rv-swatch-color">' +
+          '<img src="' + item.img + '" alt="' + item.name + '" loading="lazy">' +
+        '</div>' +
+        '<div class="rv-swatch-info">' +
+          '<span class="rv-swatch-series">' + item.series + '</span>' +
+          '<span class="rv-swatch-name">'   + item.name   + '</span>' +
+        '</div>' +
+        '<div class="rv-swatch-check">' +
+          '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M1.5 5L4 7.5 8.5 2.5"/>' +
+          '</svg>' +
+        '</div>';
+
+      sw.addEventListener('click', function() { select(cat, i); });
+      swatchList.appendChild(sw);
+    });
+  }
+
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      var cat = tab.dataset.cat;
+      activeCat = cat;
+      activeIdx = 0;
+      renderSwatches(cat);
+      select(cat, 0);
+    });
+  });
+
+  // Init
+  renderSwatches('westlake');
+
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     9. CONTACT
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rs-contact *, .rs-contact *::before, .rs-contact *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+  .rs-contact {
+    width: 100%;
+    background: #fff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(20px, 3vw, 36px) clamp(16px, 5vw, 64px) clamp(48px, 7vw, 88px);
+  }
+  .rs-contact-inner {
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .rs-contact-map {
+    width: 100%;
+    height: clamp(280px, 45vw, 480px);
+    overflow: hidden;
+    position: relative;
+  }
+  .rs-contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: grayscale(15%);
+  }
+  .rs-contact-strip {
+    background: #fff;
+    border-top: 1px solid #e8e8e8;
+    padding: clamp(28px, 4vw, 48px) clamp(24px, 5vw, 56px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 32px;
+  }
+  .rs-contact-left {}
+  .rs-contact-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #4a90c4;
+    margin-bottom: 10px;
+  }
+  .rs-contact-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: #4a90c4;
+    opacity: 0.5;
+  }
+  .rs-contact-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .rs-contact-details {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 20px 40px;
+    align-items: start;
+  }
+  .rs-contact-item {}
+  .rs-contact-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .rs-contact-label svg {
+    width: 11px; height: 11px;
+    color: #4a90c4;
+    flex-shrink: 0;
+  }
+  .rs-contact-value {
+    font-size: clamp(0.82rem, 1.2vw, 0.92rem);
+    font-weight: 500;
+    color: #171a20;
+    line-height: 1.55;
+    text-decoration: none;
+  }
+  a.rs-contact-value:hover { color: #4a90c4; }
+  .rs-hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rs-hours-row {
+    display: flex;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: #171a20;
+  }
+  .rs-hours-day {
+    min-width: 80px;
+    color: #5c5e62;
+    font-weight: 400;
+  }
+  .rs-contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .rs-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 6px;
+    border: none;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.16s, transform 0.16s;
+    min-width: 160px;
+  }
+  .rs-contact-btn:hover { transform: translateY(-1px); }
+  .rs-contact-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .rs-cbtn-blue {
+    background: #4a90c4;
+    color: #fff;
+  }
+  .rs-cbtn-blue:hover { background: #3a7db0; }
+  .rs-cbtn-outline {
+    background: transparent;
+    color: #171a20;
+    border: 1.5px solid #e8e8e8;
+  }
+  .rs-cbtn-outline:hover { border-color: #171a20; background: #f7f7f7; }
+  .rs-open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #16a34a;
+    margin-bottom: 20px;
+  }
+  .rs-open-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: rs-pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes rs-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @media (max-width: 860px) {
+    .rs-contact-details { grid-template-columns: 1fr 1fr; }
+    .rs-contact-strip { grid-template-columns: 1fr; }
+    .rs-contact-right { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 540px) {
+    .rs-contact-details { grid-template-columns: 1fr; }
+    .rs-contact-strip { padding: 24px 20px; }
+    .rs-contact-btn { min-width: 0; width: 100%; }
+    .rs-contact-right { flex-direction: column; }
+  }
+</style>
+<section class="rs-contact" id="contact">
+  <div class="rs-contact-inner">
+    <!-- Map -->
+    <div class="rs-contact-map">
+      <iframe
+        src="https://www.google.com/maps/d/u/0/embed?mid=1zU9CAPQlaOzWDZs-_nHgT-RuLzzju_k&ehbc=2E312F&ll=26.022841936242955%2C-80.32936436961157&z=15"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Rockstar Roofing location map">
+      </iframe>
+    </div>
+    <!-- Info strip -->
+    <div class="rs-contact-strip">
+      <div class="rs-contact-left">
+        <p class="rs-contact-eyebrow">Contact Us</p>
+        <h2 class="rs-contact-title">Get In Touch</h2>
+        <div class="rs-open-badge" id="rs-open-badge">
+          <span class="rs-open-dot"></span>
+          <span id="rs-open-text">Open Now · Mon–Fri 8am–6pm</span>
+        </div>
+        <div class="rs-contact-details">
+          <!-- Phone -->
+          <div class="rs-contact-item">
+            <p class="rs-contact-label">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/>
+              </svg>
+              Phone
+            </p>
+            <a href="tel:+19545591847" class="rs-contact-value">(954) 559-1847</a>
+          </div>
+          <!-- Email -->
+          <div class="rs-contact-item">
+            <p class="rs-contact-label">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="12" height="9" rx="1.5"/>
+                <path d="M1 3l6 5 6-5"/>
+              </svg>
+              Email
+            </p>
+            <a href="mailto:ct@rockstarfl.com" class="rs-contact-value">ct@rockstarfl.com</a>
+          </div>
+          <!-- Address -->
+          <div class="rs-contact-item">
+            <p class="rs-contact-label">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 1C4.8 1 3 2.8 3 5c0 3 4 8 4 8s4-5 4-8c0-2.2-1.8-4-4-4z"/>
+                <circle cx="7" cy="5" r="1.2"/>
+              </svg>
+              Address
+            </p>
+            <a href="https://maps.google.com/?q=13791+NW+19+CT+Pembroke+Pines+FL+33028" target="_blank" rel="noopener" class="rs-contact-value">13791 NW 19 CT<br>Pembroke Pines, FL 33028</a>
+          </div>
+          <!-- Hours -->
+          <div class="rs-contact-item" style="grid-column: 1 / -1;">
+            <p class="rs-contact-label">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="5.5"/>
+                <path d="M7 4v3.5l2 1.5"/>
+              </svg>
+              Hours of Operation
+            </p>
+            <div class="rs-hours-list">
+              <div class="rs-hours-row"><span class="rs-hours-day">Mon – Fri</span><span>8:00 am — 6:00 pm</span></div>
+              <div class="rs-hours-row"><span class="rs-hours-day">Saturday</span><span style="color:#9ca3af;">Closed</span></div>
+              <div class="rs-hours-row"><span class="rs-hours-day">Sunday</span><span style="color:#9ca3af;">Closed</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CTAs -->
+      <div class="rs-contact-right">
+        <a href="tel:+19545591847" class="rs-contact-btn rs-cbtn-blue">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/>
+          </svg>
+          Call Us Now
+        </a>
+        <a href="mailto:ct@rockstarfl.com" class="rs-contact-btn rs-cbtn-outline">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="12" height="9" rx="1.5"/>
+            <path d="M1 3l6 5 6-5"/>
+          </svg>
+          Send an Email
+        </a>
+        <a href="https://www.google.com/maps/place/Rockstar+Roofing,+Inc." target="_blank" rel="noopener" class="rs-contact-btn rs-cbtn-outline">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 1C4.8 1 3 2.8 3 5c0 3 4 8 4 8s4-5 4-8c0-2.2-1.8-4-4-4z"/>
+            <circle cx="7" cy="5" r="1.2"/>
+          </svg>
+          Get Directions
+        </a>
+      </div>
+    </div><!-- /.rs-contact-strip -->
+  </div><!-- /.rs-contact-inner -->
+</section>
+<script>
+(function() {
+  var badge = document.getElementById('rs-open-badge');
+  var text  = document.getElementById('rs-open-text');
+  var now   = new Date();
+  var day   = now.getDay();
+  var hour  = now.getHours() + now.getMinutes() / 60;
+  var isOpen = day >= 1 && day <= 5 && hour >= 8 && hour < 18;
+  if (!isOpen) {
+    badge.style.background = 'rgba(239,68,68,0.08)';
+    badge.style.borderColor = 'rgba(239,68,68,0.2)';
+    badge.querySelector('.rs-open-dot').style.background = '#ef4444';
+    badge.querySelector('.rs-open-dot').style.animation = 'none';
+    badge.style.color = '#dc2626';
+    text.textContent = 'Currently Closed · Opens Mon 8am';
+  }
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     10. QUOTE POPUP (multi-step quiz)
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .rq-overlay *, .rq-overlay *::before, .rq-overlay *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+  }
+
+  /* ── OVERLAY ────────────────────────────────────────── */
+  .rq-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .rq-overlay.rq-open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ── MODAL ──────────────────────────────────────────── */
+  .rq-modal {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+    overflow: hidden;
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .rq-overlay.rq-open .rq-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Progress bar */
+  .rq-progress-wrap {
+    height: 3px;
+    background: #f0f0f0;
+    flex-shrink: 0;
+  }
+  .rq-progress-bar {
+    height: 100%;
+    background: #4a90c4;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Header row */
+  .rq-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px 0;
+    flex-shrink: 0;
+  }
+
+  .rq-step-label {
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+
+  .rq-close {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5c5e62;
+    font-size: 1rem;
+    line-height: 1;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .rq-close:hover { background: #ebebeb; }
+
+  /* Scrollable body */
+  .rq-body {
+    padding: 16px 22px 22px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .rq-question {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .rq-hint {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    font-weight: 300;
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  /* Choice buttons */
+  .rq-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .rq-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: #fff;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+  }
+  .rq-choice:hover { border-color: #4a90c4; background: #f5faff; }
+  .rq-choice.selected {
+    border-color: #4a90c4;
+    background: #eaf3fb;
+  }
+
+  .rq-choice-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .rq-choice-text {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #171a20;
+    line-height: 1.3;
+  }
+
+  .rq-choice-sub {
+    font-size: 0.72rem;
+    color: #9ca3af;
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  .rq-check {
+    margin-left: auto;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #d0d5dd;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .rq-choice.selected .rq-check {
+    background: #4a90c4;
+    border-color: #4a90c4;
+  }
+  .rq-check svg { width: 10px; height: 10px; color: #fff; display: none; }
+  .rq-choice.selected .rq-check svg { display: block; }
+
+  /* Text inputs */
+  .rq-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .rq-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #171a20;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .rq-input:focus { border-color: #4a90c4; }
+  .rq-input::placeholder { color: #c0c4cc; }
+  .rq-input.rq-error { border-color: #ef4444; background: #fff5f5; }
+  .rq-error-msg {
+    font-size: 0.72rem;
+    color: #ef4444;
+    font-weight: 400;
+    margin-top: -4px;
+    margin-bottom: 2px;
+    padding-left: 2px;
+  }
+
+  /* Next / Submit button */
+  .rq-next {
+    width: 100%;
+    height: 50px;
+    background: #4a90c4;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    transition: background 0.16s, transform 0.16s;
+  }
+  .rq-next:hover { background: #3a7db0; transform: translateY(-1px); }
+  .rq-next:disabled { background: #c0d6e8; cursor: not-allowed; transform: none; }
+  .rq-next svg { width: 14px; height: 14px; }
+
+  /* Back link */
+  .rq-back {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    transition: color 0.15s;
+    width: 100%;
+  }
+  .rq-back:hover { color: #5c5e62; }
+
+  /* ── THANK YOU SCREEN ───────────────────────────────── */
+  .rq-thanks {
+    text-align: center;
+    padding: 8px 0 12px;
+  }
+
+  .rq-thanks-icon {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: #eaf3fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .rq-thanks-icon svg { width: 28px; height: 28px; color: #4a90c4; }
+
+  .rq-thanks h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #171a20;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .rq-thanks p {
+    font-size: 0.84rem;
+    color: #5c5e62;
+    line-height: 1.6;
+    font-weight: 300;
+    max-width: 340px;
+    margin: 0 auto 20px;
+  }
+
+  .rq-thanks-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 28px;
+    background: #4a90c4;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.16s;
+  }
+  .rq-thanks-close:hover { background: #3a7db0; }
+
+  @media (max-width: 480px) {
+    .rq-modal { border-radius: 14px; max-height: 96vh; }
+    .rq-body  { padding: 14px 16px 18px; }
+    .rq-head  { padding: 14px 16px 0; }
+  }
+</style>
+
+<!-- ── POPUP OVERLAY ───────────────────────────────────── -->
+<div class="rq-overlay" id="rq-overlay" role="dialog" aria-modal="true" aria-label="Get a quote">
+  <div class="rq-modal">
+
+    <!-- Progress -->
+    <div class="rq-progress-wrap">
+      <div class="rq-progress-bar" id="rq-bar" style="width:0%"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="rq-head">
+      <span class="rq-step-label" id="rq-step-label">Step 1 of 5</span>
+      <button class="rq-close" id="rq-close" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Quiz body -->
+    <div class="rq-body" id="rq-body"></div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+
+  /* ── STATE ──────────────────────────────────────────── */
+  var answers = {};
+  var step    = 0;
+
+  /* ── STEPS ──────────────────────────────────────────── */
+  var steps = [
+    {
+      id: 'service',
+      question: 'What do you need help with?',
+      hint: 'Pick the one that best describes your situation.',
+      type: 'choice',
+      choices: [
+        { icon:'🏠', text:'Full Roof Replacement',  sub:'New roof from scratch' },
+        { icon:'🔧', text:'Roof Repair',            sub:'Fix leaks or damage' },
+        { icon:'🔍', text:'Roof Inspection',        sub:'Check condition & get report' },
+        { icon:'🏢', text:'Commercial Roofing',     sub:'Business or multi-unit property' },
+        { icon:'🛡️', text:'Maintenance Plan',       sub:'Keep my roof in top shape' },
+      ]
+    },
+    {
+      id: 'rooftype',
+      question: 'What type of roof do you currently have?',
+      hint: 'Not sure? Pick your best guess — we\'ll confirm on-site.',
+      type: 'choice',
+      choices: [
+        { icon:'🧱', text:'Tile (Clay or Concrete)', sub:'Most common in South Florida' },
+        { icon:'🏗️', text:'Shingle (Asphalt)',        sub:'Flat or 3-tab shingles' },
+        { icon:'⚙️', text:'Metal',                    sub:'Standing seam or ribbed panels' },
+        { icon:'⬜', text:'Flat / TPO / Modified',    sub:'Flat commercial-style roof' },
+        { icon:'🤷', text:'Not sure',                 sub:'We\'ll figure it out together' },
+      ]
+    },
+    {
+      id: 'timeline',
+      question: 'How soon do you need this done?',
+      hint: 'This helps us prioritize your estimate.',
+      type: 'choice',
+      choices: [
+        { icon:'🚨', text:'ASAP — it\'s urgent',    sub:'Active leak or storm damage' },
+        { icon:'📅', text:'Within 1–2 weeks',        sub:'Planning ahead' },
+        { icon:'🗓️', text:'Next 30–60 days',         sub:'No rush, just getting quotes' },
+        { icon:'💭', text:'Just exploring',           sub:'Not sure yet' },
+      ]
+    },
+    {
+      id: 'property',
+      question: 'What\'s the property address or city?',
+      hint: 'We serve Dade, Broward & Palm Beach counties.',
+      type: 'text',
+      fields: [
+        { id:'address', placeholder:'Address or city (e.g. Pembroke Pines)', type:'text', required: true },
+      ]
+    },
+    {
+      id: 'contact',
+      question: 'Where should we send your free estimate?',
+      hint: 'We\'ll reach out within 2 hours during business hours.',
+      type: 'text',
+      fields: [
+        { id:'name',  placeholder:'Your full name',      type:'text',  required: true },
+        { id:'phone', placeholder:'Phone number',        type:'tel',   required: true },
+        { id:'email', placeholder:'Email address',       type:'email', required: false },
+      ]
+    }
+  ];
+
+  /* ── DOM REFS ───────────────────────────────────────── */
+  var overlay   = document.getElementById('rq-overlay');
+  var body      = document.getElementById('rq-body');
+  var bar       = document.getElementById('rq-bar');
+  var stepLabel = document.getElementById('rq-step-label');
+  var closeBtn  = document.getElementById('rq-close');
+
+  /* ── OPEN / CLOSE ───────────────────────────────────── */
+  function open() {
+    step = 0;
+    answers = {};
+    overlay.classList.add('rq-open');
+    document.body.style.overflow = 'hidden';
+    render();
+  }
+
+  function close() {
+    overlay.classList.remove('rq-open');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') close();
+  });
+
+  /* ── RENDER STEP ────────────────────────────────────── */
+  function render() {
+    var s = steps[step];
+    var pct = Math.round((step / steps.length) * 100);
+    bar.style.width = pct + '%';
+    stepLabel.textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
+
+    var html = '<h2 class="rq-question">' + s.question + '</h2>';
+    html += '<p class="rq-hint">' + s.hint + '</p>';
+
+    if (s.type === 'choice') {
+      html += '<div class="rq-choices">';
+      s.choices.forEach(function(c, i) {
+        var sel = answers[s.id] === i ? ' selected' : '';
+        html += '<button class="rq-choice' + sel + '" data-idx="' + i + '">' +
+          '<span class="rq-choice-icon">' + c.icon + '</span>' +
+          '<div>' +
+            '<div class="rq-choice-text">' + c.text + '</div>' +
+            (c.sub ? '<div class="rq-choice-sub">' + c.sub + '</div>' : '') +
+          '</div>' +
+          '<span class="rq-check">' +
+            '<svg viewBox="0 0 10 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M1 4l3 3 5-6"/>' +
+            '</svg>' +
+          '</span>' +
+        '</button>';
+      });
+      html += '</div>';
+      var hasAnswer = answers[s.id] !== undefined;
+      html += '<button class="rq-next" id="rq-next"' + (hasAnswer ? '' : ' disabled') + '>' +
+        'Continue ' +
+        '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12M8 2l5 5-5 5"/></svg>' +
+      '</button>';
+    }
+
+    if (s.type === 'text') {
+      html += '<div class="rq-input-group">';
+      s.fields.forEach(function(f) {
+        var val = (answers[f.id] || '');
+        html += '<input class="rq-input" id="rq-' + f.id + '" type="' + f.type + '" ' +
+          'placeholder="' + f.placeholder + (f.required ? ' *' : '') + '" value="' + val + '" autocomplete="on">';
+      });
+      html += '</div>';
+      var isLast = step === steps.length - 1;
+      html += '<button class="rq-next" id="rq-next">' +
+        (isLast ? 'Send My Request ' : 'Continue ') +
+        '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12M8 2l5 5-5 5"/></svg>' +
+      '</button>';
+    }
+
+    if (step > 0) {
+      html += '<button class="rq-back" id="rq-back">← Go back</button>';
+    }
+
+    body.innerHTML = html;
+
+    /* Choice clicks */
+    body.querySelectorAll('.rq-choice').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        body.querySelectorAll('.rq-choice').forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        answers[s.id] = parseInt(btn.dataset.idx);
+        var nextBtn = document.getElementById('rq-next');
+        if (nextBtn) nextBtn.disabled = false;
+      });
+    });
+
+    /* Next / submit */
+    var nextBtn = document.getElementById('rq-next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        if (s.type === 'text') {
+          // Validate required fields
+          var valid = true;
+          // Clear previous errors
+          body.querySelectorAll('.rq-error-msg').forEach(function(e) { e.remove(); });
+          body.querySelectorAll('.rq-input').forEach(function(inp) { inp.classList.remove('rq-error'); });
+
+          s.fields.forEach(function(f) {
+            var el = document.getElementById('rq-' + f.id);
+            if (!el) return;
+            var val = el.value.trim();
+            answers[f.id] = val;
+
+            if (f.required && !val) {
+              el.classList.add('rq-error');
+              var msg = document.createElement('p');
+              msg.className = 'rq-error-msg';
+              msg.textContent = f.id === 'phone' ? 'Phone number is required.' :
+                                f.id === 'name'  ? 'Your name is required.' :
+                                f.id === 'address' ? 'Please enter your address or city.' :
+                                'This field is required.';
+              el.insertAdjacentElement('afterend', msg);
+              valid = false;
+            } else if (f.type === 'tel' && val && !/[\d\s\-\+\(\)]{7,}/.test(val)) {
+              el.classList.add('rq-error');
+              var msg2 = document.createElement('p');
+              msg2.className = 'rq-error-msg';
+              msg2.textContent = 'Please enter a valid phone number.';
+              el.insertAdjacentElement('afterend', msg2);
+              valid = false;
+            } else if (f.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+              el.classList.add('rq-error');
+              var msg3 = document.createElement('p');
+              msg3.className = 'rq-error-msg';
+              msg3.textContent = 'Please enter a valid email address.';
+              el.insertAdjacentElement('afterend', msg3);
+              valid = false;
+            }
+          });
+
+          if (!valid) return; // Stop — show errors in place
+        }
+
+        if (step < steps.length - 1) {
+          step++;
+          render();
+          body.scrollTop = 0;
+        } else {
+          showThanks();
+        }
+      });
+    }
+
+    /* Back */
+    var backBtn = document.getElementById('rq-back');
+    if (backBtn) {
+      backBtn.addEventListener('click', function() {
+        step--;
+        render();
+        body.scrollTop = 0;
+      });
+    }
+  }
+
+  /* ── THANK YOU ──────────────────────────────────────── */
+  function showThanks() {
+    bar.style.width = '100%';
+    stepLabel.textContent = 'All done!';
+
+    body.innerHTML =
+      '<div class="rq-thanks">' +
+        '<div class="rq-thanks-icon">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>' +
+            '<polyline points="22 4 12 14.01 9 11.01"/>' +
+          '</svg>' +
+        '</div>' +
+        '<h3>You\'re all set, ' + (answers.name ? answers.name.split(' ')[0] : 'friend') + '! 🎉</h3>' +
+        '<p>We\'ve received your request and will reach out to <strong>' + (answers.phone || answers.email || 'you') + '</strong> within 2 hours to confirm your free estimate.</p>' +
+        '<button class="rq-thanks-close" id="rq-done">Back to site</button>' +
+      '</div>';
+
+    document.getElementById('rq-done').addEventListener('click', close);
+
+    /* ── Send to GHL webhook — replace URL with yours ── */
+    /*
+    fetch('YOUR_GHL_WEBHOOK_URL', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(answers)
+    });
+    */
+    console.log('Quote request:', answers);
+  }
+
+  /* ── TRIGGER: any element with data-rq-open ─────────── */
+  function bindTriggers() {
+    document.querySelectorAll('[data-rq-open]').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        open();
+      });
+    });
+  }
+
+  /* Run on DOM ready */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindTriggers);
+  } else {
+    bindTriggers();
+  }
+
+  /* Expose globally so any button can call it */
+  window.rqOpen = open;
+
+})();
+</script>
+
+<!-- ════════════════════════════════════════════════════════════
+     11. GTRANSLATE — fixed bubble bottom-right
+     ════════════════════════════════════════════════════════════ -->
+<style>
+  .gtranslate_wrapper {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    z-index: 9999 !important;
+  }
+</style>
+
+<div class="gtranslate_wrapper"></div>
+<script>
+  window.gtranslateSettings = {
+    "default_language": "en",
+    "detect_browser_language": true,
+    "languages": ["en", "es", "pt"],
+    "wrapper_selector": ".gtranslate_wrapper",
+    "switcher_horizontal_position": "inline",
+    "float_switcher_open_direction": "top",
+    "alt_flags": { "en": "usa", "es": "mexico" }
+  };
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+
+</body>
+</html>
