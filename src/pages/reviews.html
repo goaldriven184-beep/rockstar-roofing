@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Leave a Review | Rockstar Roofing, Inc.</title>
+  <meta name="description" content="Thank you from our family to yours. Leave Rockstar Roofing a quick review on Google, Facebook or Nextdoor.">
+  <!-- Customer review hub: reached from a direct link, kept out of search results. -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{SITE_URL}}/reviews">
+  <meta name="theme-color" content="#0d2b5e">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #081d40; }
+
+    .rr-review-hub{
+      --navy:#0d2b5e;
+      --navy-deep:#081d40;
+      --gold:#c89828;
+      --gold-soft:#e6b84a;
+      --panel:#f1f3f6;
+      --slate:#586078;
+      --white:#ffffff;
+      --line:rgba(255,255,255,.14);
+      --ease:cubic-bezier(.22,.61,.36,1);
+
+      font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+      background:radial-gradient(120% 90% at 50% -10%, #123a7d 0%, var(--navy) 42%, var(--navy-deep) 100%);
+      color:var(--white);
+      min-height:100vh;min-height:100dvh;
+      display:flex;justify-content:center;
+      margin:0;
+      padding:
+        max(24px, env(safe-area-inset-top)) 18px
+        max(28px, env(safe-area-inset-bottom)) 18px;
+      -webkit-font-smoothing:antialiased;
+      -webkit-text-size-adjust:100%;
+    }
+    .rr-review-hub *{box-sizing:border-box;margin:0;padding:0}
+
+    .rr-review-hub .wrap{width:100%;max-width:440px;display:flex;flex-direction:column}
+
+    .rr-review-hub .crest{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+      font-size:1.18rem;letter-spacing:.02em;line-height:1;
+      text-align:center;
+    }
+    .rr-review-hub .crest .emoji{filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+    .rr-review-hub .rule{
+      height:2px;width:64px;margin:14px auto 0;border-radius:2px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+
+    .rr-review-hub .hero{text-align:center;margin-top:30px}
+    .rr-review-hub .stars{font-size:1.55rem;letter-spacing:.14em;color:var(--gold);line-height:1;
+      display:inline-flex;gap:2px}
+    .rr-review-hub .stars span{opacity:0;transform:translateY(6px) scale(.6);
+      animation:rr-pop .5s var(--ease) forwards}
+    .rr-review-hub .stars span:nth-child(1){animation-delay:.15s}
+    .rr-review-hub .stars span:nth-child(2){animation-delay:.27s}
+    .rr-review-hub .stars span:nth-child(3){animation-delay:.39s}
+    .rr-review-hub .stars span:nth-child(4){animation-delay:.51s}
+    .rr-review-hub .stars span:nth-child(5){animation-delay:.63s}
+    @keyframes rr-pop{to{opacity:1;transform:translateY(0) scale(1)}}
+    .rr-review-hub h1{
+      font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+      font-size:2.05rem;line-height:1.06;margin-top:16px;letter-spacing:-.01em;
+    }
+    .rr-review-hub h1 .accent{color:var(--gold-soft)}
+    .rr-review-hub .sub{color:#c4cfe4;font-size:1.02rem;line-height:1.5;margin-top:14px;
+      max-width:34ch;margin-left:auto;margin-right:auto}
+
+    .rr-review-hub .btns{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+    .rr-review-hub .btn{
+      display:flex;align-items:center;gap:14px;
+      text-decoration:none;color:var(--navy);
+      background:var(--white);border-radius:16px;
+      padding:16px 18px;
+      box-shadow:0 6px 20px rgba(0,0,0,.22);
+      transition:transform .18s var(--ease), box-shadow .18s var(--ease);
+      position:relative;overflow:hidden;
+    }
+    .rr-review-hub .btn:active{transform:scale(.985)}
+    @media(hover:hover){.rr-review-hub .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.3)}}
+    .rr-review-hub .btn .ic{width:40px;height:40px;flex:0 0 40px;border-radius:11px;
+      display:flex;align-items:center;justify-content:center;font-weight:700}
+    .rr-review-hub .btn .txt{flex:1;text-align:left}
+    .rr-review-hub .btn .lead{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+      font-size:1.06rem;line-height:1.1;color:var(--navy)}
+    .rr-review-hub .btn .note{font-size:.82rem;color:var(--slate);margin-top:2px}
+    .rr-review-hub .btn .arrow{color:var(--slate);font-size:1.2rem;transition:transform .18s var(--ease)}
+    @media(hover:hover){.rr-review-hub .btn:hover .arrow{transform:translateX(3px)}}
+    .rr-review-hub .btn.primary{background:linear-gradient(180deg,#fff,#fbfcff)}
+    .rr-review-hub .btn.primary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+      background:linear-gradient(180deg,var(--gold-soft),var(--gold))}
+
+    .rr-review-hub .ic-google{background:#fff;border:1px solid #eceef2}
+    .rr-review-hub .ic-fb{background:#1877f2;color:#fff}
+    .rr-review-hub .ic-nd{background:#8ed500;color:#0a3200}
+
+    .rr-review-hub .ic svg{width:22px;height:22px;display:block}
+
+    .rr-review-hub details.tip{
+      margin-top:22px;background:rgba(255,255,255,.06);
+      border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    }
+    .rr-review-hub details.tip summary{
+      list-style:none;cursor:pointer;padding:15px 18px;
+      font-weight:600;font-size:.95rem;color:#dce4f4;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .rr-review-hub details.tip summary::-webkit-details-marker{display:none}
+    .rr-review-hub details.tip summary .chev{transition:transform .2s var(--ease);color:var(--gold-soft)}
+    .rr-review-hub details.tip[open] summary .chev{transform:rotate(180deg)}
+    .rr-review-hub .tip-body{padding:0 18px 18px;color:#b8c3da;font-size:.92rem;line-height:1.6}
+    .rr-review-hub .tip-body ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:7px}
+    .rr-review-hub .tip-body li{padding-left:20px;position:relative}
+    .rr-review-hub .tip-body li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:.8rem;top:1px}
+    .rr-review-hub .tip-body em{color:#e7edf8;font-style:normal;font-weight:600}
+
+    .rr-review-hub footer{margin-top:32px;text-align:center;color:#8ea0c0;font-size:.8rem;line-height:1.6}
+    .rr-review-hub footer .tag{color:var(--gold-soft);font-weight:600;letter-spacing:.02em}
+    .rr-review-hub footer a{color:#b8c3da;text-decoration:none}
+    .rr-review-hub footer .lic{margin-top:8px;font-size:.72rem;color:#6f83a8}
+
+    @media (prefers-reduced-motion: reduce){
+      .rr-review-hub .stars span{animation:none;opacity:1;transform:none}
+      .rr-review-hub .btn{transition:none}
+    }
+  </style>
+</head>
+<body>
+
+<main class="rr-review-hub">
+  <div class="wrap">
+
+    <div class="crest">
+      <span>R<span class="emoji">🪨</span>CKST<span class="emoji">⭐</span>R&nbsp;ROOFING,&nbsp;INC.</span>
+    </div>
+    <div class="rule"></div>
+
+    <div class="hero">
+      <div class="stars" aria-hidden="true">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <h1>Thank you from <span class="accent">our family</span> to yours.</h1>
+      <p class="sub">If we earned it, a quick review means the world to a small, family-run shop like ours. Pick wherever's easiest — a sentence or two in your own words is perfect.</p>
+    </div>
+
+    <div class="btns">
+      <!-- Swap these three href="" links anytime. -->
+      <a class="btn primary" href="https://g.page/r/CfIT-H_bUffWEBM/review" target="_blank" rel="noopener">
+        <span class="ic ic-google">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="lead">Review us on Google</span>
+          <span class="note">Fastest — and helps neighbors find us</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="btn" href="https://www.facebook.com/profile.php?id=100090899373976&sk=reviews" target="_blank" rel="noopener">
+        <span class="ic ic-fb">
+          <svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 21v-8h2.7l.4-3.13H13.5V7.87c0-.9.25-1.52 1.54-1.52h1.65V3.55A22 22 0 0 0 14.28 3.4c-2.38 0-4.01 1.45-4.01 4.12v2.35H7.56V13h2.71v8h3.23z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="lead">Recommend us on Facebook</span>
+          <span class="note">Tap “Yes” and share a line</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="btn" href="https://nextdoor.com/pages/rockstar-roofing-inc-pembroke-pines-fl?init_source=org_pages" target="_blank" rel="noopener">
+        <span class="ic ic-nd">
+          <svg viewBox="0 0 24 24"><path fill="#0a3200" d="M12 3 4 8.5V21h5v-6h6v6h5V8.5L12 3z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="lead">Recommend us on Nextdoor</span>
+          <span class="note">Reach your Pembroke Pines neighbors</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+    <details class="tip">
+      <summary><span>Not sure what to say?</span><span class="chev">⌄</span></summary>
+      <div class="tip-body">
+        No script needed — just mention whatever stood out:
+        <ul>
+          <li>How <em>Troy &amp; the crew</em> treated you and your home</li>
+          <li>Communication &amp; updates during the job</li>
+          <li>The <em>cleanup</em> when they finished</li>
+          <li>How the finished roof looks</li>
+          <li>Whether it landed on time</li>
+        </ul>
+      </div>
+    </details>
+
+    <footer>
+      <div class="tag">#RoofingMadeEasy</div>
+      <div style="margin-top:8px">
+        <a href="tel:19545591847">954.559.1847</a> &nbsp;·&nbsp;
+        <a href="mailto:CT@ROCKSTARFL.COM">CT@ROCKSTARFL.COM</a>
+      </div>
+      <div class="lic">Licensed &amp; Insured · CCC1333039 | CGC1530151</div>
+    </footer>
+
+  </div>
+</main>
+
+</body>
+</html>
