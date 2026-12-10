@@ -31,6 +31,8 @@
 	@slash path_regexp slash ^/(.+)/$
 	redir @slash /{re.slash.1} 301
 
+	# /es is both a page (es.html) and a folder (es/<page>.html): serve the page.
+	rewrite /es /es.html
 	try_files {path} {path}.html
 	file_server
 

@@ -4,6 +4,8 @@ COPY . .
 # Canonical domain used in <link rel="canonical">, sitemap.xml and structured data.
 ARG SITE_URL=https://rockstarfl.com
 ENV SITE_URL=$SITE_URL
+# Pull the current review count and rating before building.
+RUN node scripts/update-reviews.mjs
 RUN node build.mjs
 
 FROM caddy:2-alpine

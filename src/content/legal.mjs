@@ -38,7 +38,8 @@ export const LEGAL_PAGES = [
 <p>Some content on this site is provided by other companies. When it loads, that company receives your IP address and may set its own cookies under its own privacy policy.</p>
 <ul>
   <li><strong>Google Maps.</strong> The map in the contact section loads only if you choose "Accept all" or press "Load Google Map". See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
-  <li><strong>Customer reviews widget.</strong> The reviews shown on the homepage are loaded from our reputation management provider.</li>
+  <li><strong>Customer reviews.</strong> The reviews shown on the homepage are loaded from our reputation management provider. If you choose "Accept all", your browser also checks that provider at most once a day for our current review count.</li>
+  <li><strong>National Weather Service.</strong> To show a storm alert banner during hurricane, tropical storm, tornado or severe thunderstorm warnings, your browser asks the U.S. National Weather Service (weather.gov) for active alerts at our office's location. Your location is not used or sent; the request reveals only your IP address, as any web request does.</li>
   <li><strong>Links to other sites.</strong> Our Google, Facebook, Instagram and Nextdoor profiles are plain links. Those sites receive information only if you follow the link.</li>
 </ul>
 <p>If your browser sends a Global Privacy Control signal, we treat it as a choice of "Essential only" and do not load the Google map unless you ask for it.</p>

@@ -238,10 +238,10 @@ export const PAGES = [
     title: 'Residential Roofing in Pembroke Pines, FL | Rockstar Roofing',
     desc: 'Residential roofing in Pembroke Pines and South Florida: new roofs, repairs and inspections for tile, shingle and metal. Licensed, insured. (954) 559-1847.',
     h1: 'Residential roofing in South Florida from a crew your neighbors recommend',
-    lead: 'More than 660 homeowners have given us five stars on Google. We replace, repair and look after roofs on houses, townhomes and villas from our base in Pembroke Pines.',
+    lead: 'Our customers rate us {{RATING}} across {{REVIEWS}} reviews. We replace, repair and look after roofs on houses, townhomes and villas from our base in Pembroke Pines.',
     img: '698ee2db24813c29c11d134e',
     imgAlt: 'South Florida home with a GAF Timberline HDZ shingle roof in Barkwood',
-    facts: [['License', 'CCC1333039'], ['Google rating', '5.0 from 663 reviews'], ['Experience', '24 years combined'], ['Estimate', 'Free']],
+    facts: [['License', 'CCC1333039'], ['Rating', '{{RATING}} from {{REVIEWS}} reviews'], ['Experience', '24 years combined'], ['Estimate', 'Free']],
     body: `
 <h2>What we can do for your home</h2>
 <p>Your roof protects everything else you own. Whatever state it is in, there is a clear next step:</p>
@@ -267,7 +267,7 @@ export const PAGES = [
 <h2>Why homeowners call us</h2>
 <ul>
   <li><strong>Licensed and insured.</strong> State-certified roofing contractor, license CCC1333039.</li>
-  <li><strong>Proven with your neighbors.</strong> A 5.0 Google rating across 663 reviews.</li>
+  <li><strong>Proven with your neighbors.</strong> A {{RATING}} rating across {{REVIEWS}} customer reviews.</li>
   <li><strong>Fast.</strong> Most replacements are finished in one to three days.</li>
   <li><strong>Easy to afford.</strong> Free estimates and financing, including 0% options.</li>
 </ul>`,

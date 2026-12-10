@@ -49,7 +49,7 @@ export const ES = {
   'We are roofers who love what we do and guarantee you peace of mind through high quality, reliable and logistically expedited roofing services. We operate in Dade-Broward-Palm Beach areas with 24 years of combined roof experience.':
     'Somos techeros que amamos lo que hacemos y le garantizamos tranquilidad con un servicio de techos de alta calidad, confiable y ágil. Trabajamos en Dade, Broward y Palm Beach, con 24 años de experiencia combinada en techos.',
   'Learn More': 'Conozca Más',
-  '5.0 on Google from 663 reviews': '5.0 en Google con 663 reseñas',
+  '{{RATING}} stars from {{REVIEWS}} customer reviews': '{{RATING}} estrellas en {{REVIEWS}} reseñas de clientes',
   'Rockstar Roofing hero': 'Portada de Rockstar Roofing',
   'Pause video': 'Pausar video',
   'Play video': 'Reproducir video',
@@ -58,7 +58,7 @@ export const ES = {
   // Drawer
   'About Rockstar Roofing': 'Sobre Rockstar Roofing',
   'Years of combined experience': 'Años de experiencia combinada',
-  'Google rating · 663 reviews': 'Calificación en Google · 663 reseñas',
+  'Customer rating · {{REVIEWS}} reviews': 'Calificación de clientes · {{REVIEWS}} reseñas',
   'Projects completed': 'Proyectos terminados',
   'Counties served: Dade, Broward, Palm Beach': 'Condados que atendemos: Dade, Broward, Palm Beach',
   'Residential &amp; Commercial': 'Residencial y Comercial',
@@ -77,8 +77,9 @@ export const ES = {
   'Call Now · (954) 559-1847': 'Llame Ahora · (954) 559-1847',
 
   // Trust band
-  '663 Google reviews': '663 reseñas en Google',
-  'recommend us on Facebook, 362 reviews': 'nos recomiendan en Facebook, 362 reseñas',
+  'from {{REVIEWS}} customer reviews': 'en {{REVIEWS}} reseñas de clientes',
+  '1 to 3 days': '1 a 3 días',
+  'for most roof replacements': 'para la mayoría de los reemplazos de techo',
   '24 years': '24 años',
   'of combined roofing experience': 'de experiencia combinada en techos',
   'Licensed': 'Con licencia',
@@ -126,8 +127,8 @@ export const ES = {
   'A family-run roofing crew from Pembroke Pines': 'Un equipo familiar de techeros de Pembroke Pines',
   'Rockstar Roofing is a small, family-run shop with 24 years of combined roofing experience. We are roofers who love what we do, and we built the business on one promise:':
     'Rockstar Roofing es una empresa pequeña y familiar con 24 años de experiencia combinada en techos. Somos techeros que amamos lo que hacemos, y levantamos el negocio sobre una promesa:',
-  'For you, that means a clear price in writing, a crew that shows up when we say, a roof that is usually finished in one to three days, and a yard left clean. More than 660 neighbors have given us five stars for it.':
-    'Para usted, eso significa un precio claro por escrito, un equipo que llega cuando lo promete, un techo que normalmente queda listo en uno a tres días y un patio limpio al terminar. Más de 660 vecinos nos han dado cinco estrellas por eso.',
+  'For you, that means a clear price in writing, a crew that shows up when we say, a roof that is usually finished in one to three days, and a yard left clean. It is why our customers rate us {{RATING}} across {{REVIEWS}} reviews.':
+    'Para usted, eso significa un precio claro por escrito, un equipo que llega cuando lo promete, un techo que normalmente queda listo en uno a tres días y un patio limpio al terminar. Por eso nuestros clientes nos califican con {{RATING}} en {{REVIEWS}} reseñas.',
   'Licensed and insured': 'Con licencia y seguro',
   'Roofing CCC1333039, general contractor CGC1530151': 'Techos CCC1333039, contratista general CGC1530151',
   'Hurricane-zone approved': 'Aprobado para zona de huracanes',
@@ -157,8 +158,8 @@ export const ES = {
   // Reviews
   'Customer Reviews': 'Reseñas de Clientes',
   'What Our Customers Say': 'Lo Que Dicen Nuestros Clientes',
-  'Rated 5.0 on Google from 663 reviews, and recommended by 100% of 362 reviewers on Facebook.':
-    'Calificación de 5.0 en Google con 663 reseñas, y recomendados por el 100% de 362 reseñas en Facebook.',
+  'Rated {{RATING}} from {{REVIEWS}} customer reviews. Read them for yourself:':
+    'Calificación de {{RATING}} en {{REVIEWS}} reseñas de clientes. Léalas usted mismo:',
   'Read our Google reviews': 'Lea nuestras reseñas en Google',
   'See us on Facebook': 'Véanos en Facebook',
   'Find us on Nextdoor': 'Encuéntrenos en Nextdoor',
@@ -299,10 +300,37 @@ export const ES = {
   '35 years, non-prorated': '35 años, sin prorrateo',
   'Coastal homes, low slopes, modern architecture': 'Casas en la costa, pendientes bajas, arquitectura moderna',
   'Free estimates. Licensed and insured, CCC1333039.': 'Estimados gratis. Con licencia y seguro, CCC1333039.',
+  // Content page template (service and city pages)
+  'Breadcrumb': 'Ruta de navegación',
+  'Contact Rockstar Roofing': 'Contacte a Rockstar Roofing',
+  'Free estimates, Monday to Friday 8am to 6pm': 'Estimados gratis, de lunes a viernes de 8am a 6pm',
+  'from {{REVIEWS}} customer reviews': 'en {{REVIEWS}} reseñas de clientes',
+  'Talk to a roofer, not a form': 'Hable con un techero, no con un formulario',
+  'Tell us what is going on with your roof. You get a straight answer and a free estimate, with no pressure to sign.':
+    'Cuéntenos qué le pasa a su techo. Recibirá una respuesta clara y un estimado gratis, sin presión para firmar.',
+  'Monday to Friday, 8am to 6pm': 'De lunes a viernes, de 8am a 6pm',
+  '24-hour response for storm emergencies': 'Respuesta en 24 horas para emergencias por tormenta',
+  'Licensed and insured, CCC1333039': 'Con licencia y seguro, CCC1333039',
+  'Related': 'Relacionado',
+  'Questions people ask us': 'Preguntas que nos hacen',
+  'Keep reading': 'Siga leyendo',
+
+  // Roof check
+  '30-Second Roof Check': 'Revisión de Techo en 30 Segundos',
+  'How Much Life Is Left in Your Roof?': '¿Cuánta Vida le Queda a Su Techo?',
+  "Pick your roof and the year it went on. You get its age, where it sits in a normal South Florida lifespan, and what Florida's 15-year insurance rule means for you.":
+    'Elija su techo y el año en que se instaló. Verá su edad, en qué punto está de una vida normal en el sur de la Florida y qué significa para usted la regla de seguros de 15 años de la Florida.',
+  'Your roof is': 'Su techo es de',
+  'Installed in': 'Instalado en',
+  'Today': 'Hoy',
+  'years old': 'años',
+  'General information, not an inspection or insurance advice. Every roof is different; ask your insurance agent about your policy.':
+    'Información general, no es una inspección ni asesoría de seguros. Cada techo es distinto; consulte a su agente de seguros sobre su póliza.',
 };
 
 // Text that scripts build from parts. Applied in the browser on the Spanish page.
 export const ES_PATTERNS = [
+  ['^(\\d+) colors we install\\. Press one for its full details\\.$', '$1 colores que instalamos. Toque uno para ver todos los detalles.'],
   ['^(\\d+) styles?$', '$1 estilos'],
   ['^(\\d+) colors in this line$', '$1 colores en esta línea'],
   ['^(.+) roof in (.+)$', 'Techo $1 en $2'],

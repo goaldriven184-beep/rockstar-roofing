@@ -382,3 +382,9 @@ html[lang="en"] .rs-lang a[data-lang="en"], html[lang="es"] .rs-lang a[data-lang
   .rs-consent-actions { flex-direction: column-reverse; }
   .rs-consent-btn { width: 100%; }
 }
+
+/* Live storm alert */
+.rs-storm { position: relative; z-index: 10000; background: #b3261e; color: #fff; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 10px 16px; text-align: center; font-size: 0.9rem; font-weight: 600; line-height: 1.4; }
+.rs-storm[hidden] { display: none; }
+.rs-storm-call { color: #fff; background: rgba(0, 0, 0, 0.22); padding: 6px 12px; border-radius: 6px; text-decoration: none; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center; }
+.rs-storm-call:hover { background: rgba(0, 0, 0, 0.35); }

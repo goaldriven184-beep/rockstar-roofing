@@ -7,8 +7,27 @@ import { PAGES as CORE_PAGES, COLORS } from './src/content/pages.mjs';
 import { CITY_PAGES, CORE_CITIES } from './src/content/cities.mjs';
 import { LEGAL_PAGES } from './src/content/legal.mjs';
 import { ES, ES_PATTERNS } from './src/i18n/es.mjs';
+import { PAGES_ES_A } from './src/content/pages.es.a.mjs';
+import { PAGES_ES_B } from './src/content/pages.es.b.mjs';
+import { CITY_PAGES_ES } from './src/content/cities.es.mjs';
 
 const PAGES = [...CORE_PAGES, ...CITY_PAGES];
+
+// Rating and review count, refreshed by scripts/update-reviews.mjs before each production build.
+const REVIEWS = JSON.parse(readFileSync('src/content/reviews.json', 'utf8'));
+const REVIEW_VARS = {
+  RATING: Number(REVIEWS.rating).toFixed(1),
+  REVIEWS: REVIEWS.count.toLocaleString('en-US'),
+  REVIEWS_RAW: String(REVIEWS.count),
+};
+const reviewText = (s) => s.replace(/\{\{(RATING|REVIEWS|REVIEWS_RAW)\}\}/g, (_, k) => REVIEW_VARS[k]);
+// The Spanish dictionary is keyed on the English text as built, so it gets the same numbers.
+for (const [k, v] of Object.entries(ES)) {
+  const k2 = reviewText(k);
+  if (k2 !== k) { delete ES[k]; ES[k2] = reviewText(v); }
+}
+// Spanish text for each content page, keyed by slug. Images, links and structure come from the English page.
+const ES_PAGES = Object.fromEntries([...PAGES_ES_A, ...PAGES_ES_B, ...CITY_PAGES_ES].map((p) => [p.slug, p]));
 
 const SITE_URL = (process.env.SITE_URL || 'https://rockstarfl.com').replace(/\/+$/, '');
 const SRC = 'src', OUT = 'dist';
@@ -21,6 +40,7 @@ const SITEMAP = [
   { path: '/manufacturers', priority: '0.8' },
   { path: '/before-and-after', priority: '0.6' },
   { path: '/es', priority: '0.9' },
+  ...PAGES.filter((p) => ES_PAGES[p.slug]).map((p) => ({ path: `/es/${p.slug}` })),
   ...LEGAL_PAGES.map((p) => ({ path: `/${p.slug}`, priority: '0.3' })),
 ];
 
@@ -75,6 +95,7 @@ const partial = (name) => read(join(SRC, 'partials', `${name}.html`)).trim();
 
 const IMG_SIZES = JSON.parse(read(join(SRC, 'content/img-sizes.json')));
 const escAttr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const LABELS_ES = { manufacturers: 'Fabricantes que instalamos', ...Object.fromEntries(Object.values(ES_PAGES).map((p) => [p.slug, p.label])) };
 const LABELS = { manufacturers: 'Manufacturers we install', ...Object.fromEntries(PAGES.map((p) => [p.slug, p.label])) };
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 const PHONE_ICON = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/></svg>';
@@ -91,8 +112,11 @@ function swatches(key) {
 }
 
 // One template for every content page: a single h1, h2 sections, h3 sub-points.
-function contentPage(p) {
-  const url = `{{SITE_URL}}/${p.slug}`;
+function contentPage(p, lang = 'en') {
+  const es = lang === 'es';
+  const labels = es ? LABELS_ES : LABELS;
+  const url = `{{SITE_URL}}${es ? '/es' : ''}/${p.slug}`;
+  const hasEs = Boolean(ES_PAGES[p.slug]);
   const img = `/assets/img/${p.img}.webp`;
   const [w, h] = IMG_SIZES[img] || [1200, 900];
   const business = { '@id': '{{SITE_URL}}/#business' };
@@ -100,7 +124,7 @@ function contentPage(p) {
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: '{{SITE_URL}}/' },
+        { '@type': 'ListItem', position: 1, name: es ? 'Inicio' : 'Home', item: `{{SITE_URL}}/${es ? 'es' : ''}` },
         { '@type': 'ListItem', position: 2, name: p.label, item: url },
       ],
     },
@@ -130,6 +154,10 @@ function contentPage(p) {
   <meta name="description" content="${escAttr(p.desc)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${url}">
+  ${hasEs ? `<link rel="alternate" hreflang="en" href="{{SITE_URL}}/${p.slug}">
+  <link rel="alternate" hreflang="es" href="{{SITE_URL}}/es/${p.slug}">
+  <link rel="alternate" hreflang="x-default" href="{{SITE_URL}}/${p.slug}">
+  ${es ? '' : langRedirect(`/es/${p.slug}`)}` : ''}
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escAttr(p.title)}">
   <meta property="og:description" content="${escAttr(p.desc)}">
@@ -160,7 +188,7 @@ function contentPage(p) {
         <a class="pg-call" href="tel:+19545591847">${PHONE_ICON}Call (954) 559-1847</a>
         <span class="pg-actions-note">Free estimates, Monday to Friday 8am to 6pm</span>
       </div>
-      <p class="pg-proof"><span aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google from 663 reviews</p>
+      <p class="pg-proof"><span aria-hidden="true">★★★★★</span> <strong>{{RATING}}</strong> from {{REVIEWS}} customer reviews</p>
     </div>
     <figure class="pg-photo">
       <img src="${img}" alt="${escAttr(p.imgAlt)}" width="${w}" height="${h}" fetchpriority="high">
@@ -188,7 +216,7 @@ function contentPage(p) {
       </div>
       <div class="pg-rail-links">
         <p>Related</p>
-        <ul>${p.related.slice(0, 4).map((s) => `<li><a href="/${s}">${LABELS[s]}</a></li>`).join('')}</ul>
+        <ul>${p.related.slice(0, 4).map((s) => `<li><a href="/${s}">${labels[s]}</a></li>`).join('')}</ul>
       </div>
     </aside>
   </div>
@@ -200,7 +228,7 @@ function contentPage(p) {
 
   <section class="pg-related" aria-labelledby="related-title">
     <h2 id="related-title">Keep reading</h2>
-    <ul>${p.related.map((s) => `<li><a href="/${s}">${LABELS[s]}</a></li>`).join('')}</ul>
+    <ul>${p.related.map((s) => `<li><a href="/${s}">${labels[s]}</a></li>`).join('')}</ul>
   </section>
 </main>
 
@@ -278,20 +306,25 @@ function esText(raw) {
   if (out === undefined) { esMissing.add(key); return raw; }
   return raw.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a, z) => a + out + z);
 }
-function toSpanish(html) {
+function toSpanish(html, { enPath = '/', home = false } = {}) {
   const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->)/);
   return parts.map((part, i) => {
-    if (i % 2) return /"@type":"FAQPage"/.test(part) ? '' : part;
+    if (i % 2) return home && /"@type":"FAQPage"/.test(part) ? '' : part;
     return part
       .replace(/>([^<>]+)</g, (_, t) => `>${esText(t)}<`)
       .replace(/\b(alt|aria-label|title|content)="([^"]*)"/g, (m, attr, v) => {
         if (attr === 'content' && (/^(https?:|#|width=|index)/.test(v) || !/ /.test(v))) return m;
         return `${attr}="${esText(v)}"`;
       })
-      .replace(/<a ([^>]*?)href="\/(#[\w-]+)?"/g, (m, pre, frag) =>
-        /data-lang="en"/.test(m) ? m : `<a ${pre}href="/es${frag || ''}"`);
+      .replace(/<a ([^>]*?)href="\/([\w-]*)(#[\w-]+)?"/g, (m, pre, slug, frag) => {
+        if (/data-lang=/.test(m)) return m;
+        if (slug && !ES_PAGES[slug]) return m;
+        return `<a ${pre}href="/es${slug ? `/${slug}` : ''}${frag || ''}"`;
+      })
+      .replace('data-lang="en" lang="en" href="/"', `data-lang="en" lang="en" href="${enPath}"`)
+      .replace(/(data-lang="es" lang="es" href=")[^"]*"/, `$1/es${enPath === '/' ? '' : enPath}"`);
   }).join('')
-    .replace('<html lang="en">', '<html lang="es">')
+    .replace('<html lang="en"', '<html lang="es"')
     .replace(`<link rel="canonical" href="${SITE_URL}/">`, `<link rel="canonical" href="${SITE_URL}/es">`)
     .replace(`<meta property="og:url" content="${SITE_URL}/">`, `<meta property="og:url" content="${SITE_URL}/es">`)
     .replace('"inLanguage":"en-US"', '"inLanguage":"es-US"')
@@ -316,7 +349,8 @@ walk(document.body)})();
 jsVersion['es.js'] = hash(esClient);
 writeFileSync(join(OUT, 'assets/js', 'es.js'), esClient);
 
-const LANG_REDIRECT = `<script>(function(){try{if(!localStorage.getItem('rs-lang')&&/^es\\b/i.test(navigator.language||''))location.replace('/es'+location.hash)}catch(e){}})();</script>`;
+function langRedirect(to) { return `<script>(function(){try{if(!localStorage.getItem('rs-lang')&&/^es\\b/i.test(navigator.language||''))location.replace('${to}'+location.hash)}catch(e){}})();</script>`; }
+const LANG_REDIRECT = langRedirect('/es');
 
 function render(html) {
   return html
@@ -328,19 +362,31 @@ function render(html) {
       `<style>${names.trim().split(/\s+/).map((n) => minCss(read(join(SRC, 'css', `${n}.css`)))).join('')}</style>`)
     .replace(/(\/assets\/js\/([\w-]+\.js))"/g, (m, url, name) =>
       jsVersion[name] ? `${url}?v=${jsVersion[name]}"` : m)
-    .replace(/\{\{SITE_URL\}\}/g, SITE_URL);
+    .replace(/<html lang="(\w+)">/, `<html lang="$1" data-reviews="${REVIEWS.count}">`)
+    .replace(/\{\{SITE_URL\}\}/g, SITE_URL)
+    .replace(/\{\{(RATING|REVIEWS|REVIEWS_RAW)\}\}/g, (_, k) => REVIEW_VARS[k]);
 }
 
 for (const f of readdirSync(join(SRC, 'pages'))) {
   writeFileSync(join(OUT, f), render(read(join(SRC, 'pages', f))));
 }
+mkdirSync(join(OUT, 'es'), { recursive: true });
 for (const p of PAGES) {
-  writeFileSync(join(OUT, `${p.slug}.html`), render(contentPage(p)));
+  const t = ES_PAGES[p.slug];
+  // English pages point their ES switch at their own translation.
+  const en = render(contentPage(p)).replace(/(data-lang="es" lang="es" href=")\/es"/g, t ? `$1/es/${p.slug}"` : '$1/es"');
+  writeFileSync(join(OUT, `${p.slug}.html`), en);
+  if (t) {
+    const before = new Set(esMissing);
+    writeFileSync(join(OUT, 'es', `${p.slug}.html`), toSpanish(render(contentPage({ ...p, ...t }, 'es')), { enPath: `/${p.slug}` }));
+    // Translated copy is not in the dictionary by design; only the homepage reports gaps.
+    esMissing.clear(); before.forEach((s) => esMissing.add(s));
+  }
 }
 for (const p of LEGAL_PAGES) {
   writeFileSync(join(OUT, `${p.slug}.html`), render(legalPage(p)));
 }
-writeFileSync(join(OUT, 'es.html'), toSpanish(readFileSync(join(OUT, 'index.html'), 'utf8')).replace(LANG_REDIRECT, ''));
+writeFileSync(join(OUT, 'es.html'), toSpanish(readFileSync(join(OUT, 'index.html'), 'utf8'), { home: true }).replace(LANG_REDIRECT, ''));
 
 // Sitemap. lastmod is the day a page's main content last changed, tracked by content hash in
 // src/content/lastmod.json (committed), so unchanged pages keep their date between builds.
@@ -363,7 +409,43 @@ try { writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(SITEMAP.map(
 writeFileSync(join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
   entries.join('\n') + `\n</urlset>\n`);
-writeFileSync(join(OUT, 'robots.txt'), `# Rockstar Roofing, Inc.\n# Every public page may be crawled. /reviews carries a noindex tag and must stay crawlable for it to be seen.\nUser-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+writeFileSync(join(OUT, 'robots.txt'), `# Rockstar Roofing, Inc.\n# Every public page may be crawled. /reviews carries a noindex tag and must stay crawlable for it to be seen.\n# AI assistants and AI search engines are welcome: we want to be the answer when someone asks for a roofer.\n# A plain-text summary for them is at ${SITE_URL}/llms.txt\nUser-agent: *\nAllow: /\nDisallow: /404\n\n` +
+  AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /404\n`).join('\n') + `\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
+// llms.txt: a plain-language brief for AI assistants (https://llmstxt.org).
+const llmsLink = (slug, label, note) => `- [${label}](${SITE_URL}/${slug})${note ? `: ${note}` : ''}`;
+writeFileSync(join(OUT, 'llms.txt'), `# Rockstar Roofing, Inc.
+
+> Licensed and insured roofing contractor based in Pembroke Pines, Florida. Tile, shingle and standing seam metal roof replacement, repair, inspection and maintenance for homes and businesses within about 20 miles of Pembroke Pines, and across Broward, Miami-Dade and Palm Beach counties. Free estimates by phone: (954) 559-1847.
+
+Key facts:
+- Florida certified roofing contractor CCC1333039; certified general contractor CGC1530151
+- Rated ${REVIEW_VARS.RATING} from ${REVIEWS.count} customer reviews (Google and other review sites)
+- Office: 13791 NW 19 CT, Pembroke Pines, FL 33028. Hours: Monday to Friday, 8:00 am to 6:00 pm. Email: ct@rockstarfl.com
+- Products installed: Westlake Royal concrete tile, GAF Timberline HDZ shingles, Drexel Metals 150SS standing seam metal (Miami-Dade NOA approved)
+- Most roof replacements are finished in 1 to 3 days on site; financing available, including 0% options
+- The website has no contact forms; the way to reach the company is by phone
+- Spanish version of the site: ${SITE_URL}/es
+
+## Services
+${CORE_PAGES.filter((p) => !p.kind).map((p) => llmsLink(p.slug, p.label, p.desc)).join('\n')}
+
+## Roof types
+${CORE_PAGES.filter((p) => p.kind === 'type').map((p) => llmsLink(p.slug, p.label, p.desc)).join('\n')}
+- [Manufacturers we install](${SITE_URL}/manufacturers)
+
+## Areas served
+${[...CORE_PAGES.filter((p) => p.kind === 'area'), ...CITY_PAGES].map((p) => llmsLink(p.slug, p.label)).join('\n')}
+
+## Tools
+- [Roof visualizer](${SITE_URL}/before-and-after): upload a photo of a house and try roof styles and colors on it
+- [30-second roof check](${SITE_URL}/#roof-check): roof age, typical lifespan and Florida's 15-year roof insurance rule
+
+## Policies
+${LEGAL_PAGES.map((p) => llmsLink(p.slug, p.label)).join('\n')}
+`);
+
 
 if (esMissing.size) console.log(`Spanish page: ${esMissing.size} strings left in English:\n  ` + [...esMissing].join('\n  '));
 console.log(`Built ${readdirSync(OUT).filter((f) => f.endsWith('.html')).length} pages for ${SITE_URL}`);

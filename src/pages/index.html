@@ -124,7 +124,7 @@
       <a href="tel:+19545591847" class="btn btn-primary">Call (954) 559-1847</a>
       <button class="btn btn-secondary" id="openDrawer">Learn More</button>
     </div>
-    <p class="hero-proof"><span class="hero-stars" aria-hidden="true">★★★★★</span> 5.0 on Google from 663 reviews</p>
+    <p class="hero-proof"><span class="hero-stars" aria-hidden="true">★★★★★</span> {{RATING}} stars from {{REVIEWS}} customer reviews</p>
   </div>
 
   <div class="hero-drawer" id="heroDrawer" aria-label="About Rockstar Roofing">
@@ -139,8 +139,8 @@
           <div class="drawer-stat-label">Years of combined experience</div>
         </div>
         <div class="drawer-stat">
-          <div class="drawer-stat-num">★ 5.0</div>
-          <div class="drawer-stat-label">Google rating · 663 reviews</div>
+          <div class="drawer-stat-num">★ {{RATING}}</div>
+          <div class="drawer-stat-label">Customer rating · {{REVIEWS}} reviews</div>
         </div>
         <div class="drawer-stat">
           <div class="drawer-stat-num">500+</div>
@@ -218,13 +218,13 @@
 <!-- ═══════════ TRUST BAND ═══════════ -->
 <section class="hp-trust" aria-label="Ratings and credentials">
   <a class="hp-trust-item" href="https://g.page/r/CfIT-H_bUffWEBM" target="_blank" rel="noopener">
-    <span class="hp-trust-num">5.0 <span class="hp-stars" aria-hidden="true">★★★★★</span></span>
-    <span class="hp-trust-label">663 Google reviews</span>
+    <span class="hp-trust-num">{{RATING}} <span class="hp-stars" aria-hidden="true">★★★★★</span></span>
+    <span class="hp-trust-label">from {{REVIEWS}} customer reviews</span>
   </a>
-  <a class="hp-trust-item" href="https://www.facebook.com/p/Rockstar-Roofing-Inc-100090899373976/" target="_blank" rel="noopener">
-    <span class="hp-trust-num">100%</span>
-    <span class="hp-trust-label">recommend us on Facebook, 362 reviews</span>
-  </a>
+  <div class="hp-trust-item">
+    <span class="hp-trust-num">1 to 3 days</span>
+    <span class="hp-trust-label">for most roof replacements</span>
+  </div>
   <div class="hp-trust-item">
     <span class="hp-trust-num">24 years</span>
     <span class="hp-trust-label">of combined roofing experience</span>
@@ -393,7 +393,7 @@
       <p class="hp-about-eyebrow">About Us</p>
       <h2>A family-run roofing crew from Pembroke Pines</h2>
       <p>Rockstar Roofing is a small, family-run shop with 24 years of combined roofing experience. We are roofers who love what we do, and we built the business on one promise: <strong>#RoofingMadeEasy</strong>.</p>
-      <p>For you, that means a clear price in writing, a crew that shows up when we say, a roof that is usually finished in one to three days, and a yard left clean. More than 660 neighbors have given us five stars for it.</p>
+      <p>For you, that means a clear price in writing, a crew that shows up when we say, a roof that is usually finished in one to three days, and a yard left clean. It is why our customers rate us {{RATING}} across {{REVIEWS}} reviews.</p>
       <ul class="hp-about-points">
         <li><strong>Licensed and insured</strong>Roofing CCC1333039, general contractor CGC1530151</li>
         <li><strong>Hurricane-zone approved</strong>Every roof we install is approved for Miami-Dade and Broward</li>
@@ -443,13 +443,44 @@
   </div>
 </section>
 
+<!-- ═══════════ ROOF CHECK ═══════════ -->
+<section class="rc" id="roof-check" aria-labelledby="roof-check-title">
+  <div class="rs-rev-header">
+    <p class="rs-rev-eyebrow">30-Second Roof Check</p>
+    <h2 class="rs-rev-title" id="roof-check-title">How Much Life Is Left in Your Roof?</h2>
+    <p class="rc-sub">Pick your roof and the year it went on. You get its age, where it sits in a normal South Florida lifespan, and what Florida's 15-year insurance rule means for you.</p>
+  </div>
+  <div class="rc-tool">
+    <div class="rc-inputs">
+      <p class="rc-label" id="rc-mat-label">Your roof is</p>
+      <div class="rc-mats" role="group" aria-labelledby="rc-mat-label">
+        <button type="button" class="rc-mat" data-mat="shingle" aria-pressed="true">Shingle</button>
+        <button type="button" class="rc-mat" data-mat="tile" aria-pressed="false">Tile</button>
+        <button type="button" class="rc-mat" data-mat="metal" aria-pressed="false">Metal</button>
+      </div>
+      <label class="rc-label" for="rc-year">Installed in <output id="rc-year-out" for="rc-year">2012</output></label>
+      <input type="range" id="rc-year" class="rc-range" min="1980" max="2026" step="1" value="2012">
+      <div class="rc-range-ends" aria-hidden="true"><span>1980</span><span>Today</span></div>
+    </div>
+    <div class="rc-result" aria-live="polite">
+      <p class="rc-age"><strong id="rc-age">14</strong> <span id="rc-age-unit">years old</span></p>
+      <div class="rc-meter" aria-hidden="true"><span class="rc-meter-fill" id="rc-fill"></span><span class="rc-meter-mark" id="rc-mark"></span></div>
+      <p class="rc-meter-legend" id="rc-legend"></p>
+      <p class="rc-verdict" id="rc-verdict"></p>
+      <p class="rc-insure" id="rc-insure"></p>
+      <a href="tel:+19545591847" class="hp-btn rc-call">Call (954) 559-1847</a>
+      <p class="rc-fine">General information, not an inspection or insurance advice. Every roof is different; ask your insurance agent about your policy.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ REVIEWS ═══════════ -->
 <section class="rs-rev" id="reviews">
 
   <div class="rs-rev-header">
     <p class="rs-rev-eyebrow">Customer Reviews</p>
     <h2 class="rs-rev-title">What Our Customers Say</h2>
-    <p class="hp-rev-sum"><span class="hp-stars" aria-hidden="true">★★★★★</span> Rated 5.0 on Google from 663 reviews, and recommended by 100% of 362 reviewers on Facebook.</p>
+    <p class="hp-rev-sum"><span class="hp-stars" aria-hidden="true">★★★★★</span> Rated {{RATING}} from {{REVIEWS}} customer reviews. Read them for yourself:</p>
     <div class="hp-rev-links">
       <a href="https://g.page/r/CfIT-H_bUffWEBM" target="_blank" rel="noopener">Read our Google reviews</a>
       <a href="https://www.facebook.com/p/Rockstar-Roofing-Inc-100090899373976/" target="_blank" rel="noopener">See us on Facebook</a>
@@ -619,6 +650,7 @@
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/sheet.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
+<script src="/assets/js/roof-check.js" defer></script>
 <script src="https://reputationhub.site/reputation/assets/review-widget.js" defer></script>
 
 </body>

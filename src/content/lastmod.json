@@ -1,90 +1,90 @@
 {
  "/": {
-  "hash": "d680b287",
+  "hash": "0ef57da1",
   "date": "2026-12-10"
  },
  "/roof-replacement": {
-  "hash": "a6d50ec7",
+  "hash": "b647e619",
   "date": "2026-12-10"
  },
  "/roof-repair": {
-  "hash": "6c148a71",
+  "hash": "738ca839",
   "date": "2026-12-10"
  },
  "/roof-inspection": {
-  "hash": "058526e5",
+  "hash": "2dc6632e",
   "date": "2026-12-10"
  },
  "/roof-maintenance": {
-  "hash": "8a0b65c6",
+  "hash": "67d09d8f",
   "date": "2026-12-10"
  },
  "/residential-roofing": {
-  "hash": "0dcd9a3d",
+  "hash": "22940b29",
   "date": "2026-12-10"
  },
  "/commercial-roofing": {
-  "hash": "e8a607f8",
+  "hash": "793d29e6",
   "date": "2026-12-10"
  },
  "/tile-roofing": {
-  "hash": "cb44d0a0",
+  "hash": "3f488754",
   "date": "2026-12-10"
  },
  "/shingle-roofing": {
-  "hash": "3569e7fa",
+  "hash": "af33fc3e",
   "date": "2026-12-10"
  },
  "/metal-roofing": {
-  "hash": "4c0bdfb5",
+  "hash": "45d80cd5",
   "date": "2026-12-10"
  },
  "/service-areas": {
-  "hash": "e58257ed",
+  "hash": "5f53e3e4",
   "date": "2026-12-10"
  },
  "/roofing-pembroke-pines": {
-  "hash": "6fed45c3",
+  "hash": "f1e5a024",
   "date": "2026-12-10"
  },
  "/roofing-miramar": {
-  "hash": "205feac1",
+  "hash": "3739905c",
   "date": "2026-12-10"
  },
  "/roofing-hollywood": {
-  "hash": "b7ce9551",
+  "hash": "0edb8fd2",
   "date": "2026-12-10"
  },
  "/roofing-davie": {
-  "hash": "83b2ed4c",
+  "hash": "03a77553",
   "date": "2026-12-10"
  },
  "/roofing-weston": {
-  "hash": "28315961",
+  "hash": "6dd0773e",
   "date": "2026-12-10"
  },
  "/roofing-cooper-city": {
-  "hash": "6d087566",
+  "hash": "3ad82b5c",
   "date": "2026-12-10"
  },
  "/roofing-plantation": {
-  "hash": "4a38dcf4",
+  "hash": "0fef1c89",
   "date": "2026-12-10"
  },
  "/roofing-fort-lauderdale": {
-  "hash": "60c9c453",
+  "hash": "e508ec99",
   "date": "2026-12-10"
  },
  "/roofing-hialeah": {
-  "hash": "e1c08913",
+  "hash": "398575c6",
   "date": "2026-12-10"
  },
  "/roofing-miami-gardens": {
-  "hash": "773a4a6b",
+  "hash": "0f83c4de",
   "date": "2026-12-10"
  },
  "/manufacturers": {
-  "hash": "a482a685",
+  "hash": "2a990058",
   "date": "2026-12-10"
  },
  "/before-and-after": {
@@ -92,11 +92,91 @@
   "date": "2026-12-10"
  },
  "/es": {
-  "hash": "0a204fad",
+  "hash": "9f2d2ab2",
+  "date": "2026-12-10"
+ },
+ "/es/roof-replacement": {
+  "hash": "c6884e41",
+  "date": "2026-12-10"
+ },
+ "/es/roof-repair": {
+  "hash": "2d13e808",
+  "date": "2026-12-10"
+ },
+ "/es/roof-inspection": {
+  "hash": "bb23d45f",
+  "date": "2026-12-10"
+ },
+ "/es/roof-maintenance": {
+  "hash": "c675c7ec",
+  "date": "2026-12-10"
+ },
+ "/es/residential-roofing": {
+  "hash": "1663d848",
+  "date": "2026-12-10"
+ },
+ "/es/commercial-roofing": {
+  "hash": "5b9e2b2c",
+  "date": "2026-12-10"
+ },
+ "/es/tile-roofing": {
+  "hash": "15e03334",
+  "date": "2026-12-10"
+ },
+ "/es/shingle-roofing": {
+  "hash": "9256fc4d",
+  "date": "2026-12-10"
+ },
+ "/es/metal-roofing": {
+  "hash": "7d268681",
+  "date": "2026-12-10"
+ },
+ "/es/service-areas": {
+  "hash": "99f90d8f",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-pembroke-pines": {
+  "hash": "ef6fb32f",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-miramar": {
+  "hash": "d2208c5e",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-hollywood": {
+  "hash": "625c31db",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-davie": {
+  "hash": "15b03ae1",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-weston": {
+  "hash": "1b5895ce",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-cooper-city": {
+  "hash": "897ed8b3",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-plantation": {
+  "hash": "bbc732c5",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-fort-lauderdale": {
+  "hash": "40b40d63",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-hialeah": {
+  "hash": "e13c73ff",
+  "date": "2026-12-10"
+ },
+ "/es/roofing-miami-gardens": {
+  "hash": "25edd07f",
   "date": "2026-12-10"
  },
  "/privacy": {
-  "hash": "8db5bf7c",
+  "hash": "bc2a10b7",
   "date": "2026-12-10"
  },
  "/terms": {
