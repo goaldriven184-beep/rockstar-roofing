@@ -9,7 +9,7 @@ export const SALES_PAGES = [
     title: 'Free Roof Estimate in Pembroke Pines, FL | Rockstar Roofing',
     desc: 'Get a free, no-pressure roof estimate from a licensed Pembroke Pines roofer. Clear written price, most roofs done in 1 to 3 days. Call (954) 559-1847.',
     eyebrow: 'Free roof estimate',
-    h1: 'Know exactly what your roof needs. Free.',
+    h1: 'Free roof estimate in Pembroke Pines. Know exactly what your roof needs.',
     sub: 'A roofer comes out, inspects and measures, and gives you a clear price in writing. No pressure to sign.',
     photo: '698ee22a24813c8c851ca7e2',
     body: `
@@ -46,7 +46,7 @@ export const SALES_PAGES = [
     title: 'Storm Damage Roof Repair in Pembroke Pines | 24-Hr Response',
     desc: 'Roof damaged by a hurricane or storm in South Florida? Licensed Pembroke Pines roofer with 24-hour storm response. Call (954) 559-1847.',
     eyebrow: 'Storm damage',
-    h1: 'Storm hit your roof? Call now.',
+    h1: 'Storm damage roof repair. We respond within 24 hours.',
     sub: 'We respond within 24 hours to storm emergencies and tell you plainly what the roof needs.',
     photo: 'photo-1635424824849-1b09bdcc55b1',
     body: `
@@ -79,7 +79,7 @@ export const SALES_PAGES = [
     title: 'Roof Too Old for Insurance? Florida\'s 15-Year Roof Rule',
     desc: "Insurer worried about your roof's age? Check your roof in 30 seconds, learn Florida's 15-year rule, and get a free inspection. Call (954) 559-1847.",
     eyebrow: 'Roof age and insurance',
-    h1: 'Insurer says your roof is too old?',
+    h1: 'Roof too old for your insurer? Know Florida\'s 15-year rule.',
     sub: "Florida's 15-year roof rule gives you options. Check where your roof stands in 30 seconds.",
     photo: '698ee2db24813c29c11d134e',
     roofCheck: true,

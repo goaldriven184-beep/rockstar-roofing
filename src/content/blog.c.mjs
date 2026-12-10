@@ -157,7 +157,7 @@ export const POSTS_C = [
   },
   {
     slug: 'roof-permit-pembroke-pines',
-    title: 'Roof Permit in Pembroke Pines | Rockstar Roofing',
+    title: 'Roof Permits in Pembroke Pines & Broward: How They Work',
     desc: 'Need a roof permit in Pembroke Pines? Learn who pulls it, HVHZ rules, product approvals, the Notice of Commencement and required inspections in Broward.',
     h1: 'Replacing your roof in Broward? Here is how the permit works',
     date: '2026-12-10',

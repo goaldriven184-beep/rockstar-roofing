@@ -619,7 +619,7 @@ function blogIndex() {
     body: `<main class="bl">
   <header class="bl-head">
     <p class="bl-eyebrow">Roofing guides</p>
-    <h1>Straight answers about your roof</h1>
+    <h1>Roofing guides for South Florida homeowners</h1>
     <p>Insurance rules, materials, storms and upkeep, written for South Florida homes.</p>
   </header>
   <ul class="bl-grid">${POSTS.map(postCard).join('')}</ul>
