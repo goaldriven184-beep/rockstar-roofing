@@ -317,3 +317,10 @@
     text.textContent = 'Currently Closed · Opens Mon 8am';
   }
 })();
+
+// Mobile call bar appears once the hero is out of view.
+(function () {
+  var bar = document.querySelector('.hp-bar'), hero = document.querySelector('video');
+  if (!bar || !hero || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('is-on'); return; }
+  new IntersectionObserver(function (e) { bar.classList.toggle('is-on', !e[0].isIntersecting); }).observe(hero);
+})();

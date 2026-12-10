@@ -23,6 +23,46 @@
   </div>
 </div>
 
+<div class="rs-season" id="rs-season" hidden>
+  <p id="rs-season-text"></p>
+  <button type="button" id="rs-season-close" aria-label="Dismiss message">&times;</button>
+</div>
+<script>
+/* Seasonal greeting. Shown only inside each holiday's date window, removed once it has passed. */
+(function () {
+  var now = new Date(), y = now.getFullYear();
+  function d(m, day, yr) { return new Date(yr || y, m - 1, day); }
+  function nth(m, weekday, n) { var f = d(m, 1), o = (weekday - f.getDay() + 7) % 7; return d(m, 1 + o + (n - 1) * 7); }
+  function last(m, weekday) { var l = new Date(y, m, 0); return d(m, l.getDate() - (l.getDay() - weekday + 7) % 7); }
+  function add(dt, n) { var r = new Date(dt); r.setDate(r.getDate() + n); return r; }
+  function easter() { var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = Math.floor(b / 4), f = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - e - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * f + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return d(mo, da); }
+  var mem = last(5, 1), lab = nth(9, 1, 1), thx = nth(11, 4, 4), eas = easter(), mom = nth(5, 0, 2), dad = nth(6, 0, 3);
+  var list = [
+    ['newyear', d(1, 1), d(1, 2), 'wishes you a Happy New Year'],
+    ['valentine', d(2, 12), d(2, 14), 'wishes you a Happy Valentine\u2019s Day'],
+    ['easter', add(eas, -2), eas, 'wishes you a Happy Easter'],
+    ['mothers', add(mom, -2), mom, 'wishes every mom a Happy Mother\u2019s Day'],
+    ['memorial', add(mem, -3), mem, 'wishes you a safe Memorial Day weekend'],
+    ['fathers', add(dad, -2), dad, 'wishes every dad a Happy Father\u2019s Day'],
+    ['july4', d(7, 1), d(7, 4), 'wishes you a Happy Fourth of July'],
+    ['labor', add(lab, -3), lab, 'wishes you a Happy Labor Day'],
+    ['halloween', d(10, 28), d(10, 31), 'wishes you a Happy Halloween'],
+    ['veterans', d(11, 10), d(11, 11), 'thanks our veterans this Veterans Day'],
+    ['thanksgiving', add(thx, -3), add(thx, 1), 'wishes you a Happy Thanksgiving'],
+    ['christmas', d(12, 1), d(12, 26), 'wishes you a Merry Christmas'],
+    ['newyear', d(12, 27), d(12, 31), 'wishes you a Happy New Year']
+  ];
+  var today = d(now.getMonth() + 1, now.getDate()), hit = null;
+  for (var i = 0; i < list.length; i++) if (today >= list[i][1] && today <= list[i][2]) { hit = list[i]; break; }
+  if (!hit) return;
+  var key = 'rs-season-' + hit[0] + '-' + y, box = document.getElementById('rs-season');
+  try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+  document.getElementById('rs-season-text').innerHTML = '<span aria-hidden="true">\u2605</span> Rockstar Roofing ' + hit[3] + ' <span aria-hidden="true">\u2605</span>';
+  box.hidden = false;
+  document.getElementById('rs-season-close').onclick = function () { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) {} };
+})();
+</script>
+
 <nav class="rs-nav" role="navigation" aria-label="Main navigation">
   <a href="/" class="rs-logo-wrap" aria-label="Rockstar Roofing — Go to homepage">
     <img src="/assets/img/logo.webp" alt="Rockstar Roofing" width="121" height="84">
@@ -41,7 +81,7 @@
         <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
       </button>
     </div>
-    <a href="/" class="rs-nav-btn rs-to-top">About Us</a>
+    <a href="/#about" class="rs-nav-btn">About Us</a>
     <a href="/#contact" class="rs-nav-btn">Contact Us</a>
   </div>
 
@@ -84,7 +124,7 @@
   <div class="rs-mob-divider"></div>
 
   <p class="rs-mob-label">More</p>
-  <a href="/" class="rs-mob-link rs-to-top"><span class="rs-dot"></span>About Us</a>
+  <a href="/#about" class="rs-mob-link"><span class="rs-dot"></span>About Us</a>
   <a href="/#contact" class="rs-mob-link"><span class="rs-dot"></span>Contact Us</a>
 
   <div class="rs-mob-cta-wrap">

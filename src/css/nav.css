@@ -331,3 +331,21 @@ body {
 @media (min-width: 861px) {
   .rs-mob-menu { display: none !important; }
 }
+
+/* Anchored sections clear the sticky nav */
+[id] { scroll-margin-top: 12px; }
+
+/* Mobile: comfortable tap targets */
+@media (max-width: 900px) {
+  .rs-burger { min-width: 44px; min-height: 44px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+}
+
+/* Seasonal greeting bar */
+.rs-season { position: relative; background: #11283f; color: #fff; text-align: center; padding: 10px 48px; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1.4; }
+.rs-season[hidden] { display: none; }
+.rs-season span { color: #e2a400; margin: 0 6px; }
+.rs-season button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: none; border: 0; color: #c7d5e3; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.rs-season button:hover { color: #fff; }
+.rs-season button:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+@media (max-width: 480px) { .rs-season { font-size: 0.82rem; padding: 9px 44px; } .rs-season span { margin: 0 3px; } }
+.rs-season { z-index: 10000; }

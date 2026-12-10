@@ -186,3 +186,18 @@
 .pg-proof { margin-top: 16px; font-size: 0.92rem; color: #5c6670; }
 .pg-proof span { color: #e2a400; letter-spacing: 0.08em; margin-right: 4px; }
 .pg-proof strong { color: var(--ink); }
+
+/* Navy: third brand colour */
+:root { --navy: #11283f; }
+.pg-card { background: var(--navy); }
+.pg-facts { background: #f7f9fb; border-radius: 0 0 14px 14px; }
+.pg-facts div { padding-left: 18px; }
+.pg-facts dd { color: var(--navy); }
+.pg-body h2 { color: var(--navy); }
+.pg-body ol > li::marker { color: #4a90c4; font-weight: 700; }
+.pg-bar { box-shadow: 0 10px 30px rgba(17, 40, 63, 0.35); }
+@media (max-width: 640px) {
+  .pg-body .pg-cities li a { padding: 10px 16px; }
+  .pg-rail-links a, .pg-related a { padding: 14px 0; }
+}
+.pg-card .pg-card-title { font-size: 1.25rem; line-height: 1.2; color: #fff; margin-top: 0; }

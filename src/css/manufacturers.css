@@ -780,3 +780,7 @@ tbody td:first-child { font-weight: 600; color: var(--mid); }
 @media (max-width: 640px) {
   .rt-card { flex: 0 0 72vw; height: clamp(200px, 56vw, 280px); }
 }
+
+@media (max-width: 640px) {
+  .hero-eyebrow, .badge, .rt-label, .rt-card-series { font-size: 0.75rem; }
+}

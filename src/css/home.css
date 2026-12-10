@@ -1452,3 +1452,66 @@ a.hp-trust-item:focus-visible { outline: 3px solid #4a90c4; outline-offset: 2px;
 .hp-areas-cities a:hover { background: #2f6f9f; }
 .hp-areas-note a { color: #2f6f9f; }
 @media (max-width: 640px) { .hp-areas-core { padding: 24px 18px 26px; } }
+
+/* ═══════════ NAVY: third brand colour, taken from the logo outline ═══════════ */
+.hp-about { background: #11283f; color: #fff; padding: clamp(48px, 7vw, 96px) clamp(16px, 5vw, 64px); }
+.hp-about-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hp-about-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #8fc1e8; }
+.hp-about-eyebrow::before { content: ""; width: 28px; height: 1px; background: #8fc1e8; }
+.hp-about h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; margin: 14px 0 18px; text-wrap: balance; }
+.hp-about-copy > p { font-size: 1rem; line-height: 1.7; color: #c7d5e3; max-width: 56ch; }
+.hp-about-copy > p + p { margin-top: 12px; }
+.hp-about-copy > p strong { color: #fff; }
+.hp-about-points { list-style: none; margin-top: 24px; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,0.14); }
+.hp-about-points li { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 0.9rem; line-height: 1.5; color: #c7d5e3; display: grid; grid-template-columns: 190px 1fr; gap: 14px; }
+.hp-about-points strong { color: #fff; font-weight: 600; }
+.hp-about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+.hp-about-link { color: #fff; font-weight: 600; font-size: 0.92rem; text-underline-offset: 4px; }
+.hp-about .hp-btn:focus-visible { outline-color: #fff; }
+.hp-about-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+.hp-step-n { background: #11283f; }
+.hp-step { border-top: 3px solid #4a90c4; }
+.hp-trust { border-bottom: 1px solid #e8e8e8; }
+.hp-trust-num { color: #11283f; }
+.hp-faq { background: #f7f7f7; }
+.hp-faq .hp-faq-item { background: #fff; }
+.hp-areas-core h3, .hp-area h3 { color: #11283f; }
+
+/* Mobile call bar */
+.hp-bar { display: none; }
+@media (max-width: 900px) {
+  .hp-about-inner { grid-template-columns: 1fr; }
+  .hp-about-photo { order: -1; }
+  .hp-about-photo img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 640px) {
+  .hp-about-points li { grid-template-columns: 1fr; gap: 2px; }
+  .hp-about-actions .hp-btn { width: 100%; }
+  .hp-bar {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60;
+    height: 54px; border-radius: 10px;
+    background: #4a90c4; color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none;
+    box-shadow: 0 10px 30px rgba(17, 40, 63, 0.35);
+    transform: translateY(140%); transition: transform 0.25s;
+  }
+  .hp-bar.is-on { transform: none; }
+  body { padding-bottom: 0; }
+  .rs-foot { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .hp-bar { transition: none; } }
+
+/* Mobile polish: readable small text and comfortable tap targets */
+@media (max-width: 640px) {
+  .rs-svc-eyebrow, .rs-rev-eyebrow, .rs-fc-eyebrow, .rv-eyebrow, .hp-about-eyebrow { font-size: 0.75rem; }
+  .rv-info-series, .rv-swatch-series, .rv-picker-label { font-size: 0.72rem; }
+  .hp-about-link, .hp-rev-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hp-rev-links { gap: 0 22px; }
+  .rs-contact-value { display: inline-flex; align-items: center; min-height: 40px; }
+  .drawer-close { min-width: 44px; min-height: 44px; }
+  .hp-areas-cities a, .hp-areas-cities li { font-size: 0.92rem; }
+  .hp-areas-cities a { padding: 10px 16px; }
+  .hp-faq-item summary { min-height: 56px; }
+}
+/* Keep the language switcher clear of the mobile call bar */
+@media (max-width: 640px) { .gtranslate_wrapper { bottom: 78px !important; } }
