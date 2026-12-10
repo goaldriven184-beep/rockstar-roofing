@@ -230,11 +230,27 @@ for (const p of PAGES) {
   writeFileSync(join(OUT, `${p.slug}.html`), render(contentPage(p)));
 }
 
+// Sitemap. lastmod is the day a page's main content last changed, tracked by content hash in
+// src/content/lastmod.json (committed), so unchanged pages keep their date between builds.
 const today = new Date().toISOString().slice(0, 10);
+const LASTMOD_FILE = 'src/content/lastmod.json';
+let lastmod = {};
+try { lastmod = JSON.parse(readFileSync(LASTMOD_FILE, 'utf8')); } catch { /* first build */ }
+const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const entries = SITEMAP.map((p) => {
+  const html = readFileSync(join(OUT, p.path === '/' ? 'index.html' : `${p.path.slice(1)}.html`), 'utf8');
+  const main = (html.match(/<main[\s\S]*<\/main>/) || [html])[0].replace(/\?v=[0-9a-f]{8}/g, '');
+  const h = hash(main);
+  if (!lastmod[p.path] || lastmod[p.path].hash !== h) lastmod[p.path] = { hash: h, date: today };
+  const images = [...new Set([...main.matchAll(/<img[^>]+src="(\/assets\/img\/[^"]+)"/g)].map((m) => m[1]))]
+    .filter((src) => !/-thumb\.|logo\.webp/.test(src)).slice(0, 20);
+  return `  <url>\n    <loc>${SITE_URL}${p.path}</loc>\n    <lastmod>${lastmod[p.path].date}</lastmod>\n` +
+    images.map((src) => `    <image:image><image:loc>${xmlEsc(SITE_URL + src)}</image:loc></image:image>\n`).join('') + '  </url>';
+});
+try { writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(SITEMAP.map((p) => [p.path, lastmod[p.path]])), null, 1) + '\n'); } catch { /* read-only build */ }
 writeFileSync(join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  SITEMAP.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n') +
-  `\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+  entries.join('\n') + `\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `# Rockstar Roofing, Inc.\n# Every public page may be crawled. /reviews carries a noindex tag and must stay crawlable for it to be seen.\nUser-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 console.log(`Built ${readdirSync(OUT).filter((f) => f.endsWith('.html')).length} pages for ${SITE_URL}`);
