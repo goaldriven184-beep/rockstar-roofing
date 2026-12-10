@@ -91,7 +91,7 @@
   setInterval(flipNext, 2200);
 })();
 
-/* ── ROOF TYPES gallery + lightbox ────────────────── */
+/* ── ROOF TYPES gallery ────────────────── */
 (function () {
   var PHONE = '+19545591847';
 
@@ -130,54 +130,33 @@
   ];
 
   var track = document.getElementById('rs-rt-track');
-  var lb    = document.getElementById('rs-lb');
-  var lbImg = document.getElementById('rs-lb-img');
-  var lbSer = document.getElementById('rs-lb-series');
-  var lbNam = document.getElementById('rs-lb-name');
   var prev  = document.getElementById('rtPrev');
   var next  = document.getElementById('rtNext');
 
+  // Pressing a card opens the product sheet (sheet.js) with that line's full details.
   tiles.forEach(function (t, i) {
     var card = document.createElement('div');
     card.className = 'rs-rt-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', t.series + ' in ' + t.name + ': see details');
+    card.setAttribute('data-ps-series', t.series);
+    card.setAttribute('data-ps-name', t.name);
+    card.setAttribute('data-ps-img', t.img);
     card.innerHTML =
-      '<img src="' + t.img + '" alt="' + t.series + ' ' + t.name + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async">' +
+      '<img src="' + t.img + '" alt="' + t.series + ' roof in ' + t.name + '" width="1200" height="900" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async">' +
       '<span class="rs-rt-tag">' + t.series + ' &middot; ' + t.name + '</span>' +
       '<div class="rs-rt-bottom">' +
         '<p class="rs-rt-name">' + t.name + '</p>' +
         '<div class="rs-rt-btns">' +
           '<a class="rs-rt-btn rs-rt-btn-blue" href="tel:' + PHONE + '">' + phoneSvg + 'Call Now</a>' +
-          '<button class="rs-rt-btn rs-rt-btn-white rs-learn-btn">Learn More</button>' +
+          '<span class="rs-rt-btn rs-rt-btn-white">See Details</span>' +
         '</div>' +
       '</div>';
-
-    card.querySelector('a.rs-rt-btn-blue').addEventListener('click', function (e) { e.stopPropagation(); });
-
-    card.querySelector('.rs-learn-btn').addEventListener('click', function (e) {
-      e.stopPropagation();
-      lbImg.src = t.img;
-      lbImg.alt = t.series + ' ' + t.name;
-      lbSer.textContent = t.series;
-      lbNam.textContent = t.name;
-      lb.classList.add('rs-lb-open');
-      document.body.style.overflow = 'hidden';
-    });
-
     track.appendChild(card);
   });
 
   bindArrows(track, prev, next);
-
-  function closeLb() {
-    lb.classList.remove('rs-lb-open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('rs-lb-close').addEventListener('click', closeLb);
-  document.getElementById('rs-lb-cancel').addEventListener('click', closeLb);
-  document.getElementById('rs-lb-quote').addEventListener('click', closeLb);
-  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
   // Services carousel uses the same arrow behaviour
   bindArrows(document.getElementById('svcTrack'), document.getElementById('svcPrev'), document.getElementById('svcNext'));
@@ -251,6 +230,7 @@
 
     seriesEl.textContent = item.series;
     nameEl.textContent   = item.name;
+    bigImg.alt = item.series + ' roof in ' + item.name;
 
     document.querySelectorAll('.rv-swatch').forEach(function (s, i) {
       s.classList.toggle('selected', i === idx);
@@ -303,6 +283,21 @@
   });
 
   renderSwatches('westlake');
+
+  // The big preview opens the full product sheet for whatever is selected.
+  var wrap = bigImg.parentNode;
+  wrap.setAttribute('role', 'button');
+  wrap.setAttribute('tabindex', '0');
+  wrap.setAttribute('aria-label', 'See details for the selected roof style');
+  function openSelected() {
+    if (!window.rsSheet) return;
+    var item = catalog[activeCat][activeIdx];
+    window.rsSheet.open(item, catalog[activeCat].filter(function (c) { return c.series === item.series; }));
+  }
+  wrap.addEventListener('click', openSelected);
+  wrap.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSelected(); }
+  });
 })();
 
 /* ── CONTACT: open / closed badge ─────────────────── */
@@ -321,266 +316,4 @@
     badge.style.color = '#dc2626';
     text.textContent = 'Currently Closed · Opens Mon 8am';
   }
-})();
-
-/* ── QUOTE POPUP (opens from any element with data-rq-open, or window.rqOpen()) ── */
-(function () {
-  var answers = {};
-  var step    = 0;
-
-  var steps = [
-    {
-      id: 'service',
-      question: 'What do you need help with?',
-      hint: 'Pick the one that best describes your situation.',
-      type: 'choice',
-      choices: [
-        { icon:'🏠', text:'Full Roof Replacement',  sub:'New roof from scratch' },
-        { icon:'🔧', text:'Roof Repair',            sub:'Fix leaks or damage' },
-        { icon:'🔍', text:'Roof Inspection',        sub:'Check condition & get report' },
-        { icon:'🏢', text:'Commercial Roofing',     sub:'Business or multi-unit property' },
-        { icon:'🛡️', text:'Maintenance Plan',       sub:'Keep my roof in top shape' }
-      ]
-    },
-    {
-      id: 'rooftype',
-      question: 'What type of roof do you currently have?',
-      hint: 'Not sure? Pick your best guess — we\'ll confirm on-site.',
-      type: 'choice',
-      choices: [
-        { icon:'🧱', text:'Tile (Clay or Concrete)', sub:'Most common in South Florida' },
-        { icon:'🏗️', text:'Shingle (Asphalt)',        sub:'Flat or 3-tab shingles' },
-        { icon:'⚙️', text:'Metal',                    sub:'Standing seam or ribbed panels' },
-        { icon:'⬜', text:'Flat / TPO / Modified',    sub:'Flat commercial-style roof' },
-        { icon:'🤷', text:'Not sure',                 sub:'We\'ll figure it out together' }
-      ]
-    },
-    {
-      id: 'timeline',
-      question: 'How soon do you need this done?',
-      hint: 'This helps us prioritize your estimate.',
-      type: 'choice',
-      choices: [
-        { icon:'🚨', text:'ASAP — it\'s urgent',    sub:'Active leak or storm damage' },
-        { icon:'📅', text:'Within 1–2 weeks',        sub:'Planning ahead' },
-        { icon:'🗓️', text:'Next 30–60 days',         sub:'No rush, just getting quotes' },
-        { icon:'💭', text:'Just exploring',           sub:'Not sure yet' }
-      ]
-    },
-    {
-      id: 'property',
-      question: 'What\'s the property address or city?',
-      hint: 'We serve Dade, Broward & Palm Beach counties.',
-      type: 'text',
-      fields: [
-        { id:'address', placeholder:'Address or city (e.g. Pembroke Pines)', type:'text', required: true }
-      ]
-    },
-    {
-      id: 'contact',
-      question: 'Where should we send your free estimate?',
-      hint: 'We\'ll reach out within 2 hours during business hours.',
-      type: 'text',
-      fields: [
-        { id:'name',  placeholder:'Your full name',      type:'text',  required: true },
-        { id:'phone', placeholder:'Phone number',        type:'tel',   required: true },
-        { id:'email', placeholder:'Email address',       type:'email', required: false }
-      ]
-    }
-  ];
-
-  var overlay   = document.getElementById('rq-overlay');
-  var body      = document.getElementById('rq-body');
-  var bar       = document.getElementById('rq-bar');
-  var stepLabel = document.getElementById('rq-step-label');
-  var closeBtn  = document.getElementById('rq-close');
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-    });
-  }
-
-  function open() {
-    step = 0;
-    answers = {};
-    overlay.classList.add('rq-open');
-    document.body.style.overflow = 'hidden';
-    render();
-  }
-
-  function close() {
-    overlay.classList.remove('rq-open');
-    document.body.style.overflow = '';
-  }
-
-  closeBtn.addEventListener('click', close);
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay.classList.contains('rq-open')) close();
-  });
-
-  function render() {
-    var s = steps[step];
-    var pct = Math.round((step / steps.length) * 100);
-    bar.style.width = pct + '%';
-    stepLabel.textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
-
-    var html = '<h2 class="rq-question">' + s.question + '</h2>';
-    html += '<p class="rq-hint">' + s.hint + '</p>';
-
-    if (s.type === 'choice') {
-      html += '<div class="rq-choices">';
-      s.choices.forEach(function (c, i) {
-        var sel = answers[s.id] === i ? ' selected' : '';
-        html += '<button class="rq-choice' + sel + '" data-idx="' + i + '">' +
-          '<span class="rq-choice-icon">' + c.icon + '</span>' +
-          '<div>' +
-            '<div class="rq-choice-text">' + c.text + '</div>' +
-            (c.sub ? '<div class="rq-choice-sub">' + c.sub + '</div>' : '') +
-          '</div>' +
-          '<span class="rq-check">' +
-            '<svg viewBox="0 0 10 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="M1 4l3 3 5-6"/>' +
-            '</svg>' +
-          '</span>' +
-        '</button>';
-      });
-      html += '</div>';
-      var hasAnswer = answers[s.id] !== undefined;
-      html += '<button class="rq-next" id="rq-next"' + (hasAnswer ? '' : ' disabled') + '>' +
-        'Continue ' +
-        '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12M8 2l5 5-5 5"/></svg>' +
-      '</button>';
-    }
-
-    if (s.type === 'text') {
-      html += '<div class="rq-input-group">';
-      s.fields.forEach(function (f) {
-        var val = (answers[f.id] || '');
-        html += '<input class="rq-input" id="rq-' + f.id + '" type="' + f.type + '" ' +
-          'placeholder="' + f.placeholder + (f.required ? ' *' : '') + '" value="' + esc(val) + '" autocomplete="on">';
-      });
-      html += '</div>';
-      var isLast = step === steps.length - 1;
-      html += '<button class="rq-next" id="rq-next">' +
-        (isLast ? 'Send My Request ' : 'Continue ') +
-        '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12M8 2l5 5-5 5"/></svg>' +
-      '</button>';
-    }
-
-    if (step > 0) {
-      html += '<button class="rq-back" id="rq-back">← Go back</button>';
-    }
-
-    body.innerHTML = html;
-
-    body.querySelectorAll('.rq-choice').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        body.querySelectorAll('.rq-choice').forEach(function (b) { b.classList.remove('selected'); });
-        btn.classList.add('selected');
-        answers[s.id] = parseInt(btn.dataset.idx);
-        var nb = document.getElementById('rq-next');
-        if (nb) nb.disabled = false;
-      });
-    });
-
-    var nextBtn = document.getElementById('rq-next');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        if (s.type === 'text') {
-          var valid = true;
-          body.querySelectorAll('.rq-error-msg').forEach(function (e) { e.remove(); });
-          body.querySelectorAll('.rq-input').forEach(function (inp) { inp.classList.remove('rq-error'); });
-
-          s.fields.forEach(function (f) {
-            var el = document.getElementById('rq-' + f.id);
-            if (!el) return;
-            var val = el.value.trim();
-            answers[f.id] = val;
-            var error = '';
-
-            if (f.required && !val) {
-              error = f.id === 'phone' ? 'Phone number is required.' :
-                      f.id === 'name'  ? 'Your name is required.' :
-                      f.id === 'address' ? 'Please enter your address or city.' :
-                      'This field is required.';
-            } else if (f.type === 'tel' && val && !/[\d\s\-\+\(\)]{7,}/.test(val)) {
-              error = 'Please enter a valid phone number.';
-            } else if (f.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-              error = 'Please enter a valid email address.';
-            }
-
-            if (error) {
-              el.classList.add('rq-error');
-              var msg = document.createElement('p');
-              msg.className = 'rq-error-msg';
-              msg.textContent = error;
-              el.insertAdjacentElement('afterend', msg);
-              valid = false;
-            }
-          });
-
-          if (!valid) return;
-        }
-
-        if (step < steps.length - 1) {
-          step++;
-          render();
-          body.scrollTop = 0;
-        } else {
-          showThanks();
-        }
-      });
-    }
-
-    var backBtn = document.getElementById('rq-back');
-    if (backBtn) {
-      backBtn.addEventListener('click', function () {
-        step--;
-        render();
-        body.scrollTop = 0;
-      });
-    }
-  }
-
-  function showThanks() {
-    bar.style.width = '100%';
-    stepLabel.textContent = 'All done!';
-
-    body.innerHTML =
-      '<div class="rq-thanks">' +
-        '<div class="rq-thanks-icon">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>' +
-            '<polyline points="22 4 12 14.01 9 11.01"/>' +
-          '</svg>' +
-        '</div>' +
-        '<h3>You\'re all set, ' + esc(answers.name ? answers.name.split(' ')[0] : 'friend') + '! 🎉</h3>' +
-        '<p>We\'ve received your request and will reach out to <strong>' + esc(answers.phone || answers.email || 'you') + '</strong> within 2 hours to confirm your free estimate.</p>' +
-        '<button class="rq-thanks-close" id="rq-done">Back to site</button>' +
-      '</div>';
-
-    document.getElementById('rq-done').addEventListener('click', close);
-
-    // Lead delivery: set QUOTE_WEBHOOK_URL to a GHL inbound webhook to receive these.
-    // Until it is set, nothing is sent anywhere (same as the GHL version).
-    var QUOTE_WEBHOOK_URL = '';
-    if (QUOTE_WEBHOOK_URL) {
-      fetch(QUOTE_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(answers)
-      });
-    }
-  }
-
-  document.querySelectorAll('[data-rq-open]').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      open();
-    });
-  });
-
-  window.rqOpen = open;
 })();

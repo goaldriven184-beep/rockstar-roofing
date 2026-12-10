@@ -69,29 +69,6 @@
     drexel:   function (t) { return t.series.indexOf('Drexel') === 0; }
   };
 
-  var lb    = document.getElementById('rs-lb');
-  var lbImg = document.getElementById('rs-lb-img');
-  var lbSer = document.getElementById('rs-lb-series');
-  var lbNam = document.getElementById('rs-lb-name');
-
-  function openLb(tile) {
-    lbImg.src = tile.img;
-    lbImg.alt = tile.series + ' ' + tile.name;
-    lbSer.textContent = tile.series;
-    lbNam.textContent = tile.name;
-    lb.classList.add('rs-lb-open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLb() {
-    lb.classList.remove('rs-lb-open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('rs-lb-close').addEventListener('click', closeLb);
-  document.getElementById('rs-lb-cancel').addEventListener('click', closeLb);
-  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
-
   document.querySelectorAll('.rt-track[data-gallery]').forEach(function (track) {
     var key = track.getAttribute('data-gallery');
     var subset = allTiles.filter(filters[key]);
@@ -101,23 +78,20 @@
       card.className = 'rt-card';
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', t.series + ' ' + t.name);
+      card.setAttribute('aria-label', t.series + ' in ' + t.name + ': see details');
+      card.setAttribute('data-ps-series', t.series);
+      card.setAttribute('data-ps-name', t.name);
+      card.setAttribute('data-ps-img', t.img);
       card.innerHTML =
-        '<img src="' + t.img + '" alt="' + t.series + ' ' + t.name + ' roofing South Florida" loading="lazy" decoding="async">' +
+        '<img src="' + t.img + '" alt="' + t.series + ' ' + t.name + ' roofing South Florida" width="1200" height="900" loading="lazy" decoding="async">' +
         '<span class="rt-card-series">' + t.series + '</span>' +
         '<div class="rt-card-bottom">' +
           '<p class="rt-card-name">' + t.name + '</p>' +
           '<div class="rt-card-btns">' +
             '<a href="tel:+19545591847" class="rt-card-btn rt-btn-blue">Get a Quote</a>' +
-            '<button class="rt-card-btn rt-btn-white learn-btn">Learn More</button>' +
+            '<span class="rt-card-btn rt-btn-white">See Details</span>' +
           '</div>' +
         '</div>';
-
-      card.querySelector('.learn-btn').addEventListener('click', function (e) {
-        e.stopPropagation();
-        openLb(t);
-      });
-      card.querySelector('.rt-btn-blue').addEventListener('click', function (e) { e.stopPropagation(); });
 
       track.appendChild(card);
     });

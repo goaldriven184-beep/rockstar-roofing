@@ -3,14 +3,16 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import { PAGES, COLORS } from './src/content/pages.mjs';
 
 const SITE_URL = (process.env.SITE_URL || 'https://rockstarfl.com').replace(/\/+$/, '');
 const SRC = 'src', OUT = 'dist';
 
-// Pages listed in sitemap.xml. Nothing on the homepage links to them, so visitors
-// stay on the landing page while search engines still discover them.
+// Pages listed in sitemap.xml. The top navigation stays a single landing page; the
+// footer, in-page links and this sitemap are how visitors and crawlers reach the rest.
 const SITEMAP = [
   { path: '/', priority: '1.0' },
+  ...PAGES.map((p) => ({ path: `/${p.slug}`, priority: '0.8' })),
   { path: '/manufacturers', priority: '0.8' },
   { path: '/before-and-after', priority: '0.6' },
 ];
@@ -60,9 +62,147 @@ for (const f of readdirSync(join(SRC, 'js'))) {
 
 const partial = (name) => read(join(SRC, 'partials', `${name}.html`)).trim();
 
-for (const f of readdirSync(join(SRC, 'pages'))) {
-  let html = read(join(SRC, 'pages', f));
-  html = html
+const IMG_SIZES = JSON.parse(read(join(SRC, 'content/img-sizes.json')));
+const escAttr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const LABELS = { manufacturers: 'Manufacturers we install', ...Object.fromEntries(PAGES.map((p) => [p.slug, p.label])) };
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+const PHONE_ICON = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/></svg>';
+
+function swatches(key) {
+  const items = COLORS[key];
+  const cards = items.map(([series, name, id]) => {
+    const img = `/assets/img/${id}.webp`;
+    return `<button type="button" class="pg-swatch" data-ps-series="${series}" data-ps-name="${name}" data-ps-img="${img}">` +
+      `<img src="/assets/img/${id}-thumb.webp" alt="${series} in ${name}" width="160" height="120" loading="lazy" decoding="async">` +
+      `<span>${name}<small>${series}</small></span></button>`;
+  }).join('');
+  return `<div class="pg-swatches"><p class="pg-swatches-label">${items.length} colors we install. Press one for its full details.</p><div class="pg-swatches-grid">${cards}</div></div>`;
+}
+
+// One template for every content page: a single h1, h2 sections, h3 sub-points.
+function contentPage(p) {
+  const url = `{{SITE_URL}}/${p.slug}`;
+  const img = `/assets/img/${p.img}.webp`;
+  const [w, h] = IMG_SIZES[img] || [1200, 900];
+  const business = { '@id': '{{SITE_URL}}/#business' };
+  const schema = [
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: '{{SITE_URL}}/' },
+        { '@type': 'ListItem', position: 2, name: p.label, item: url },
+      ],
+    },
+    p.kind === 'area'
+      ? { '@context': 'https://schema.org', '@type': 'WebPage', name: p.h1, url, about: business }
+      : {
+        '@context': 'https://schema.org', '@type': 'Service', name: p.label, serviceType: p.label, url,
+        description: p.desc, provider: business,
+        areaServed: ['Miami-Dade County, FL', 'Broward County, FL', 'Palm Beach County, FL'],
+      },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ];
+  const body = p.body.replace('<!--@colors-->', () => (p.colors ? swatches(p.colors) : ''));
+  const usesSheet = Boolean(p.colors);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escAttr(p.title)}</title>
+  <meta name="description" content="${escAttr(p.desc)}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escAttr(p.title)}">
+  <meta property="og:description" content="${escAttr(p.desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:site_name" content="Rockstar Roofing">
+  <meta property="og:image" content="{{SITE_URL}}${img}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#4a90c4">
+  ${schema.map(jsonLd).join('\n  ')}
+  <!--@head-->
+  <link rel="preload" as="image" href="${img}" fetchpriority="high">
+  <!--@css nav content${usesSheet ? ' sheet' : ''} footer-->
+</head>
+<body class="has-bar">
+
+<!--@include nav-->
+
+<main class="pg">
+  <nav class="pg-crumbs" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li aria-current="page">${p.label}</li></ol>
+  </nav>
+
+  <header class="pg-hero">
+    <div>
+      <h1>${p.h1}</h1>
+      <p class="pg-lead">${p.lead}</p>
+      <div class="pg-actions">
+        <a class="pg-call" href="tel:+19545591847">${PHONE_ICON}Call (954) 559-1847</a>
+        <span class="pg-actions-note">Free estimates, Monday to Friday 8am to 6pm</span>
+      </div>
+    </div>
+    <figure class="pg-photo">
+      <img src="${img}" alt="${escAttr(p.imgAlt)}" width="${w}" height="${h}" fetchpriority="high">
+    </figure>
+  </header>
+
+  <dl class="pg-facts">
+    ${p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+  </dl>
+
+  <div class="pg-cols">
+    <article class="pg-body">${body}
+    </article>
+
+    <aside class="pg-rail" aria-label="Contact Rockstar Roofing">
+      <div class="pg-card">
+        <p class="pg-card-title">Talk to a roofer, not a form</p>
+        <p>Tell us what is going on with your roof and we will set up a free estimate.</p>
+        <a class="pg-card-call" href="tel:+19545591847">(954) 559-1847</a>
+        <ul>
+          <li>Monday to Friday, 8am to 6pm</li>
+          <li>24-hour response for storm emergencies</li>
+          <li>Licensed and insured, CCC1333039</li>
+        </ul>
+      </div>
+      <div class="pg-rail-links">
+        <p>Related</p>
+        <ul>${p.related.slice(0, 4).map((s) => `<li><a href="/${s}">${LABELS[s]}</a></li>`).join('')}</ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="pg-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions people ask us</h2>
+    ${p.faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('\n    ')}
+  </section>
+
+  <section class="pg-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul>${p.related.map((s) => `<li><a href="/${s}">${LABELS[s]}</a></li>`).join('')}</ul>
+  </section>
+</main>
+
+<a class="pg-bar" href="tel:+19545591847">Call (954) 559-1847</a>
+
+<!--@include footer-->
+
+<script src="/assets/js/nav.js" defer></script>
+${usesSheet ? '<script src="/assets/js/sheet.js" defer></script>\n' : ''}
+</body>
+</html>
+`;
+}
+
+function render(html) {
+  return html
     .replace('<!--@faq-schema-->', () => faqSchema(html))
     .replace(/<!--@head-->/g, () => partial('head'))
     .replace(/<!--@include (\w+)-->/g, (_, n) => partial(n))
@@ -71,7 +211,13 @@ for (const f of readdirSync(join(SRC, 'pages'))) {
     .replace(/(\/assets\/js\/([\w-]+\.js))"/g, (m, url, name) =>
       jsVersion[name] ? `${url}?v=${jsVersion[name]}"` : m)
     .replace(/\{\{SITE_URL\}\}/g, SITE_URL);
-  writeFileSync(join(OUT, f), html);
+}
+
+for (const f of readdirSync(join(SRC, 'pages'))) {
+  writeFileSync(join(OUT, f), render(read(join(SRC, 'pages', f))));
+}
+for (const p of PAGES) {
+  writeFileSync(join(OUT, `${p.slug}.html`), render(contentPage(p)));
 }
 
 const today = new Date().toISOString().slice(0, 10);

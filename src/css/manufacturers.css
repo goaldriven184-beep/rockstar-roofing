@@ -320,6 +320,7 @@
   flex-shrink: 0;
 }
 
+.feat-card h3,
 .feat-card h4 {
   font-size: 0.92rem;
   font-weight: 700;
@@ -774,9 +775,7 @@ tbody td:first-child { font-weight: 600; color: var(--mid); }
 .rt-btn-white { background: rgba(255,255,255,0.9); color: var(--dark); }
 .rt-btn-white:hover { background: #fff; }
 
-/* lightbox tweaks specific to this page */
-.rs-lb-info { gap: 14px; }
-.rs-lb-name { font-size: 1.55rem; }
+
 
 @media (max-width: 640px) {
   .rt-card { flex: 0 0 72vw; height: clamp(200px, 56vw, 280px); }

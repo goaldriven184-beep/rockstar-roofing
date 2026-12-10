@@ -21,6 +21,7 @@
   {
     "@context": "https://schema.org",
     "@type": "RoofingContractor",
+    "@id": "{{SITE_URL}}/#business",
     "name": "Rockstar Roofing, Inc.",
     "url": "{{SITE_URL}}/",
     "logo": "{{SITE_URL}}/assets/img/logo.webp",
@@ -60,7 +61,7 @@
 
   <!--@head-->
   <link rel="preload" as="image" href="/assets/img/hero-poster.webp" fetchpriority="high">
-  <!--@css nav home lightbox-->
+  <!--@css nav home sheet footer-->
 </head>
 <body>
 
@@ -88,6 +89,7 @@
 
   <div class="hero-content">
     <h1>
+      <span class="hero-kicker">Roofing contractor in South Florida</span>
       #Roofing Made
       <span class="flip-wrap" id="flipWrap" aria-live="polite">
         <span class="flip-word flip-active" id="fw-0">Easy</span>
@@ -192,7 +194,8 @@
 </section>
 
 <!-- ═══════════ ROOF TYPES ═══════════ -->
-<section class="rs-rt" id="roof-types" aria-label="Roof types and colors">
+<section class="rs-rt" id="roof-types" aria-labelledby="roof-types-title">
+  <h2 class="rs-sr" id="roof-types-title">Tile, shingle and metal roofs we install</h2>
   <div class="rs-rt-outer">
     <button class="rs-rt-arrow rs-rt-arrow-prev disabled" id="rtPrev" aria-label="Scroll left">
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg>
@@ -224,7 +227,7 @@
 
       <div class="rs-card">
         <div class="rs-card-body">
-          <h3 class="rs-card-title">Residential Roofing</h3>
+          <h3 class="rs-card-title"><a href="/residential-roofing">Residential Roofing</a></h3>
           <p class="rs-card-desc">Expert residential roofing solutions: quality materials, skilled craftsmanship, and reliable service for lasting protection.</p>
           <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
         </div>
@@ -235,7 +238,7 @@
 
       <div class="rs-card">
         <div class="rs-card-body">
-          <h3 class="rs-card-title">Commercial Roofing</h3>
+          <h3 class="rs-card-title"><a href="/commercial-roofing">Commercial Roofing</a></h3>
           <p class="rs-card-desc">Commercial roofing expertise: durable solutions, professional installation, and trusted service for businesses seeking long-term reliability.</p>
           <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
         </div>
@@ -246,7 +249,7 @@
 
       <div class="rs-card">
         <div class="rs-card-body">
-          <h3 class="rs-card-title">Repairs</h3>
+          <h3 class="rs-card-title"><a href="/roof-repair">Repairs</a></h3>
           <p class="rs-card-desc">Efficient repair solutions: timely response, skilled technicians, and dependable service for restoring your roof's integrity.</p>
           <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
         </div>
@@ -257,7 +260,7 @@
 
       <div class="rs-card">
         <div class="rs-card-body">
-          <h3 class="rs-card-title">Maintenance</h3>
+          <h3 class="rs-card-title"><a href="/roof-maintenance">Maintenance</a></h3>
           <p class="rs-card-desc">Proactive maintenance services: tailored plans, thorough inspections, and expert care for extending your roof's lifespan.</p>
           <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
         </div>
@@ -268,7 +271,7 @@
 
       <div class="rs-card">
         <div class="rs-card-body">
-          <h3 class="rs-card-title">Roof Inspection</h3>
+          <h3 class="rs-card-title"><a href="/roof-inspection">Roof Inspection</a></h3>
           <p class="rs-card-desc">Enhance curb appeal: thorough roof inspection, eco-friendly methods, and meticulous attention to detail for lasting beauty.</p>
           <a href="tel:+19545591847" class="rs-card-btn">Get a Quote</a>
         </div>
@@ -341,7 +344,7 @@
           Get Free Estimate
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
         </a>
-        <a href="#services" class="rs-fc-btn rs-btn-ghost">Our Services</a>
+        <a href="/roof-replacement" class="rs-fc-btn rs-btn-ghost">Roof Replacement</a>
       </div>
     </div>
   </div>
@@ -360,6 +363,7 @@
           Get Free Estimate
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
         </a>
+        <a href="/roof-repair" class="rs-fc-btn rs-btn-ghost">How Repairs Work</a>
       </div>
     </div>
   </div>
@@ -372,14 +376,14 @@
   <div class="rv-header">
     <p class="rv-eyebrow">Pick Your Style</p>
     <h2 class="rv-title">Find Your Perfect Roof</h2>
-    <p class="rv-sub">Browse every style we carry. Click any swatch to see it full size, then call us for a free quote on your favourite.</p>
+    <p class="rv-sub">Browse every style we carry. Pick a swatch, then press the photo for wind ratings, approvals and warranty. Read more about the <a href="/manufacturers">manufacturers we install</a>.</p>
   </div>
 
   <div class="rv-body">
 
     <div class="rv-preview">
       <div class="rv-big-img-wrap">
-        <img class="rv-big-img" id="rv-big" alt="Selected roof style" loading="lazy"
+        <img class="rv-big-img" id="rv-big" alt="Westlake Villa 900 roof in Espresso Blend" width="1200" height="900" loading="lazy"
              src="/assets/img/65fa6c4b4d786956d9c6a427.webp">
         <div class="rv-info-badge">
           <p class="rv-info-series" id="rv-series">Westlake Villa 900</p>
@@ -482,71 +486,7 @@
 
 </main>
 
-<!-- ═══════════ LIGHTBOX ═══════════ -->
-<div class="rs-lb" id="rs-lb" role="dialog" aria-modal="true" aria-label="Roof style detail">
-  <div class="rs-lb-modal">
-    <div class="rs-lb-img">
-      <img id="rs-lb-img" alt="">
-      <button class="rs-lb-close" id="rs-lb-close" aria-label="Close">✕</button>
-    </div>
-    <div class="rs-lb-info">
-      <p class="rs-lb-series" id="rs-lb-series"></p>
-      <h2 class="rs-lb-name" id="rs-lb-name"></h2>
-      <div class="rs-lb-divider"></div>
-      <div class="rs-lb-features">
-        <div class="rs-lb-feat">
-          <div class="rs-lb-feat-icon">🏠</div>
-          <div class="rs-lb-feat-text">
-            <strong>Residential &amp; Commercial</strong>
-            <span>A perfect fit for homes and commercial buildings throughout South Florida.</span>
-          </div>
-        </div>
-        <div class="rs-lb-feat">
-          <div class="rs-lb-feat-icon">☀️</div>
-          <div class="rs-lb-feat-text">
-            <strong>Built for the Florida Climate</strong>
-            <span>Engineered to stand up to South Florida heat, humidity, and hurricane-force winds.</span>
-          </div>
-        </div>
-        <div class="rs-lb-feat">
-          <div class="rs-lb-feat-icon">🛡️</div>
-          <div class="rs-lb-feat-text">
-            <strong>Fully Warrantied</strong>
-            <span>Manufacturer warranty plus the Rockstar Roofing workmanship guarantee.</span>
-          </div>
-        </div>
-        <div class="rs-lb-feat">
-          <div class="rs-lb-feat-icon">💰</div>
-          <div class="rs-lb-feat-text">
-            <strong>Free Estimate &middot; Financing Available</strong>
-            <span>Get a no-obligation quote on this exact style — with 0% financing options.</span>
-          </div>
-        </div>
-      </div>
-      <div class="rs-lb-actions">
-        <a class="rs-lb-btn rs-lb-btn-blue" id="rs-lb-quote" href="tel:+19545591847">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
-          Call (954) 559-1847
-        </a>
-        <button class="rs-lb-btn rs-lb-btn-ghost" id="rs-lb-cancel">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════ QUOTE POPUP ═══════════ -->
-<div class="rq-overlay" id="rq-overlay" role="dialog" aria-modal="true" aria-label="Get a quote">
-  <div class="rq-modal">
-    <div class="rq-progress-wrap">
-      <div class="rq-progress-bar" id="rq-bar" style="width:0%"></div>
-    </div>
-    <div class="rq-head">
-      <span class="rq-step-label" id="rq-step-label">Step 1 of 5</span>
-      <button class="rq-close" id="rq-close" aria-label="Close">✕</button>
-    </div>
-    <div class="rq-body" id="rq-body"></div>
-  </div>
-</div>
+<!--@include footer-->
 
 <!-- GTranslate – fixed bubble bottom-right -->
 <div class="gtranslate_wrapper"></div>
@@ -563,6 +503,7 @@
 </script>
 
 <script src="/assets/js/nav.js" defer></script>
+<script src="/assets/js/sheet.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
 <script src="https://reputationhub.site/reputation/assets/review-widget.js" defer></script>
 <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
