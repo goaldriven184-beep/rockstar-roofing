@@ -423,7 +423,8 @@ const LANG_REDIRECT = langRedirect('/es');
 
 // Share cards (scripts/og.mjs). Every page gets image, size, alt text and the large-card hint.
 const OG = JSON.parse(readFileSync('src/content/og.json', 'utf8'));
-const OG_BASE = (process.env.SHARE_IMAGE_BASE || (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : SITE_URL)).replace(/\/+$/, '');
+// Share images load from the live domain; SHARE_IMAGE_BASE can point them elsewhere if ever needed.
+const OG_BASE = (process.env.SHARE_IMAGE_BASE || SITE_URL).replace(/\/+$/, '');
 function ogTags(key) {
   const c = OG[key] || OG.home;
   const alt = escAttr(c.alt);
