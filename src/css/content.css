@@ -201,3 +201,10 @@
   .pg-rail-links a, .pg-related a { padding: 14px 0; }
 }
 .pg-card .pg-card-title { font-size: 1.25rem; line-height: 1.2; color: #fff; margin-top: 0; }
+
+/* Legal pages */
+.pg-legal { max-width: 76ch; margin: 0 auto; padding: clamp(28px, 5vw, 64px) 20px clamp(40px, 6vw, 80px); }
+.pg-legal h1 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; color: var(--navy); }
+.pg-legal-date { font-size: 0.86rem; color: #5c6670; margin-top: 10px; }
+.pg-legal .pg-lead { margin-top: 18px; }
+.pg-legal .pg-body { margin-top: 32px; }

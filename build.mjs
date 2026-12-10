@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { PAGES as CORE_PAGES, COLORS } from './src/content/pages.mjs';
 import { CITY_PAGES, CORE_CITIES } from './src/content/cities.mjs';
+import { LEGAL_PAGES } from './src/content/legal.mjs';
+import { ES, ES_PATTERNS } from './src/i18n/es.mjs';
 
 const PAGES = [...CORE_PAGES, ...CITY_PAGES];
 
@@ -18,6 +20,8 @@ const SITEMAP = [
   ...PAGES.map((p) => ({ path: `/${p.slug}`, priority: p.kind === 'city' ? '0.7' : '0.8' })),
   { path: '/manufacturers', priority: '0.8' },
   { path: '/before-and-after', priority: '0.6' },
+  { path: '/es', priority: '0.9' },
+  ...LEGAL_PAGES.map((p) => ({ path: `/${p.slug}`, priority: '0.3' })),
 ];
 
 const read = (p) => readFileSync(p, 'utf8');
@@ -211,9 +215,113 @@ ${usesSheet ? '<script src="/assets/js/sheet.js" defer></script>\n' : ''}
 `;
 }
 
+// Privacy, terms and accessibility share one plain template.
+function legalPage(p) {
+  const url = `{{SITE_URL}}/${p.slug}`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escAttr(p.title)}</title>
+  <meta name="description" content="${escAttr(p.desc)}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escAttr(p.title)}">
+  <meta property="og:description" content="${escAttr(p.desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:site_name" content="Rockstar Roofing">
+  <meta name="theme-color" content="#4a90c4">
+  <!--@head-->
+  <!--@css nav content footer-->
+</head>
+<body class="has-bar">
+
+<!--@include nav-->
+
+<main class="pg">
+  <nav class="pg-crumbs" aria-label="Breadcrumb">
+    <ol><li><a href="/">Home</a></li><li aria-current="page">${p.label}</li></ol>
+  </nav>
+  <article class="pg-legal">
+    <h1>${p.h1}</h1>
+    <p class="pg-legal-date">Last updated ${p.updated}</p>
+    <p class="pg-lead">${p.lead}</p>
+    <div class="pg-body">${p.body}</div>
+  </article>
+</main>
+
+<a class="pg-bar" href="tel:+19545591847">Call (954) 559-1847</a>
+
+<!--@include footer-->
+
+<script src="/assets/js/nav.js" defer></script>
+</body>
+</html>
+`;
+}
+
+// ── Spanish landing page ─────────────────────────────────────────────
+// The English page is rendered first, then its text and labels are swapped using the
+// dictionary in src/i18n/es.mjs. Anything missing from the dictionary stays in English
+// and is listed at the end of the build.
+const esMissing = new Set();
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+function esText(raw) {
+  const key = norm(raw);
+  if (!key || !/[A-Za-z]{2}/.test(key)) return raw;
+  let out = ES[key];
+  if (out === undefined) {
+    for (const [src, to] of ES_PATTERNS) { const re = new RegExp(src); if (re.test(key)) { out = key.replace(re, to); break; } }
+  }
+  if (out === undefined) { esMissing.add(key); return raw; }
+  return raw.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a, z) => a + out + z);
+}
+function toSpanish(html) {
+  const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->)/);
+  return parts.map((part, i) => {
+    if (i % 2) return /"@type":"FAQPage"/.test(part) ? '' : part;
+    return part
+      .replace(/>([^<>]+)</g, (_, t) => `>${esText(t)}<`)
+      .replace(/\b(alt|aria-label|title|content)="([^"]*)"/g, (m, attr, v) => {
+        if (attr === 'content' && (/^(https?:|#|width=|index)/.test(v) || !/ /.test(v))) return m;
+        return `${attr}="${esText(v)}"`;
+      })
+      .replace(/<a ([^>]*?)href="\/(#[\w-]+)?"/g, (m, pre, frag) =>
+        /data-lang="en"/.test(m) ? m : `<a ${pre}href="/es${frag || ''}"`);
+  }).join('')
+    .replace('<html lang="en">', '<html lang="es">')
+    .replace(`<link rel="canonical" href="${SITE_URL}/">`, `<link rel="canonical" href="${SITE_URL}/es">`)
+    .replace(`<meta property="og:url" content="${SITE_URL}/">`, `<meta property="og:url" content="${SITE_URL}/es">`)
+    .replace('"inLanguage":"en-US"', '"inLanguage":"es-US"')
+    .replace('</body>', `<script src="/assets/js/es.js?v=${jsVersion['es.js']}" defer></script>\n</body>`);
+}
+
+// Browser half: translates what scripts draw after load (roof cards, product sheet, open badge).
+const unEnt = (s) => s.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&middot;/g, '·').replace(/&rarr;/g, '→').replace(/&copy;/g, '©').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–');
+const esClient = `(function(){var D=${JSON.stringify(Object.fromEntries(Object.entries(ES).map(([k, v]) => [norm(unEnt(k)), unEnt(v)])))};
+var P=[${ES_PATTERNS.map(([src, to]) => `[${new RegExp(src)},${JSON.stringify(unEnt(to))}]`).join(',')}];
+function tr(s){var k=s.replace(/\\s+/g,' ').trim();if(!k)return null;var o=D[k];if(o===undefined){for(var i=0;i<P.length;i++){if(P[i][0].test(k)){o=k.replace(P[i][0],P[i][1]);break}}}
+if(o===undefined||o===k)return null;return s.replace(/^(\\s*)[\\s\\S]*?(\\s*)$/,function(_,a,z){return a+o+z})}
+var A=['alt','aria-label','title'];
+function walk(n){if(n.nodeType===3){var t=tr(n.nodeValue);if(t!==null)n.nodeValue=t;return}
+if(n.nodeType!==1||/^(SCRIPT|STYLE|IFRAME)$/.test(n.tagName))return;
+for(var i=0;i<A.length;i++){var v=n.getAttribute(A[i]);if(v){var t2=tr(v);if(t2!==null)n.setAttribute(A[i],t2)}}
+for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+var busy=false;
+new MutationObserver(function(ms){if(busy)return;busy=true;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')walk(m.target);else for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j])}busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});
+walk(document.body)})();
+`;
+jsVersion['es.js'] = hash(esClient);
+writeFileSync(join(OUT, 'assets/js', 'es.js'), esClient);
+
+const LANG_REDIRECT = `<script>(function(){try{if(!localStorage.getItem('rs-lang')&&/^es\\b/i.test(navigator.language||''))location.replace('/es'+location.hash)}catch(e){}})();</script>`;
+
 function render(html) {
   return html
     .replace('<!--@faq-schema-->', () => faqSchema(html))
+    .replace('<!--@lang-redirect-->', () => LANG_REDIRECT)
     .replace(/<!--@head-->/g, () => partial('head'))
     .replace(/<!--@include (\w+)-->/g, (_, n) => partial(n))
     .replace(/<!--@css ([\w -]+)-->/g, (_, names) =>
@@ -229,6 +337,10 @@ for (const f of readdirSync(join(SRC, 'pages'))) {
 for (const p of PAGES) {
   writeFileSync(join(OUT, `${p.slug}.html`), render(contentPage(p)));
 }
+for (const p of LEGAL_PAGES) {
+  writeFileSync(join(OUT, `${p.slug}.html`), render(legalPage(p)));
+}
+writeFileSync(join(OUT, 'es.html'), toSpanish(readFileSync(join(OUT, 'index.html'), 'utf8')).replace(LANG_REDIRECT, ''));
 
 // Sitemap. lastmod is the day a page's main content last changed, tracked by content hash in
 // src/content/lastmod.json (committed), so unchanged pages keep their date between builds.
@@ -253,4 +365,5 @@ writeFileSync(join(OUT, 'sitemap.xml'),
   entries.join('\n') + `\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `# Rockstar Roofing, Inc.\n# Every public page may be crawled. /reviews carries a noindex tag and must stay crawlable for it to be seen.\nUser-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
+if (esMissing.size) console.log(`Spanish page: ${esMissing.size} strings left in English:\n  ` + [...esMissing].join('\n  '));
 console.log(`Built ${readdirSync(OUT).filter((f) => f.endsWith('.html')).length} pages for ${SITE_URL}`);

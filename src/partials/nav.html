@@ -38,26 +38,26 @@
   function easter() { var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = Math.floor(b / 4), f = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - e - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * f + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return d(mo, da); }
   var mem = last(5, 1), lab = nth(9, 1, 1), thx = nth(11, 4, 4), eas = easter(), mom = nth(5, 0, 2), dad = nth(6, 0, 3);
   var list = [
-    ['newyear', d(1, 1), d(1, 2), 'wishes you a Happy New Year'],
-    ['valentine', d(2, 12), d(2, 14), 'wishes you a Happy Valentine\u2019s Day'],
-    ['easter', add(eas, -2), eas, 'wishes you a Happy Easter'],
-    ['mothers', add(mom, -2), mom, 'wishes every mom a Happy Mother\u2019s Day'],
-    ['memorial', add(mem, -3), mem, 'wishes you a safe Memorial Day weekend'],
-    ['fathers', add(dad, -2), dad, 'wishes every dad a Happy Father\u2019s Day'],
-    ['july4', d(7, 1), d(7, 4), 'wishes you a Happy Fourth of July'],
-    ['labor', add(lab, -3), lab, 'wishes you a Happy Labor Day'],
-    ['halloween', d(10, 28), d(10, 31), 'wishes you a Happy Halloween'],
-    ['veterans', d(11, 10), d(11, 11), 'thanks our veterans this Veterans Day'],
-    ['thanksgiving', add(thx, -3), add(thx, 1), 'wishes you a Happy Thanksgiving'],
-    ['christmas', d(12, 1), d(12, 26), 'wishes you a Merry Christmas'],
-    ['newyear', d(12, 27), d(12, 31), 'wishes you a Happy New Year']
+    ['newyear', d(1, 1), d(1, 2), 'wishes you a Happy New Year', 'les desea un Feliz Año Nuevo'],
+    ['valentine', d(2, 12), d(2, 14), 'wishes you a Happy Valentine\u2019s Day', 'les desea un Feliz Día de San Valentín'],
+    ['easter', add(eas, -2), eas, 'wishes you a Happy Easter', 'les desea unas Felices Pascuas'],
+    ['mothers', add(mom, -2), mom, 'wishes every mom a Happy Mother\u2019s Day', 'les desea a todas las mamás un Feliz Día de las Madres'],
+    ['memorial', add(mem, -3), mem, 'wishes you a safe Memorial Day weekend', 'les desea un buen fin de semana de Memorial Day'],
+    ['fathers', add(dad, -2), dad, 'wishes every dad a Happy Father\u2019s Day', 'les desea a todos los papás un Feliz Día del Padre'],
+    ['july4', d(7, 1), d(7, 4), 'wishes you a Happy Fourth of July', 'les desea un Feliz 4 de Julio'],
+    ['labor', add(lab, -3), lab, 'wishes you a Happy Labor Day', 'les desea un Feliz Día del Trabajo'],
+    ['halloween', d(10, 28), d(10, 31), 'wishes you a Happy Halloween', 'les desea un Feliz Halloween'],
+    ['veterans', d(11, 10), d(11, 11), 'thanks our veterans this Veterans Day', 'agradece a nuestros veteranos en su día'],
+    ['thanksgiving', add(thx, -3), add(thx, 1), 'wishes you a Happy Thanksgiving', 'les desea un Feliz Día de Acción de Gracias'],
+    ['christmas', d(12, 1), d(12, 26), 'wishes you a Merry Christmas', 'les desea una Feliz Navidad'],
+    ['newyear', d(12, 27), d(12, 31), 'wishes you a Happy New Year', 'les desea un Feliz Año Nuevo']
   ];
   var today = d(now.getMonth() + 1, now.getDate()), hit = null;
   for (var i = 0; i < list.length; i++) if (today >= list[i][1] && today <= list[i][2]) { hit = list[i]; break; }
   if (!hit) return;
   var key = 'rs-season-' + hit[0] + '-' + y, box = document.getElementById('rs-season');
   try { if (sessionStorage.getItem(key)) return; } catch (e) {}
-  document.getElementById('rs-season-text').innerHTML = '<span aria-hidden="true">\u2605</span> Rockstar Roofing ' + hit[3] + ' <span aria-hidden="true">\u2605</span>';
+  document.getElementById('rs-season-text').innerHTML = '<span aria-hidden="true">\u2605</span> Rockstar Roofing ' + (document.documentElement.lang === 'es' ? hit[4] : hit[3]) + ' <span aria-hidden="true">\u2605</span>';
   box.hidden = false;
   document.getElementById('rs-season-close').onclick = function () { box.hidden = true; try { sessionStorage.setItem(key, '1'); } catch (e) {} };
 })();
@@ -86,6 +86,7 @@
   </div>
 
   <div class="rs-nav-right">
+    <div class="rs-lang" role="group" aria-label="Language"><a data-lang="en" lang="en" href="/">EN</a><a data-lang="es" lang="es" href="/es">ES</a></div>
     <a href="tel:+19545591847" class="rs-btn-call">
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2.5C2 8.3 5.7 12 11.5 12l.5-2.5-2.5-.5-.8 1a6.6 6.6 0 01-3.2-3.2l1-.8L6 3.5 3.5 2.7 2 2.5z"/></svg>
       Call Us
@@ -126,6 +127,8 @@
   <p class="rs-mob-label">More</p>
   <a href="/#about" class="rs-mob-link"><span class="rs-dot"></span>About Us</a>
   <a href="/#contact" class="rs-mob-link"><span class="rs-dot"></span>Contact Us</a>
+
+  <div class="rs-mob-lang"><div class="rs-lang" role="group" aria-label="Language"><a data-lang="en" lang="en" href="/">EN</a><a data-lang="es" lang="es" href="/es">ES</a></div></div>
 
   <div class="rs-mob-cta-wrap">
     <a href="tel:+19545591847" class="rs-mob-cta">

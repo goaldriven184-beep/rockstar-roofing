@@ -7,6 +7,10 @@
   <meta name="description" content="Licensed, insured roofing contractor in Pembroke Pines, FL. Tile, shingle and metal roof replacement, repair and inspection. Call (954) 559-1847.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{SITE_URL}}/">
+  <link rel="alternate" hreflang="en" href="{{SITE_URL}}/">
+  <link rel="alternate" hreflang="es" href="{{SITE_URL}}/es">
+  <link rel="alternate" hreflang="x-default" href="{{SITE_URL}}/">
+  <!--@lang-redirect-->
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rockstar Roofing | Roofing Contractor in Pembroke Pines, FL">
@@ -535,10 +539,14 @@
   <div class="rs-contact-inner">
     <div class="rs-contact-map">
       <iframe
-        src="https://www.google.com/maps/d/u/0/embed?mid=1zU9CAPQlaOzWDZs-_nHgT-RuLzzju_k&ehbc=2E312F&ll=26.022841936242955%2C-80.32936436961157&z=15"
+        data-consent-src="https://www.google.com/maps/d/u/0/embed?mid=1zU9CAPQlaOzWDZs-_nHgT-RuLzzju_k&ehbc=2E312F&ll=26.022841936242955%2C-80.32936436961157&z=15"
         allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        title="Rockstar Roofing location map">
+        title="Rockstar Roofing location map" hidden>
       </iframe>
+      <div class="rs-map-ph">
+        <button type="button" class="rs-map-load">Load Google Map</button>
+        <p>The map is provided by Google and may set cookies.</p>
+      </div>
     </div>
     <div class="rs-contact-strip">
       <div class="rs-contact-left">
@@ -606,25 +614,12 @@
 <a class="hp-bar" href="tel:+19545591847">Call (954) 559-1847</a>
 <!--@include footer-->
 
-<!-- GTranslate – fixed bubble bottom-right -->
-<div class="gtranslate_wrapper"></div>
-<script>
-  window.gtranslateSettings = {
-    "default_language": "en",
-    "detect_browser_language": true,
-    "languages": ["en", "es", "pt"],
-    "wrapper_selector": ".gtranslate_wrapper",
-    "switcher_horizontal_position": "inline",
-    "float_switcher_open_direction": "top",
-    "alt_flags": { "en": "usa", "es": "mexico" }
-  };
-</script>
+
 
 <script src="/assets/js/nav.js" defer></script>
 <script src="/assets/js/sheet.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
 <script src="https://reputationhub.site/reputation/assets/review-widget.js" defer></script>
-<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
 
 </body>
 </html>

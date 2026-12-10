@@ -88,3 +88,49 @@
     });
   });
 })();
+
+/* ── Language choice ─────────────────────────────── */
+(function () {
+  document.querySelectorAll('.rs-lang a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('rs-lang', a.getAttribute('data-lang')); } catch (e) {}
+    });
+  });
+})();
+
+/* ── Cookie notice ───────────────────────────────── */
+(function () {
+  var KEY = 'rs-consent';
+  var box = document.getElementById('rs-consent');
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function loadMaps() {
+    document.querySelectorAll('iframe[data-consent-src]').forEach(function (f) {
+      f.src = f.getAttribute('data-consent-src');
+      f.removeAttribute('data-consent-src');
+      f.hidden = false;
+      var ph = f.parentNode.querySelector('.rs-map-ph');
+      if (ph) ph.hidden = true;
+    });
+  }
+  function set(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    if (box) box.hidden = true;
+    document.documentElement.classList.remove('rs-consent-open');
+    if (v === 'all') loadMaps();
+  }
+  function open() {
+    if (!box) return;
+    box.hidden = false;
+    document.documentElement.classList.add('rs-consent-open');
+  }
+  document.querySelectorAll('[data-consent]').forEach(function (b) {
+    b.addEventListener('click', function () { set(b.getAttribute('data-consent')); });
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) { b.addEventListener('click', open); });
+  document.querySelectorAll('.rs-map-load').forEach(function (b) { b.addEventListener('click', loadMaps); });
+
+  var choice = get();
+  if (choice === 'all') loadMaps();
+  // A Global Privacy Control signal counts as "essential only": no prompt, no map until asked.
+  else if (!choice && !navigator.globalPrivacyControl) open();
+})();

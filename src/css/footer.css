@@ -48,3 +48,7 @@
 .rs-foot-social { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; }
 .rs-foot-social a { color: #c9d3dd; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.3); }
 .rs-foot-social a:hover { color: #fff; }
+
+.rs-foot-policies { max-width: 1180px; margin: 28px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); list-style: none; display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.rs-foot-policies a, .rs-foot-policies button { display: inline-flex; align-items: center; min-height: 40px; color: #c9d3dd; font: inherit; font-size: 0.86rem; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rs-foot-policies a:hover, .rs-foot-policies button:hover { color: #fff; }

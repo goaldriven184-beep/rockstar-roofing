@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "81053c02",
+  "hash": "d680b287",
   "date": "2026-12-10"
  },
  "/roof-replacement": {
@@ -89,6 +89,22 @@
  },
  "/before-and-after": {
   "hash": "ca01d628",
+  "date": "2026-12-10"
+ },
+ "/es": {
+  "hash": "0a204fad",
+  "date": "2026-12-10"
+ },
+ "/privacy": {
+  "hash": "8db5bf7c",
+  "date": "2026-12-10"
+ },
+ "/terms": {
+  "hash": "d998ede7",
+  "date": "2026-12-10"
+ },
+ "/accessibility": {
+  "hash": "ab4247ea",
   "date": "2026-12-10"
  }
 }

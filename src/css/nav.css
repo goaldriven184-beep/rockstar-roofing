@@ -353,3 +353,32 @@ body {
 /* Sticky navigation */
 .rs-nav { position: sticky; top: 0; }
 [id] { scroll-margin-top: calc(var(--rs-nav-h, 68px) + 14px); }
+
+/* Language switch */
+.rs-lang { display: inline-flex; border: 1px solid #d8dde3; border-radius: 6px; overflow: hidden; margin-right: 10px; }
+.rs-lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 36px; padding: 0 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: #5c5e62; text-decoration: none; }
+.rs-lang a:hover { background: #f4f4f4; color: #171a20; }
+html[lang="en"] .rs-lang a[data-lang="en"], html[lang="es"] .rs-lang a[data-lang="es"] { background: #11283f; color: #fff; }
+.rs-lang a:focus-visible { outline: 2px solid #4a90c4; outline-offset: -2px; }
+.rs-mob-lang { padding: 18px 24px 0; }
+.rs-mob-lang .rs-lang { margin: 0; }
+.rs-mob-lang .rs-lang a { min-width: 64px; height: 44px; font-size: 0.9rem; }
+@media (max-width: 900px) { .rs-nav-right > .rs-lang { display: none; } }
+
+/* Cookie notice */
+.rs-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10001; max-width: 880px; margin: 0 auto; background: #11283f; color: #c7d5e3; border-radius: 14px; padding: 20px 22px; display: flex; align-items: center; gap: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); font-size: 0.88rem; line-height: 1.55; }
+.rs-consent[hidden] { display: none; }
+.rs-consent-title { color: #fff; font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+.rs-consent a { color: #fff; text-underline-offset: 3px; }
+.rs-consent-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.rs-consent-btn { height: 46px; padding: 0 18px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.45); background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.rs-consent-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.rs-consent-btn.is-primary { background: #4a90c4; border-color: #4a90c4; }
+.rs-consent-btn.is-primary:hover { background: #3a7db0; }
+.rs-consent-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.rs-consent-open .hp-bar, .rs-consent-open .pg-bar { display: none !important; }
+@media (max-width: 720px) {
+  .rs-consent { flex-direction: column; align-items: stretch; left: 10px; right: 10px; bottom: 10px; padding: 18px; }
+  .rs-consent-actions { flex-direction: column-reverse; }
+  .rs-consent-btn { width: 100%; }
+}
