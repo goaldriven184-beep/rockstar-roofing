@@ -6,12 +6,21 @@ import { join } from 'node:path';
 import { PAGES as CORE_PAGES, COLORS } from './src/content/pages.mjs';
 import { CITY_PAGES, CORE_CITIES } from './src/content/cities.mjs';
 import { LEGAL_PAGES } from './src/content/legal.mjs';
+import { SALES_PAGES } from './src/content/sales.mjs';
+import { POSTS_A } from './src/content/blog.a.mjs';
+import { POSTS_B } from './src/content/blog.b.mjs';
 import { ES, ES_PATTERNS } from './src/i18n/es.mjs';
 import { PAGES_ES_A } from './src/content/pages.es.a.mjs';
 import { PAGES_ES_B } from './src/content/pages.es.b.mjs';
 import { CITY_PAGES_ES } from './src/content/cities.es.mjs';
 
 const PAGES = [...CORE_PAGES, ...CITY_PAGES];
+const POSTS = [...POSTS_A, ...POSTS_B];
+const JOBS = JSON.parse(readFileSync('src/content/jobs.json', 'utf8'));
+// The company's public Google My Maps map of completed jobs.
+const MYMAP_ID = '1zU9CAPQlaOzWDZs-_nHgT-RuLzzju_k';
+const MYMAP_VIEW = `https://www.google.com/maps/d/viewer?mid=${MYMAP_ID}`;
+const MYMAP_EMBED = `https://www.google.com/maps/d/embed?mid=${MYMAP_ID}&ehbc=2E312F`;
 
 // Rating and review count, refreshed by scripts/update-reviews.mjs before each production build.
 const REVIEWS = JSON.parse(readFileSync('src/content/reviews.json', 'utf8'));
@@ -42,6 +51,10 @@ const SITEMAP = [
   { path: '/es', priority: '0.9' },
   ...PAGES.filter((p) => ES_PAGES[p.slug]).map((p) => ({ path: `/es/${p.slug}` })),
   ...LEGAL_PAGES.map((p) => ({ path: `/${p.slug}`, priority: '0.3' })),
+  ...SALES_PAGES.map((p) => ({ path: `/${p.slug}` })),
+  { path: '/pembroke-falls' },
+  { path: '/blog' },
+  ...POSTS.map((p) => ({ path: `/blog/${p.slug}` })),
 ];
 
 const read = (p) => readFileSync(p, 'utf8');
@@ -382,6 +395,209 @@ const PAGE_INDEX = JSON.stringify({
   top: ['/', '/roof-replacement', '/roof-repair', '/roof-inspection', '/tile-roofing', '/shingle-roofing', '/metal-roofing', '/service-areas'],
 }).replace(/</g, '\\u003c');
 
+// ── Standalone landing pages (sales pages and Pembroke Falls) ─────────────
+function landingShell({ slug, title, desc, og, photo, photoAlt, eyebrow, h1, sub, main, cta, schema = [], scripts = '' }) {
+  const url = `{{SITE_URL}}/${slug}`;
+  const img = photo.startsWith('/') ? photo : `/assets/img/${photo}.webp`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escAttr(title)}</title>
+  <meta name="description" content="${escAttr(desc)}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escAttr(title)}">
+  <meta property="og:description" content="${escAttr(desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:site_name" content="Rockstar Roofing">
+  <!--@og ${og || slug}-->
+  <meta name="theme-color" content="#11283f">
+  ${[{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '{{SITE_URL}}/' },
+    { '@type': 'ListItem', position: 2, name: eyebrow, item: url }] }, ...schema].map(jsonLd).join('\n  ')}
+  <!--@head-->
+  <link rel="preload" as="image" href="${img}" fetchpriority="high">
+  <!--@css nav landing footer${scripts.includes('roof-check') ? ' home' : ''}-->
+</head>
+<body class="lp">
+<!--@include lphead-->
+<main id="main">
+  <section class="lp-hero">
+    <img src="${img}" alt="${escAttr(photoAlt || '')}" fetchpriority="high">
+    <div class="lp-hero-in">
+      <p class="lp-eyebrow">${eyebrow}</p>
+      <h1>${h1}</h1>
+      <p class="lp-sub">${sub}</p>
+      <div class="lp-hero-actions">
+        <a class="lp-btn" href="tel:+19545591847">Call (954) 559-1847</a>
+        <p class="lp-proof"><b aria-hidden="true">★★★★★</b>{{RATING}} from {{REVIEWS}} customer reviews</p>
+      </div>
+    </div>
+  </section>
+${main}
+  <section class="lp-cta">
+    <h2>${cta}</h2>
+    <p>Free estimates. Monday to Friday, 8am to 6pm. 24-hour response for storm emergencies.</p>
+    <a class="lp-btn" href="tel:+19545591847">Call (954) 559-1847</a>
+  </section>
+</main>
+<a class="lp-bar" href="tel:+19545591847">Call (954) 559-1847</a>
+<!--@include footer-->
+<script src="/assets/js/nav.js" defer></script>
+${scripts}
+</body>
+</html>
+`;
+}
+
+const salesPage = (p) => landingShell({
+  ...p, photoAlt: '', main: p.body,
+  scripts: p.roofCheck ? '<script src="/assets/js/roof-check.js" defer></script>' : '',
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: p.h1, url: `{{SITE_URL}}/${p.slug}`, description: p.desc, about: { '@id': '{{SITE_URL}}/#business' } }],
+});
+
+// Pembroke Falls: every roof from the company's completed-jobs map, by neighborhood.
+function pembrokeFallsPage() {
+  const done = JOBS.filter((j) => j.done);
+  const count = (arr, f) => arr.reduce((m, j) => m.set(f(j), (m.get(f(j)) || 0) + 1), new Map());
+  const byHood = [...count(JOBS, (j) => j.neighborhood)].sort((a, b) => b[1] - a[1]);
+  const tile = done.filter((j) => j.type === 'Tile').length, metal = done.length - tile;
+  const swatch = new Map([...COLORS.tile, ...COLORS.metal].map(([series, name, id]) => [name, { series, id }]));
+  const colors = [...count(done, (j) => `${j.type}|${j.color}`)].sort((a, b) => b[1] - a[1]).filter(([k]) => !/TBD|—/.test(k));
+  const withImg = colors.filter(([k]) => swatch.has(k.split('|')[1]));
+  const noImg = colors.filter(([k]) => !swatch.has(k.split('|')[1]));
+  const roofs = (n) => `${n} roof${n === 1 ? '' : 's'}`;
+  const main = `
+  <section class="lp-sec">
+    <h2>Pembroke Falls, one roof at a time</h2>
+    <ul class="pf-stats">
+      <li><strong>${done.length}</strong><span>roofs finished in Pembroke Falls</span></li>
+      <li><strong>${byHood.length}</strong><span>neighborhoods</span></li>
+      <li><strong>${tile}</strong><span>tile roofs</span></li>
+      <li><strong>${metal}</strong><span>standing seam metal roofs</span></li>
+    </ul>
+    <p class="lp-fine">${JOBS.length - done.length} more are sold and scheduled. Data from our own job map.</p>
+  </section>
+  <section class="lp-sec lp-sec-wash">
+    <h2>The colors your neighbors chose</h2>
+    <ul class="pf-colors">${withImg.map(([k, n]) => { const [type, name] = k.split('|'); const s = swatch.get(name);
+      return `<li><img src="/assets/img/${s.id}-thumb.webp" alt="${escAttr(`${s.series} in ${name}`)}" width="160" height="120" loading="lazy" decoding="async"><p>${name}<small>${type} · ${roofs(n)}</small></p></li>`; }).join('')}</ul>
+    <p class="pf-sub">Also chosen</p>
+    <ul class="pf-chips">${noImg.map(([k, n]) => `<li>${k.split('|')[1]} · ${n}</li>`).join('')}</ul>
+    <p class="lp-fine">Check with your association before you pick a color. Want to see one on your own house? Try the <a href="/before-and-after">roof visualizer</a>.</p>
+  </section>
+  <section class="lp-sec">
+    <h2>See every roof on the map</h2>
+    <div class="pf-map">
+      <iframe data-consent-src="${MYMAP_EMBED}" title="Map of Rockstar Roofing jobs in Pembroke Falls" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+      <div class="rs-map-ph"><button type="button" class="rs-map-load">Load Google Map</button><p>The map is provided by Google and may set cookies.</p></div>
+    </div>
+    <a class="pf-maplink" href="${MYMAP_VIEW}" target="_blank" rel="noopener">Open the full map in Google Maps</a>
+  </section>
+  <section class="lp-sec lp-sec-wash">
+    <h2>Roofs by neighborhood</h2>
+    <div class="pf-hoods">${byHood.map(([hood, n]) => `
+      <details><summary><h3>${hood}</h3><span>${roofs(n)}</span></summary><ul>${JOBS.filter((j) => j.neighborhood === hood)
+        .map((j) => `<li><b>${j.street}</b><span>${j.done ? `${j.color} ${j.type.toLowerCase()}` : '<em>Scheduled</em>'}</span></li>`).join('')}</ul></details>`).join('')}
+    </div>
+  </section>`;
+  return landingShell({
+    slug: 'pembroke-falls', og: 'pembroke-falls',
+    title: `Pembroke Falls Roofing: ${done.length} Roofs Done | Rockstar Roofing`,
+    desc: `Rockstar Roofing has finished ${done.length} tile and metal roofs in Pembroke Falls, Pembroke Pines. See every roof by neighborhood and color. Call (954) 559-1847.`,
+    photo: '/assets/img/hero-tile-poster.webp', photoAlt: 'Aerial view of tile roofs in Pembroke Pines',
+    eyebrow: 'Pembroke Falls · Pembroke Pines', h1: `${done.length} new roofs in Pembroke Falls.`,
+    sub: 'Yours could be next. See what your neighbors chose, street by street.',
+    main, cta: 'Ask for the roof your neighbor has',
+    schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${done.length} new roofs in Pembroke Falls`, url: '{{SITE_URL}}/pembroke-falls',
+      about: { '@id': '{{SITE_URL}}/#business' }, contentLocation: { '@type': 'Place', name: 'Pembroke Falls, Pembroke Pines, FL', hasMap: MYMAP_VIEW } }],
+  });
+}
+
+// ── Blog ───────────────────────────────────────────────────────────────
+const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+function blogShell({ url, title, desc, og, head = '', body }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escAttr(title)}</title>
+  <meta name="description" content="${escAttr(desc)}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{SITE_URL}}${url}">
+  <meta property="og:type" content="${url === '/blog' ? 'website' : 'article'}">
+  <meta property="og:title" content="${escAttr(title)}">
+  <meta property="og:description" content="${escAttr(desc)}">
+  <meta property="og:url" content="{{SITE_URL}}${url}">
+  <meta property="og:site_name" content="Rockstar Roofing">
+  <!--@og ${og}-->
+  <meta name="theme-color" content="#4a90c4">
+  ${head}
+  <!--@head-->
+  <!--@css nav content blog footer-->
+</head>
+<body class="has-bar">
+<!--@include nav-->
+${body}
+<a class="pg-bar" href="tel:+19545591847">Call (954) 559-1847</a>
+<!--@include footer-->
+<script src="/assets/js/nav.js" defer></script>
+</body>
+</html>
+`;
+}
+const postCard = (p) => `<li class="bl-card"><a href="/blog/${p.slug}">
+  <img src="/assets/img/${p.img}.webp" alt="" width="640" height="420" loading="lazy" decoding="async">
+  <span class="bl-cat">${p.category}</span><h2>${p.h1}</h2><p>${p.lead}</p><span class="bl-more">${p.readMins} min read</span></a></li>`;
+function blogIndex() {
+  return blogShell({ url: '/blog', og: 'blog', title: 'Roofing Guides for South Florida Homeowners | Rockstar Roofing',
+    desc: 'Plain answers on roof insurance, materials, storms and upkeep in South Florida, from a licensed Pembroke Pines roofing contractor.',
+    head: jsonLd({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Rockstar Roofing guides', url: '{{SITE_URL}}/blog', publisher: { '@id': '{{SITE_URL}}/#business' },
+      blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.h1, url: `{{SITE_URL}}/blog/${p.slug}`, datePublished: p.date })) }),
+    body: `<main class="bl">
+  <header class="bl-head">
+    <p class="bl-eyebrow">Roofing guides</p>
+    <h1>Straight answers about your roof</h1>
+    <p>Insurance rules, materials, storms and upkeep, written for South Florida homes.</p>
+  </header>
+  <ul class="bl-grid">${POSTS.map(postCard).join('')}</ul>
+</main>` });
+}
+function blogPost(p) {
+  const url = `/blog/${p.slug}`;
+  const more = POSTS.filter((x) => x.slug !== p.slug && x.category === p.category).concat(POSTS.filter((x) => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
+  const [w, h] = IMG_SIZES[`/assets/img/${p.img}.webp`] || [1200, 800];
+  return blogShell({ url, og: `blog/${p.slug}`, title: p.title, desc: p.desc,
+    head: [jsonLd({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.h1, description: p.desc, datePublished: p.date, dateModified: p.updated || p.date,
+      image: `{{SITE_URL}}/assets/img/${p.img}.webp`, mainEntityOfPage: `{{SITE_URL}}${url}`, author: { '@id': '{{SITE_URL}}/#business' }, publisher: { '@id': '{{SITE_URL}}/#business' } }),
+    jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: '{{SITE_URL}}/' }, { '@type': 'ListItem', position: 2, name: 'Guides', item: '{{SITE_URL}}/blog' },
+      { '@type': 'ListItem', position: 3, name: p.h1, item: `{{SITE_URL}}${url}` }] }),
+    jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })].join('\n  '),
+    body: `<main class="bl bl-post">
+  <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Guides</a></li><li aria-current="page">${p.category}</li></ol></nav>
+  <article>
+    <header class="bl-post-head">
+      <p class="bl-eyebrow">${p.category} · ${p.readMins} min read</p>
+      <h1>${p.h1}</h1>
+      <p class="bl-lead">${p.lead}</p>
+      <p class="bl-meta">Rockstar Roofing · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>
+    </header>
+    <figure class="bl-photo"><img src="/assets/img/${p.img}.webp" alt="${escAttr(p.imgAlt)}" width="${w}" height="${h}" fetchpriority="high"></figure>
+    <div class="bl-body pg-body">${p.body}</div>
+    <aside class="bl-call"><p class="bl-call-title">Questions about your roof?</p><p>Talk to a licensed roofer. Free estimates, no pressure.</p><a class="pg-call" href="tel:+19545591847">Call (954) 559-1847</a></aside>
+    <section class="bl-faq pg-faq" aria-labelledby="faq-title"><h2 id="faq-title">Quick answers</h2>
+      ${p.faqs.map(([q, a]) => `<details><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('\n      ')}
+    </section>
+  </article>
+  <section class="bl-more-sec" aria-labelledby="more-title"><h2 id="more-title">Keep reading</h2><ul class="bl-grid">${more.map(postCard).join('')}</ul></section>
+</main>` });
+}
+
 function render(html) {
   return html
     .replace('<!--@faq-schema-->', () => faqSchema(html))
@@ -389,6 +605,7 @@ function render(html) {
     .replace('<!--@page-index-->', () => PAGE_INDEX)
     .replace(/<!--@og ([\w/-]+)-->/g, (_, k) => ogTags(k))
     .replace(/<!--@head-->/g, () => partial('head'))
+    .replace(/<!--@include (\w+)-->/g, (_, n) => partial(n))
     .replace(/<!--@include (\w+)-->/g, (_, n) => partial(n))
     .replace(/<!--@css ([\w -]+)-->/g, (_, names) =>
       `<style>${names.trim().split(/\s+/).map((n) => minCss(read(join(SRC, 'css', `${n}.css`)))).join('')}</style>`)
@@ -415,6 +632,11 @@ for (const p of PAGES) {
     esMissing.clear(); before.forEach((s) => esMissing.add(s));
   }
 }
+for (const p of SALES_PAGES) writeFileSync(join(OUT, `${p.slug}.html`), render(salesPage(p)));
+writeFileSync(join(OUT, 'pembroke-falls.html'), render(pembrokeFallsPage()));
+mkdirSync(join(OUT, 'blog'), { recursive: true });
+writeFileSync(join(OUT, 'blog.html'), render(blogIndex()));
+for (const p of POSTS) writeFileSync(join(OUT, 'blog', `${p.slug}.html`), render(blogPost(p)));
 for (const p of LEGAL_PAGES) {
   writeFileSync(join(OUT, `${p.slug}.html`), render(legalPage(p)));
 }

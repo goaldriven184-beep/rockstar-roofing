@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "0ef57da1",
+  "hash": "d1757efc",
   "date": "2026-12-10"
  },
  "/roof-replacement": {
@@ -92,7 +92,7 @@
   "date": "2026-12-10"
  },
  "/es": {
-  "hash": "9f2d2ab2",
+  "hash": "56a4c8a7",
   "date": "2026-12-10"
  },
  "/es/roof-replacement": {
@@ -185,6 +185,54 @@
  },
  "/accessibility": {
   "hash": "ab4247ea",
+  "date": "2026-12-10"
+ },
+ "/free-roof-estimate": {
+  "hash": "31959192",
+  "date": "2026-12-10"
+ },
+ "/storm-damage": {
+  "hash": "203c5d7a",
+  "date": "2026-12-10"
+ },
+ "/roof-insurance": {
+  "hash": "09b1cdf5",
+  "date": "2026-12-10"
+ },
+ "/pembroke-falls": {
+  "hash": "90fd6fcd",
+  "date": "2026-12-10"
+ },
+ "/blog": {
+  "hash": "9e12f47b",
+  "date": "2026-12-10"
+ },
+ "/blog/florida-15-year-roof-rule": {
+  "hash": "1d3ff7dd",
+  "date": "2026-12-10"
+ },
+ "/blog/tile-vs-shingle-vs-metal-roof": {
+  "hash": "c7b0dac3",
+  "date": "2026-12-10"
+ },
+ "/blog/repair-or-replace-roof": {
+  "hash": "37f5444c",
+  "date": "2026-12-10"
+ },
+ "/blog/roof-checklist-after-hurricane": {
+  "hash": "370e75e2",
+  "date": "2026-12-10"
+ },
+ "/blog/pembroke-falls-roof-colors": {
+  "hash": "1f7e3d36",
+  "date": "2026-12-10"
+ },
+ "/blog/miami-dade-noa-roofing": {
+  "hash": "2aef8f6e",
+  "date": "2026-12-10"
+ },
+ "/blog/make-roof-last-longer": {
+  "hash": "246cc4f5",
   "date": "2026-12-10"
  }
 }

@@ -1,0 +1,1406 @@
+[
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Cocoa Range",
+"done": true
+},
+{
+"street": "NW 126th Ave",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 125th Terrace",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 129th Ave",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 129th Ave",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 129th Ave",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 129th Terrace",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 125th Terrace",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 125th Terrace",
+"neighborhood": "Majestic Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Sterling",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 138th Terrace",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Lakeport Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Gold Dust Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Buckskin",
+"done": true
+},
+{
+"street": "NW 138th Terrace",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Edgewater",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Gold Dust Blend",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 137th Ave",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 137th Way",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 137th Terrace",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 137th Terrace",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 19th St",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Arizona Clay",
+"done": true
+},
+{
+"street": "NW 18th Ct",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Café Sand Blend",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 19th St",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Desert Spice Blend",
+"done": true
+},
+{
+"street": "NW 130th Ave",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Gold Dust Blend",
+"done": true
+},
+{
+"street": "NW 130th Ave",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Gold Dust Blend",
+"done": true
+},
+{
+"street": "NW 130th Ave",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Desert Spice Blend",
+"done": true
+},
+{
+"street": "NW 18th Manor",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 125th Terrace",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Arizona Clay",
+"done": true
+},
+{
+"street": "NW 127th Ave",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 128th Ave",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Palm Beach Blend",
+"done": true
+},
+{
+"street": "NW 18th Manor",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Arizona Clay",
+"done": true
+},
+{
+"street": "NW 18th Ct",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 127th Ave",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 18th Ct",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Maple Creek Blend",
+"done": true
+},
+{
+"street": "NW 18th Ct",
+"neighborhood": "Cascade Executives",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Arcadia Canyon Brown",
+"done": true
+},
+{
+"street": "NW 16th St",
+"neighborhood": "Coral Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 16th St",
+"neighborhood": "Coral Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 16th St",
+"neighborhood": "Coral Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Arizona Clay",
+"done": true
+},
+{
+"street": "NW 16th St",
+"neighborhood": "Coral Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 15th St",
+"neighborhood": "Coral Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 141st Ave",
+"neighborhood": "Serenity Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 139th Terrace",
+"neighborhood": "Serenity Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 140th Terrace",
+"neighborhood": "Serenity Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 140th Terrace",
+"neighborhood": "Serenity Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 140th Manor",
+"neighborhood": "Island Shores",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 139th Ave",
+"neighborhood": "Island Shores",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 22nd St",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "—",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 145th Ave",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 145th Ave",
+"neighborhood": "Tropic Isle",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 140th Ave",
+"neighborhood": "Palm Cove",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 22nd Ct",
+"neighborhood": "Palm Cove",
+"type": "Tile",
+"maker": "Crown",
+"profile": "High",
+"color": "Sequoia Blend",
+"done": true
+},
+{
+"street": "NW 22nd Ct",
+"neighborhood": "Palm Cove",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 16th St",
+"neighborhood": "Harbour Island",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 16th Ct",
+"neighborhood": "Harbour Island",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 143rd Terrace",
+"neighborhood": "Harbour Island",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 143rd Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Arizona Clay",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Citrus Clay",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 11th St",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Viera Blend",
+"done": true
+},
+{
+"street": "NW 144th Terrace",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 143rd Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 144th Terrace",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 144th Terrace",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Eagle",
+"profile": "High",
+"color": "Viera Blend",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 143rd Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Terracotta",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 141st Ave",
+"neighborhood": "Bonita Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 141st Ave",
+"neighborhood": "Bonita Bay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": true
+},
+{
+"street": "NW 139th Terrace",
+"neighborhood": "Heron Cay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 139th Terrace",
+"neighborhood": "Heron Cay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Gold Dust Blend",
+"done": true
+},
+{
+"street": "NW 10th Ct",
+"neighborhood": "Heron Cay",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Salmon Light Yellow Antique",
+"done": true
+},
+{
+"street": "NW 137th Terrace",
+"neighborhood": "Sanctuary",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 137th Terrace",
+"neighborhood": "Sanctuary",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 137th Terrace",
+"neighborhood": "Sanctuary",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 11th St",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Gold Dust Blend",
+"done": true
+},
+{
+"street": "NW 133rd Ave",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Sterling",
+"done": true
+},
+{
+"street": "NW 130th Ave",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 11th St",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "New Southern Blend",
+"done": true
+},
+{
+"street": "NW 11th St",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 11th St",
+"neighborhood": "Heritage",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Slate Black Antique",
+"done": true
+},
+{
+"street": "NW 14th St",
+"neighborhood": "Laguna Point",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 130th Ave",
+"neighborhood": "Laguna Point",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Espresso Blend",
+"done": true
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Laguna Point",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Weathered Ash",
+"done": true
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Laguna Point",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Chestnut Burnt",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Medium Bronze",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 129th Terrace",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Charcoal Gray",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 23rd St",
+"neighborhood": "Majestic Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Slate Gray",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Edgewater",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Charcoal Gray",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Cascade Classics",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Medium Bronze",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Cascade Classics",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 19th St",
+"neighborhood": "Cascade Classics",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 18th Ct",
+"neighborhood": "Cascade Classics",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Cascade Classics",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 140th Terrace",
+"neighborhood": "Serenity Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Charcoal Gray",
+"done": true
+},
+{
+"street": "NW 140th Terrace",
+"neighborhood": "Serenity Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 142nd Terrace",
+"neighborhood": "Bimini Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Medium Bronze",
+"done": true
+},
+{
+"street": "NW 142nd Terrace",
+"neighborhood": "Bimini Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 19th St",
+"neighborhood": "Bimini Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 19th St",
+"neighborhood": "Bimini Bay",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Aged Bronze",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Tropic Isle",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Charcoal Gray",
+"done": true
+},
+{
+"street": "NW 21st St",
+"neighborhood": "Tropic Isle",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Aged Bronze",
+"done": true
+},
+{
+"street": "NW 22nd St",
+"neighborhood": "Tropic Isle",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Aged Bronze",
+"done": true
+},
+{
+"street": "NW 142nd Way",
+"neighborhood": "Tropic Isle",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Medium Bronze",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Palm Cove",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Medium Bronze",
+"done": true
+},
+{
+"street": "NW 20th St",
+"neighborhood": "Palm Cove",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Charcoal Gray",
+"done": true
+},
+{
+"street": "NW 22nd Ct",
+"neighborhood": "Palm Cove",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 139th Ave",
+"neighborhood": "Palm Cove",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Charcoal Gray",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 144th Terrace",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 14th St",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Cityscape",
+"done": true
+},
+{
+"street": "NW 15th St",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 143rd Ave",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": true
+},
+{
+"street": "NW 14th St",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 144th Ave",
+"neighborhood": "Pelican Trace",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 137th Ave",
+"neighborhood": "Sanctuary",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Heritage",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Slate Gray",
+"done": true
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Heritage",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Bone White",
+"done": true
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Clubside",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 15th St",
+"neighborhood": "Clubside",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Midnight Bronze",
+"done": true
+},
+{
+"street": "NW 19th St",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": false
+},
+{
+"street": "NW 130th Ave",
+"neighborhood": "Cascade Classics",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "TBD",
+"color": "TBD",
+"done": false
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Cascade Classics",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "TBD",
+"done": false
+},
+{
+"street": "NW 18th St",
+"neighborhood": "Crystal Harbour",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "High",
+"color": "Stone Mountain Blend",
+"done": false
+},
+{
+"street": "NW 137th Terrace",
+"neighborhood": "Crystal Harbour",
+"type": "Metal",
+"maker": "Drexel",
+"profile": "Mechanical",
+"color": "Antique Bronze",
+"done": false
+},
+{
+"street": "NW 143rd Way",
+"neighborhood": "Harbour Island",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Flat",
+"color": "Dark Charcoal Blend",
+"done": false
+},
+{
+"street": "NW 132nd Ave",
+"neighborhood": "Clubside",
+"type": "Tile",
+"maker": "Westlake",
+"profile": "Medium",
+"color": "Espresso Blend",
+"done": false
+}
+]

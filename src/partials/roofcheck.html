@@ -1,0 +1,29 @@
+<section class="rc" id="roof-check" aria-labelledby="roof-check-title">
+  <div class="rs-rev-header">
+    <p class="rs-rev-eyebrow">30-Second Roof Check</p>
+    <h2 class="rs-rev-title" id="roof-check-title">How Much Life Is Left in Your Roof?</h2>
+    <p class="rc-sub">Pick your roof and the year it went on. See its age and what Florida's 15-year insurance rule means for you.</p>
+  </div>
+  <div class="rc-tool">
+    <div class="rc-inputs">
+      <p class="rc-label" id="rc-mat-label">Your roof is</p>
+      <div class="rc-mats" role="group" aria-labelledby="rc-mat-label">
+        <button type="button" class="rc-mat" data-mat="shingle" aria-pressed="true">Shingle</button>
+        <button type="button" class="rc-mat" data-mat="tile" aria-pressed="false">Tile</button>
+        <button type="button" class="rc-mat" data-mat="metal" aria-pressed="false">Metal</button>
+      </div>
+      <label class="rc-label" for="rc-year">Installed in <output id="rc-year-out" for="rc-year">2012</output></label>
+      <input type="range" id="rc-year" class="rc-range" min="1980" max="2026" step="1" value="2012">
+      <div class="rc-range-ends" aria-hidden="true"><span>1980</span><span>Today</span></div>
+    </div>
+    <div class="rc-result" aria-live="polite">
+      <p class="rc-age"><strong id="rc-age">14</strong> <span id="rc-age-unit">years old</span></p>
+      <div class="rc-meter" aria-hidden="true"><span class="rc-meter-fill" id="rc-fill"></span><span class="rc-meter-mark" id="rc-mark"></span></div>
+      <p class="rc-meter-legend" id="rc-legend"></p>
+      <p class="rc-verdict" id="rc-verdict"></p>
+      <p class="rc-insure" id="rc-insure"></p>
+      <a href="tel:+19545591847" class="hp-btn rc-call">Call (954) 559-1847</a>
+      <p class="rc-fine">General information, not an inspection or insurance advice. Every roof is different; ask your insurance agent about your policy.</p>
+    </div>
+  </div>
+</section>

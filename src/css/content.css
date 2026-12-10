@@ -208,3 +208,11 @@
 .pg-legal-date { font-size: 0.86rem; color: #5c6670; margin-top: 10px; }
 .pg-legal .pg-lead { margin-top: 18px; }
 .pg-legal .pg-body { margin-top: 32px; }
+
+/* More air in long reads */
+.pg-body { line-height: 1.8; font-size: 1.06rem; }
+.pg-body h2 { margin-top: 2.4em; }
+.pg-body p + p, .pg-body ul, .pg-body ol { margin-top: 1.15em; }
+.pg-body li + li { margin-top: 0.5em; }
+.pg-faq, .pg-related { margin-top: clamp(64px, 9vw, 112px); }
+.pg-cols { margin-top: clamp(48px, 7vw, 88px); }
