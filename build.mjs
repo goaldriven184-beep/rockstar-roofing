@@ -163,8 +163,7 @@ function contentPage(p, lang = 'en') {
   <meta property="og:description" content="${escAttr(p.desc)}">
   <meta property="og:url" content="${url}">
   <meta property="og:site_name" content="Rockstar Roofing">
-  <meta property="og:image" content="{{SITE_URL}}${img}">
-  <meta name="twitter:card" content="summary_large_image">
+  <!--@og ${es ? 'es/' : ''}${p.slug}-->
   <meta name="theme-color" content="#4a90c4">
   ${schema.map(jsonLd).join('\n  ')}
   <!--@head-->
@@ -260,6 +259,7 @@ function legalPage(p) {
   <meta property="og:description" content="${escAttr(p.desc)}">
   <meta property="og:url" content="${url}">
   <meta property="og:site_name" content="Rockstar Roofing">
+  <!--@og home-->
   <meta name="theme-color" content="#4a90c4">
   <!--@head-->
   <!--@css nav content footer-->
@@ -328,6 +328,7 @@ function toSpanish(html, { enPath = '/', home = false } = {}) {
     .replace(`<link rel="canonical" href="${SITE_URL}/">`, `<link rel="canonical" href="${SITE_URL}/es">`)
     .replace(`<meta property="og:url" content="${SITE_URL}/">`, `<meta property="og:url" content="${SITE_URL}/es">`)
     .replace('"inLanguage":"en-US"', '"inLanguage":"es-US"')
+    .replace(ogTags('home'), home ? ogTags('es') : ogTags('home'))
     .replace('</body>', `<script src="/assets/js/es.js?v=${jsVersion['es.js']}" defer></script>\n</body>`);
 }
 
@@ -352,6 +353,25 @@ writeFileSync(join(OUT, 'assets/js', 'es.js'), esClient);
 function langRedirect(to) { return `<script>(function(){try{if(!localStorage.getItem('rs-lang')&&/^es\\b/i.test(navigator.language||''))location.replace('${to}'+location.hash)}catch(e){}})();</script>`; }
 const LANG_REDIRECT = langRedirect('/es');
 
+// Share cards (scripts/og.mjs). Every page gets image, size, alt text and the large-card hint.
+const OG = JSON.parse(readFileSync('src/content/og.json', 'utf8'));
+const OG_BASE = (process.env.SHARE_IMAGE_BASE || (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : SITE_URL)).replace(/\/+$/, '');
+function ogTags(key) {
+  const c = OG[key] || OG.home;
+  const alt = escAttr(c.alt);
+  return [
+    `<meta property="og:image" content="${OG_BASE}${c.src}">`,
+    '<meta property="og:image:type" content="image/jpeg">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${alt}">`,
+    `<meta property="og:locale" content="${key === 'es' || key.startsWith('es/') ? 'es_US' : 'en_US'}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:image" content="${OG_BASE}${c.src}">`,
+    `<meta name="twitter:image:alt" content="${alt}">`,
+  ].join('\n  ');
+}
+
 // Page list for the 404 page's "closest match" and quick links.
 const PAGE_INDEX = JSON.stringify({
   en: [{ path: '/', label: 'Homepage' }, ...PAGES.map((p) => ({ path: `/${p.slug}`, label: p.label })),
@@ -367,6 +387,7 @@ function render(html) {
     .replace('<!--@faq-schema-->', () => faqSchema(html))
     .replace('<!--@lang-redirect-->', () => LANG_REDIRECT)
     .replace('<!--@page-index-->', () => PAGE_INDEX)
+    .replace(/<!--@og ([\w/-]+)-->/g, (_, k) => ogTags(k))
     .replace(/<!--@head-->/g, () => partial('head'))
     .replace(/<!--@include (\w+)-->/g, (_, n) => partial(n))
     .replace(/<!--@css ([\w -]+)-->/g, (_, names) =>
