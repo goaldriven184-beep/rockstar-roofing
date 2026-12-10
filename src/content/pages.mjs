@@ -447,23 +447,32 @@ export const PAGES = [
     slug: 'service-areas',
     label: 'Service Areas',
     kind: 'area',
-    title: 'Roofing Service Areas | Miami-Dade, Broward & Palm Beach | Rockstar Roofing',
-    desc: 'Rockstar Roofing serves Miami-Dade, Broward and Palm Beach counties from Pembroke Pines: roof replacement, repair, inspection and maintenance. Call (954) 559-1847.',
-    h1: 'Roofing across Miami-Dade, Broward and Palm Beach',
-    lead: 'Our office is in Pembroke Pines, in the middle of the tri-county area. From here our crews reach homes and businesses from Homestead to Jupiter.',
+    title: 'Roofing Service Areas | Pembroke Pines & South Florida | Rockstar Roofing',
+    desc: 'Rockstar Roofing works mainly within 20 miles of Pembroke Pines and covers all of Broward, Miami-Dade and Palm Beach counties. Call (954) 559-1847.',
+    h1: 'Roofing in Pembroke Pines and across South Florida',
+    lead: 'Our office is in Pembroke Pines. Most of our work is within 20 miles of it, and our crews also travel across Broward, Miami-Dade and Palm Beach counties.',
     img: '65ef29cd7473a13307a0a404',
     imgAlt: 'Rockstar Roofing crew at work on a South Florida roof',
-    facts: [['Office', 'Pembroke Pines, FL'], ['Counties', 'Three'], ['Hours', 'Mon to Fri, 8am to 6pm'], ['Storm emergencies', '24-hour response']],
+    facts: [['Office', 'Pembroke Pines, FL'], ['Main area', '20 miles around the office'], ['Also covering', 'Three counties'], ['Storm emergencies', '24-hour response']],
     body: `
-<h2>Broward County</h2>
-<p>Broward is home. We work in every part of the county, including:</p>
+<h2>Our main service area: 20 miles around Pembroke Pines</h2>
+<p>Most of the roofs we install and repair are within about 20 miles of our office. Crews are close, estimates happen quickly and we can be on site fast after a storm. Each city below has its own page with local detail.</p>
 <ul class="pg-cities">
-  <li>Pembroke Pines</li><li>Miramar</li><li>Hollywood</li><li>Fort Lauderdale</li><li>Davie</li><li>Weston</li><li>Cooper City</li><li>Southwest Ranches</li><li>Plantation</li><li>Sunrise</li><li>Coral Springs</li><li>Parkland</li><li>Pompano Beach</li><li>Deerfield Beach</li><li>Hallandale Beach</li><li>Dania Beach</li>
+  <li><a href="/roofing-pembroke-pines">Pembroke Pines</a></li><li><a href="/roofing-miramar">Miramar</a></li><li><a href="/roofing-cooper-city">Cooper City</a></li><li><a href="/roofing-davie">Davie</a></li><li><a href="/roofing-weston">Weston</a></li><li><a href="/roofing-hollywood">Hollywood</a></li><li><a href="/roofing-plantation">Plantation</a></li><li><a href="/roofing-fort-lauderdale">Fort Lauderdale</a></li><li><a href="/roofing-miami-gardens">Miami Gardens</a></li><li><a href="/roofing-hialeah">Hialeah</a></li>
+</ul>
+<p>The same area includes:</p>
+<ul class="pg-cities">
+  <li>Southwest Ranches</li><li>Sunrise</li><li>Dania Beach</li><li>Hallandale Beach</li><li>Lauderhill</li><li>Tamarac</li><li>Miami Lakes</li><li>Aventura</li><li>North Miami</li><li>Doral</li>
 </ul>
 
-<h2>Miami-Dade County</h2>
+<h2>The rest of Broward County</h2>
 <ul class="pg-cities">
-  <li>Miami</li><li>Hialeah</li><li>Miami Lakes</li><li>Miami Gardens</li><li>Doral</li><li>Aventura</li><li>North Miami</li><li>Miami Beach</li><li>Coral Gables</li><li>Kendall</li><li>Pinecrest</li><li>Palmetto Bay</li><li>Cutler Bay</li><li>Homestead</li>
+  <li>Coral Springs</li><li>Parkland</li><li>Pompano Beach</li><li>Deerfield Beach</li><li>Coconut Creek</li><li>Margate</li><li>Lighthouse Point</li>
+</ul>
+
+<h2>The rest of Miami-Dade County</h2>
+<ul class="pg-cities">
+  <li>Miami</li><li>Miami Beach</li><li>Coral Gables</li><li>Kendall</li><li>Pinecrest</li><li>Palmetto Bay</li><li>Cutler Bay</li><li>Homestead</li>
 </ul>
 
 <h2>Palm Beach County</h2>

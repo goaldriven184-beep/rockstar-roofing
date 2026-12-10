@@ -40,7 +40,7 @@
   display: flex;
   flex-direction: column;
 }
-.ps-kind { font-size: 0.8rem; font-weight: 500; color: #1d4f7a; margin-bottom: 8px; }
+.ps-kind { font-size: 0.8rem; font-weight: 500; color: #2f6f9f; margin-bottom: 8px; }
 .ps-name {
   font-size: clamp(1.7rem, 3vw, 2.3rem);
   font-weight: 700;
@@ -92,7 +92,7 @@
   transition: background 0.15s;
 }
 .ps-call:hover { background: #3a7db0; }
-.ps-more { font-size: 0.88rem; font-weight: 600; color: #1d4f7a; text-underline-offset: 3px; }
+.ps-more { font-size: 0.88rem; font-weight: 600; color: #2f6f9f; text-underline-offset: 3px; }
 .ps-note { font-size: 0.76rem; color: #6b6f75; margin-top: 12px; }
 
 .ps-close {

@@ -28,6 +28,15 @@
     "image": "{{SITE_URL}}/assets/img/og.jpg",
     "telephone": "+19545591847",
     "email": "ct@rockstarfl.com",
+    "hasMap": "https://g.page/r/CfIT-H_bUffWEBM",
+    "sameAs": [
+      "https://www.facebook.com/p/Rockstar-Roofing-Inc-100090899373976/",
+      "https://www.instagram.com/rockstarroofinginc/",
+      "https://nextdoor.com/pages/rockstar-roofing-inc-pembroke-pines-fl/",
+      "https://g.page/r/CfIT-H_bUffWEBM",
+      "https://www.bbb.org/us/fl/pembroke-pines/profile/roofing-contractors/rockstar-roofing-inc-0633-92028431",
+      "https://www.gaf.com/en-us/roofing-contractors/commercial/rockstar-roofing-inc-pembroke-pines-fl-1144657"
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "13791 NW 19 CT",
@@ -43,7 +52,13 @@
       "opens": "08:00",
       "closes": "18:00"
     }],
-    "areaServed": ["Miami-Dade County", "Broward County", "Palm Beach County"],
+    "areaServed": [
+      {"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 26.0228, "longitude": -80.3294}, "geoRadius": "32187"},
+      {"@type": "City", "name": "Pembroke Pines, FL"}, {"@type": "City", "name": "Miramar, FL"}, {"@type": "City", "name": "Cooper City, FL"}, {"@type": "City", "name": "Southwest Ranches, FL"}, {"@type": "City", "name": "Davie, FL"}, {"@type": "City", "name": "Weston, FL"}, {"@type": "City", "name": "Hollywood, FL"}, {"@type": "City", "name": "Plantation, FL"}, {"@type": "City", "name": "Sunrise, FL"}, {"@type": "City", "name": "Fort Lauderdale, FL"}, {"@type": "City", "name": "Dania Beach, FL"}, {"@type": "City", "name": "Hallandale Beach, FL"}, {"@type": "City", "name": "Lauderhill, FL"}, {"@type": "City", "name": "Tamarac, FL"}, {"@type": "City", "name": "Miami Gardens, FL"}, {"@type": "City", "name": "Miami Lakes, FL"}, {"@type": "City", "name": "Hialeah, FL"}, {"@type": "City", "name": "Aventura, FL"}, {"@type": "City", "name": "North Miami, FL"}, {"@type": "City", "name": "Doral, FL"},
+      {"@type": "AdministrativeArea", "name": "Broward County, FL"},
+      {"@type": "AdministrativeArea", "name": "Miami-Dade County, FL"},
+      {"@type": "AdministrativeArea", "name": "Palm Beach County, FL"}
+    ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Roofing Services",
@@ -58,6 +73,7 @@
     }
   }
   </script>
+  <!--@faq-schema-->
 
   <!--@head-->
   <link rel="preload" as="image" href="/assets/img/hero-poster.webp" fetchpriority="high">
@@ -100,9 +116,10 @@
     </h1>
     <p class="hero-sub">We are roofers who love what we do and guarantee you peace of mind through high quality, reliable and logistically expedited roofing services. We operate in Dade-Broward-Palm Beach areas with 24 years of combined roof experience.</p>
     <div class="hero-btns">
-      <a href="tel:+19545591847" class="btn btn-primary">Get a Quote</a>
+      <a href="tel:+19545591847" class="btn btn-primary">Call (954) 559-1847</a>
       <button class="btn btn-secondary" id="openDrawer">Learn More</button>
     </div>
+    <p class="hero-proof"><span class="hero-stars" aria-hidden="true">★★★★★</span> 5.0 on Google from 663 reviews</p>
   </div>
 
   <div class="hero-drawer" id="heroDrawer" aria-label="About Rockstar Roofing">
@@ -191,6 +208,26 @@
     </div>
   </div>
 
+</section>
+
+<!-- ═══════════ TRUST BAND ═══════════ -->
+<section class="hp-trust" aria-label="Ratings and credentials">
+  <a class="hp-trust-item" href="https://g.page/r/CfIT-H_bUffWEBM" target="_blank" rel="noopener">
+    <span class="hp-trust-num">5.0 <span class="hp-stars" aria-hidden="true">★★★★★</span></span>
+    <span class="hp-trust-label">663 Google reviews</span>
+  </a>
+  <a class="hp-trust-item" href="https://www.facebook.com/p/Rockstar-Roofing-Inc-100090899373976/" target="_blank" rel="noopener">
+    <span class="hp-trust-num">100%</span>
+    <span class="hp-trust-label">recommend us on Facebook, 362 reviews</span>
+  </a>
+  <div class="hp-trust-item">
+    <span class="hp-trust-num">24 years</span>
+    <span class="hp-trust-label">of combined roofing experience</span>
+  </div>
+  <div class="hp-trust-item">
+    <span class="hp-trust-num">Licensed</span>
+    <span class="hp-trust-label">and insured, CCC1333039</span>
+  </div>
 </section>
 
 <!-- ═══════════ ROOF TYPES ═══════════ -->
@@ -301,12 +338,51 @@
 
 </section>
 
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section class="hp-steps" id="how-it-works">
+  <div class="rs-rev-header">
+    <p class="rs-rev-eyebrow">How It Works</p>
+    <h2 class="rs-rev-title">From First Call to Finished Roof</h2>
+  </div>
+  <ol class="hp-steps-list">
+    <li class="hp-step">
+      <span class="hp-step-n" aria-hidden="true">1</span>
+      <h3>Call us</h3>
+      <p>Tell us what is going on with your roof. You talk to a roofer, and we book a visit.</p>
+    </li>
+    <li class="hp-step">
+      <span class="hp-step-n" aria-hidden="true">2</span>
+      <h3>Free estimate</h3>
+      <p>We inspect and measure the roof, then give you a clear price with no obligation.</p>
+    </li>
+    <li class="hp-step">
+      <span class="hp-step-n" aria-hidden="true">3</span>
+      <h3>Pick your roof</h3>
+      <p>Choose tile, shingle or metal and a color. Financing is available, including 0% options.</p>
+    </li>
+    <li class="hp-step">
+      <span class="hp-step-n" aria-hidden="true">4</span>
+      <h3>We build it</h3>
+      <p>Most replacements are finished in 1 to 3 days, and we clean up before we leave.</p>
+    </li>
+  </ol>
+  <div class="hp-center">
+    <a href="tel:+19545591847" class="hp-btn">Call (954) 559-1847</a>
+  </div>
+</section>
+
 <!-- ═══════════ REVIEWS ═══════════ -->
 <section class="rs-rev" id="reviews">
 
   <div class="rs-rev-header">
     <p class="rs-rev-eyebrow">Customer Reviews</p>
     <h2 class="rs-rev-title">What Our Customers Say</h2>
+    <p class="hp-rev-sum"><span class="hp-stars" aria-hidden="true">★★★★★</span> Rated 5.0 on Google from 663 reviews, and recommended by 100% of 362 reviewers on Facebook.</p>
+    <div class="hp-rev-links">
+      <a href="https://g.page/r/CfIT-H_bUffWEBM" target="_blank" rel="noopener">Read our Google reviews</a>
+      <a href="https://www.facebook.com/p/Rockstar-Roofing-Inc-100090899373976/" target="_blank" rel="noopener">See us on Facebook</a>
+      <a href="https://nextdoor.com/pages/rockstar-roofing-inc-pembroke-pines-fl/" target="_blank" rel="noopener">Find us on Nextdoor</a>
+    </div>
   </div>
 
   <div class="rs-widget-wrap">
@@ -411,6 +487,52 @@
 
   </div>
 
+</section>
+
+<!-- ═══════════ SERVICE AREAS ═══════════ -->
+<section class="hp-areas" id="areas">
+  <div class="rs-rev-header">
+    <p class="rs-rev-eyebrow">Where We Work</p>
+    <h2 class="rs-rev-title">Pembroke Pines And 20 Miles Around It</h2>
+  </div>
+  <div class="hp-areas-core">
+    <h3>Our home area</h3>
+    <p>Most of our roofs are within about 20 miles of our Pembroke Pines office. That keeps crews close, estimates quick and storm response fast.</p>
+    <ul class="hp-areas-cities">
+      <li><a href="/roofing-pembroke-pines">Pembroke Pines</a></li><li><a href="/roofing-miramar">Miramar</a></li><li><a href="/roofing-cooper-city">Cooper City</a></li><li><a href="/roofing-davie">Davie</a></li><li><a href="/roofing-weston">Weston</a></li><li><a href="/roofing-hollywood">Hollywood</a></li><li><a href="/roofing-plantation">Plantation</a></li><li><a href="/roofing-fort-lauderdale">Fort Lauderdale</a></li><li><a href="/roofing-miami-gardens">Miami Gardens</a></li><li><a href="/roofing-hialeah">Hialeah</a></li><li>Southwest Ranches</li><li>Sunrise</li><li>Dania Beach</li><li>Hallandale Beach</li><li>Lauderhill</li><li>Tamarac</li><li>Miami Lakes</li><li>Aventura</li><li>North Miami</li><li>Doral</li>
+    </ul>
+  </div>
+  <div class="hp-areas-grid">
+    <div class="hp-area">
+      <h3>Rest of Broward County</h3>
+      <p>Coral Springs, Parkland, Pompano Beach, Deerfield Beach, Coconut Creek, Margate</p>
+    </div>
+    <div class="hp-area">
+      <h3>Rest of Miami-Dade County</h3>
+      <p>Miami, Miami Beach, Coral Gables, Kendall, Pinecrest, Palmetto Bay, Cutler Bay, Homestead</p>
+    </div>
+    <div class="hp-area">
+      <h3>Palm Beach County</h3>
+      <p>Boca Raton, Delray Beach, Boynton Beach, Wellington, West Palm Beach, Palm Beach Gardens, Jupiter</p>
+    </div>
+  </div>
+  <p class="hp-areas-note">Outside the 20 miles? We still cover all of Broward, Miami-Dade and Palm Beach counties. See every <a href="/service-areas">service area</a>.</p>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="hp-faq" id="faq">
+  <div class="rs-rev-header">
+    <p class="rs-rev-eyebrow">Good To Know</p>
+    <h2 class="rs-rev-title">Questions Homeowners Ask Us</h2>
+  </div>
+  <div class="hp-faq-list">
+    <details class="hp-faq-item" open><summary><h3>How long does a roof replacement take?</h3></summary><p>Most roof replacements we do are finished in one to three days. Tile roofs, large homes and steep or complex roofs can take longer.</p></details>
+    <details class="hp-faq-item"><summary><h3>Are estimates free?</h3></summary><p>Yes. Estimates are free and come with no obligation. Call (954) 559-1847 to book one.</p></details>
+    <details class="hp-faq-item"><summary><h3>Do you offer financing?</h3></summary><p>Yes. We offer financing for new roofs, including 0% options. Ask about current terms when you call.</p></details>
+    <details class="hp-faq-item"><summary><h3>Are you licensed and insured?</h3></summary><p>Yes. Rockstar Roofing, Inc. is a Florida certified roofing contractor, license CCC1333039, and certified general contractor, license CGC1530151. We are fully insured.</p></details>
+    <details class="hp-faq-item"><summary><h3>Which roof types do you install?</h3></summary><p>Westlake Royal concrete tile, GAF Timberline HDZ architectural shingles and Drexel Metals standing seam metal. All three are approved for Florida's High-Velocity Hurricane Zone.</p></details>
+    <details class="hp-faq-item"><summary><h3>How fast can you respond after a storm?</h3></summary><p>We respond to storm emergencies within 24 hours across Miami-Dade, Broward and Palm Beach counties.</p></details>
+  </div>
 </section>
 
 <!-- ═══════════ CONTACT ═══════════ -->

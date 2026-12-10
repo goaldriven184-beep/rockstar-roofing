@@ -3,7 +3,10 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { PAGES, COLORS } from './src/content/pages.mjs';
+import { PAGES as CORE_PAGES, COLORS } from './src/content/pages.mjs';
+import { CITY_PAGES, CORE_CITIES } from './src/content/cities.mjs';
+
+const PAGES = [...CORE_PAGES, ...CITY_PAGES];
 
 const SITE_URL = (process.env.SITE_URL || 'https://rockstarfl.com').replace(/\/+$/, '');
 const SRC = 'src', OUT = 'dist';
@@ -12,7 +15,7 @@ const SRC = 'src', OUT = 'dist';
 // footer, in-page links and this sitemap are how visitors and crawlers reach the rest.
 const SITEMAP = [
   { path: '/', priority: '1.0' },
-  ...PAGES.map((p) => ({ path: `/${p.slug}`, priority: '0.8' })),
+  ...PAGES.map((p) => ({ path: `/${p.slug}`, priority: p.kind === 'city' ? '0.7' : '0.8' })),
   { path: '/manufacturers', priority: '0.8' },
   { path: '/before-and-after', priority: '0.6' },
 ];
@@ -42,6 +45,10 @@ function faqSchema(html) {
       name: decode(m[1]),
       acceptedAnswer: { '@type': 'Answer', text: decode(m[2]) },
     });
+  }
+  const reDetails = /<details class="hp-faq-item"[^>]*><summary><h3>([\s\S]*?)<\/h3><\/summary><p>([\s\S]*?)<\/p><\/details>/g;
+  for (const m of html.matchAll(reDetails)) {
+    items.push({ '@type': 'Question', name: decode(m[1]), acceptedAnswer: { '@type': 'Answer', text: decode(m[2]) } });
   }
   if (!items.length) return '';
   const data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items };
@@ -96,9 +103,11 @@ function contentPage(p) {
     p.kind === 'area'
       ? { '@context': 'https://schema.org', '@type': 'WebPage', name: p.h1, url, about: business }
       : {
-        '@context': 'https://schema.org', '@type': 'Service', name: p.label, serviceType: p.label, url,
+        '@context': 'https://schema.org', '@type': 'Service', name: p.label, serviceType: p.kind === 'city' ? 'Roofing' : p.label, url,
         description: p.desc, provider: business,
-        areaServed: ['Miami-Dade County, FL', 'Broward County, FL', 'Palm Beach County, FL'],
+        areaServed: p.kind === 'city'
+          ? { '@type': 'City', name: `${p.city}, FL` }
+          : [...CORE_CITIES.map((c) => ({ '@type': 'City', name: `${c}, FL` })), 'Broward County, FL', 'Miami-Dade County, FL', 'Palm Beach County, FL'],
       },
     {
       '@context': 'https://schema.org', '@type': 'FAQPage',

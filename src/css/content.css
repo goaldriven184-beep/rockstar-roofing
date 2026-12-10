@@ -2,10 +2,10 @@
    Layout: left-aligned reading column with a call card that stays in view.
    The page's one job is a phone call, so the number never leaves the screen. */
 .pg {
-  --ink: #14212e;
-  --deep: #1d4f7a;
-  --wash: #eef4f9;
-  --line: #dde3e9;
+  --ink: #171a20;
+  --deep: #2f6f9f;
+  --wash: #f7f7f7;
+  --line: #e8e8e8;
   color: var(--ink);
   max-width: 1180px;
   margin: 0 auto;
@@ -26,10 +26,10 @@
   padding: clamp(24px, 4vw, 48px) 0 clamp(28px, 4vw, 44px);
 }
 .pg-hero h1 {
-  font-size: clamp(2.2rem, 5.2vw, 4rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 .pg-lead { font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.55; color: #33404d; margin-top: 20px; max-width: 34em; }
@@ -37,19 +37,19 @@
 .pg-call {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: 54px; padding: 0 28px;
-  border-radius: 10px;
-  background: var(--ink); color: #fff !important;
-  font-size: 1rem; font-weight: 700; text-decoration: none;
+  border-radius: 6px;
+  background: #4a90c4; color: #fff !important;
+  font-size: 0.95rem; font-weight: 600; text-decoration: none;
   transition: background 0.15s;
 }
-.pg-call:hover { background: var(--deep); }
+.pg-call:hover { background: #3a7db0; }
 .pg-call svg { width: 16px; height: 16px; }
 .pg-actions-note { font-size: 0.88rem; color: #5c6670; }
 
 .pg-photo { position: relative; margin: 0; }
 .pg-photo img {
   width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block;
-  border-radius: 6px 6px 6px 72px;
+  border-radius: 14px;
   background: #dfe5ea;
 }
 .pg-photo figcaption { font-size: 0.8rem; color: #5c6670; margin-top: 10px; padding-left: 72px; }
@@ -58,7 +58,7 @@
 .pg-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 2px solid var(--ink);
+  border-top: 3px solid #4a90c4;
   border-bottom: 1px solid var(--line);
 }
 .pg-facts div { padding: 16px 18px 18px 0; }
@@ -76,7 +76,7 @@
 .pg-body { max-width: 68ch; font-size: 1.02rem; line-height: 1.7; }
 .pg-body h2 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.12;
   margin: 2.2em 0 0.6em;
@@ -105,17 +105,17 @@
 .pg-swatch small { display: block; font-size: 0.76rem; color: #5c6670; font-weight: 400; }
 
 .pg-rail { position: sticky; top: 24px; }
-.pg-card { background: var(--ink); color: #fff; border-radius: 6px 6px 6px 40px; padding: 26px 24px 28px; }
+.pg-card { background: var(--ink); color: #fff; border-radius: 14px; padding: 26px 24px 28px; }
 .pg-card-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .pg-card p { font-size: 0.9rem; line-height: 1.55; color: #c9d3dd; margin-top: 8px; }
 .pg-card-call {
   display: flex; align-items: center; justify-content: center;
   height: 52px; margin-top: 18px;
   border-radius: 8px;
-  background: #fff; color: var(--ink) !important;
-  font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; text-decoration: none;
+  background: #4a90c4; color: #fff !important;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
 }
-.pg-card-call:hover { background: #dbe9f4; }
+.pg-card-call:hover { background: #3a7db0; }
 .pg-card ul { list-style: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.86rem; color: #c9d3dd; }
 .pg-card li + li { margin-top: 6px; }
 .pg-rail-links { margin-top: 26px; }
@@ -126,7 +126,7 @@
 .pg-rail-links a:hover { text-decoration: underline; }
 
 .pg-faq { max-width: 68ch; margin-top: clamp(40px, 6vw, 72px); }
-.pg-faq h2, .pg-related h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px; }
+.pg-faq h2, .pg-related h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 16px; }
 .pg-faq details { border-top: 1px solid var(--line); }
 .pg-faq details:last-child { border-bottom: 1px solid var(--line); }
 .pg-faq summary {
@@ -138,7 +138,7 @@
 .pg-faq summary h3 { font-size: 1.04rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; }
 .pg-faq summary::after {
   content: ""; flex: 0 0 11px; height: 11px;
-  border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  border-right: 2px solid #4a90c4; border-bottom: 2px solid #4a90c4;
   transform: rotate(45deg) translate(-2px, -2px);
   transition: transform 0.2s;
 }
@@ -163,14 +163,13 @@
 }
 @media (max-width: 760px) {
   .pg-hero { grid-template-columns: 1fr; }
-  .pg-photo img { border-radius: 6px 6px 6px 48px; }
-  .pg-photo figcaption { padding-left: 48px; }
+  .pg-photo img { border-radius: 14px; }
   .pg-call { width: 100%; }
   .pg-bar {
     display: flex; align-items: center; justify-content: center;
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900;
-    height: 54px; border-radius: 12px;
-    background: var(--ink, #14212e); color: #fff;
+    height: 54px; border-radius: 8px;
+    background: #4a90c4; color: #fff;
     font-size: 1rem; font-weight: 700; text-decoration: none;
     box-shadow: 0 10px 30px rgba(8, 20, 34, 0.35);
   }
@@ -179,3 +178,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-swatch img, .pg-faq summary::after { transition: none; }
 }
+
+.pg-body .pg-cities li:has(a) { padding: 0; background: none; }
+.pg-body .pg-cities li a { display: block; padding: 6px 14px; border-radius: 999px; background: #4a90c4; color: #fff; text-decoration: none; font-weight: 600; }
+.pg-body .pg-cities li a:hover { background: #2f6f9f; }
