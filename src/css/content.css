@@ -182,3 +182,7 @@
 .pg-body .pg-cities li:has(a) { padding: 0; background: none; }
 .pg-body .pg-cities li a { display: block; padding: 6px 14px; border-radius: 999px; background: #4a90c4; color: #fff; text-decoration: none; font-weight: 600; }
 .pg-body .pg-cities li a:hover { background: #2f6f9f; }
+
+.pg-proof { margin-top: 16px; font-size: 0.92rem; color: #5c6670; }
+.pg-proof span { color: #e2a400; letter-spacing: 0.08em; margin-right: 4px; }
+.pg-proof strong { color: var(--ink); }

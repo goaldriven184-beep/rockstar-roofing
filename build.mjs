@@ -156,6 +156,7 @@ function contentPage(p) {
         <a class="pg-call" href="tel:+19545591847">${PHONE_ICON}Call (954) 559-1847</a>
         <span class="pg-actions-note">Free estimates, Monday to Friday 8am to 6pm</span>
       </div>
+      <p class="pg-proof"><span aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Google from 663 reviews</p>
     </div>
     <figure class="pg-photo">
       <img src="${img}" alt="${escAttr(p.imgAlt)}" width="${w}" height="${h}" fetchpriority="high">
@@ -173,7 +174,7 @@ function contentPage(p) {
     <aside class="pg-rail" aria-label="Contact Rockstar Roofing">
       <div class="pg-card">
         <p class="pg-card-title">Talk to a roofer, not a form</p>
-        <p>Tell us what is going on with your roof and we will set up a free estimate.</p>
+        <p>Tell us what is going on with your roof. You get a straight answer and a free estimate, with no pressure to sign.</p>
         <a class="pg-card-call" href="tel:+19545591847">(954) 559-1847</a>
         <ul>
           <li>Monday to Friday, 8am to 6pm</li>

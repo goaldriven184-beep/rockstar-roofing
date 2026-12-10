@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roof Visualizer – See Your Home Before &amp; After | Rockstar Roofing</title>
-  <meta name="description" content="Try the Rockstar Roofing roof visualizer: preview tile, shingle and metal roof styles on a home before you commit. Serving Dade, Broward and Palm Beach counties. Free estimates: (954) 559-1847.">
+  <title>Roof Visualizer: Before &amp; After | Rockstar Roofing</title>
+  <meta name="description" content="Try the Rockstar Roofing roof visualizer: preview tile, shingle and metal roof styles on a home before you commit. Pembroke Pines and all of South Florida. Free estimates: (954) 559-1847.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{{SITE_URL}}/before-and-after">
   <meta property="og:type" content="website">
@@ -18,11 +18,20 @@
   <link rel="preconnect" href="https://rockstar-roof-visualizer-production.up.railway.app">
   <!--@css nav footer-->
   <style>
-    .viz-head { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 48px) 20px; color: #171a20; }
-    .viz-head h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
-    .viz-head p { font-size: 1.05rem; line-height: 1.6; color: #33404d; margin-top: 14px; max-width: 62ch; }
-    .viz-head a { color: #2f6f9f; font-weight: 600; text-underline-offset: 3px; }
+    .viz-head { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 4vw, 52px) clamp(20px, 5vw, 48px) 24px; color: #171a20; }
+    .viz-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #4a90c4; }
+    .viz-eyebrow::before { content: ""; width: 28px; height: 1px; background: #4a90c4; }
+    .viz-head h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; margin-top: 14px; max-width: 18ch; }
+    .viz-head p.viz-lead { font-size: 1.05rem; line-height: 1.6; color: #5c5e62; margin-top: 14px; max-width: 62ch; }
+    .viz-head a.viz-link { color: #2f6f9f; font-weight: 600; text-underline-offset: 3px; }
+    .viz-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; counter-reset: s; }
+    .viz-steps li { counter-increment: s; background: #f7f7f7; border-radius: 14px; border-top: 3px solid #4a90c4; padding: 20px 20px 22px; font-size: 0.92rem; line-height: 1.55; color: #5c5e62; }
+    .viz-steps li::before { content: "0" counter(s); display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: #4a90c4; margin-bottom: 8px; }
+    .viz-steps strong { display: block; color: #171a20; font-size: 1.02rem; font-weight: 600; margin-bottom: 4px; }
+    .viz-call { display: inline-flex; align-items: center; height: 48px; padding: 0 28px; margin-top: 24px; border-radius: 6px; background: #4a90c4; color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+    .viz-call:hover { background: #3a7db0; }
     #roofViz { width: 100%; height: 1400px; border: 0; display: block; }
+    @media (max-width: 720px) { .viz-steps { grid-template-columns: 1fr; } .viz-call { width: 100%; justify-content: center; } }
   </style>
 </head>
 <body>
@@ -31,8 +40,15 @@
 
 <main>
   <header class="viz-head">
-    <h1>See a new roof on a house before you commit</h1>
-    <p>Use the before and after visualizer to compare <a href="/tile-roofing">tile</a>, <a href="/shingle-roofing">shingle</a> and <a href="/metal-roofing">metal</a> roofs in the colors we install. When one looks right, call <a href="tel:+19545591847">(954) 559-1847</a> for a free estimate on that exact roof.</p>
+    <p class="viz-eyebrow">Before and after</p>
+    <h1>See the new roof on your house before you pay for it</h1>
+    <p class="viz-lead">A roof is a 20 to 50 year decision, and a small swatch tells you very little. Try <a class="viz-link" href="/tile-roofing">tile</a>, <a class="viz-link" href="/shingle-roofing">shingle</a> and <a class="viz-link" href="/metal-roofing">metal</a> in the exact colors we install, then decide.</p>
+    <ol class="viz-steps">
+      <li><strong>Upload a photo</strong>Stand across the street and get the whole roof in frame.</li>
+      <li><strong>Try roofs on it</strong>Flip between materials and colors and compare the before and after.</li>
+      <li><strong>Call with the name</strong>Tell us the roof you liked and we will price that exact one.</li>
+    </ol>
+    <a class="viz-call" href="tel:+19545591847">Call (954) 559-1847</a>
   </header>
   <iframe id="roofViz" src="https://rockstar-roof-visualizer-production.up.railway.app/embed" title="Roof Visualizer"></iframe>
 </main>
