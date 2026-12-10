@@ -35,6 +35,9 @@
 	redir @oldcity /roofing-{re.oldcity.1} 301
 	redir /locations /service-areas 301
 	redir /home / 301
+	# The old GoHighLevel homepage, still in Google with tracking query strings.
+	@ghlhome path /home-226175 /home-226175/
+	redir @ghlhome / 301
 	redir /about /#about 301
 	redir /about-us /#about 301
 	redir /contact /#contact 301

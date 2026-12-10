@@ -5,7 +5,11 @@
 
 export const ES = {
   // Head
-  'Pembroke Pines Roof Replacement and Repair | Rockstar Roofing': 'Reemplazo de Techos en Pembroke Pines | Rockstar Roofing',
+  '5-star rated roofing company in Pembroke Pines. Roof replacement in 1–3 days, leak repair and free inspections.': 'Compañía de techos con 5 estrellas en Pembroke Pines. Techo nuevo en 1 a 3 días, reparación de goteras e inspección gratis.',
+  'Rockstar Roofing | Roofing Company in Pembroke Pines, FL': 'Rockstar Roofing | Compañía de Techos en Pembroke Pines, FL',
+  '5-star rated roofing company in Pembroke Pines, FL. Roof replacement in 1–3 days, leak repair and free inspections. Licensed and insured. Call (954) 559-1847.':
+    'Compañía de techos con 5 estrellas en Pembroke Pines, FL. Techo nuevo en 1 a 3 días, reparación de goteras e inspección gratis. Llame al (954) 559-1847.',
+  'Local Roofers in Pembroke Pines, FL | Neighborhood Guide': 'Reemplazo de Techos en Pembroke Pines | Rockstar Roofing',
   'Roofing Contractor in Pembroke Pines, FL | Rockstar Roofing': 'Contratista de Techos en Pembroke Pines, FL | Rockstar Roofing',
   'Licensed, insured roofing contractor in Pembroke Pines, FL. Tile, shingle and metal roof replacement, repair and inspection. Call (954) 559-1847.':
     'Techero con licencia y seguro en Pembroke Pines, FL. Reemplazo, reparación e inspección de techos de teja, shingle y metal. Llame al (954) 559-1847.',

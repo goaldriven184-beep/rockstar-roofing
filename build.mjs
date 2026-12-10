@@ -612,7 +612,7 @@ const postCard = (p) => `<li class="bl-card"><a href="/blog/${p.slug}">
   <img src="/assets/img/${p.img}.webp" alt="" width="640" height="420" loading="lazy" decoding="async">
   <span class="bl-cat">${p.category}</span><h2>${p.h1}</h2><p>${p.lead}</p><span class="bl-more">${p.readMins} min read</span></a></li>`;
 function blogIndex() {
-  return blogShell({ url: '/blog', og: 'blog', title: 'Roofing Guides for South Florida Homeowners | Rockstar Roofing',
+  return blogShell({ url: '/blog', og: 'blog', title: 'Roofing Guides for South Florida Homeowners',
     desc: 'Plain answers on roof insurance, materials, storms and upkeep in South Florida, from a licensed Pembroke Pines roofing contractor.',
     head: jsonLd({ '@context': 'https://schema.org', '@type': 'Blog', name: 'Rockstar Roofing guides', url: '{{SITE_URL}}/blog', publisher: { '@id': '{{SITE_URL}}/#business' },
       blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.h1, url: `{{SITE_URL}}/blog/${p.slug}`, datePublished: p.date })) }),

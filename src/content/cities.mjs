@@ -9,7 +9,7 @@ export const CORE_CITIES = [
 
 const CITIES = [
   {
-    name: 'Pembroke Pines', county: 'Broward', title: 'Pembroke Pines Roof Replacement and Repair | Rockstar Roofing', img: '6a6389c1dc245b884fb66de1',
+    name: 'Pembroke Pines', county: 'Broward', title: 'Local Roofers in Pembroke Pines, FL | Neighborhood Guide', img: '6a6389c1dc245b884fb66de1',
     lead: 'Pembroke Pines is home base. Our office is on NW 19 CT, so most jobs in the city are a few minutes from the shop.',
     homes: `<p>Most of west Pembroke Pines was built in the 1990s and early 2000s, almost all of it with concrete tile. Those original roofs are now reaching the age where the underlayment beneath the tile wears out, even when the tile itself still looks fine. That is the most common call we get from communities like Silver Lakes, Chapel Trail, Pembroke Falls and Towngate.</p>
 <p>East of Flamingo Road the homes are older, and you see more <a href="/shingle-roofing">shingle roofs</a> and low-slope sections. We work on both.</p>`,

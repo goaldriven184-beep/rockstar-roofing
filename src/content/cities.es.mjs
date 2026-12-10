@@ -89,7 +89,7 @@ const titleOf = (name) => {
   // Pembroke Pines is also the home page's city, so its page gets its own title.
   if (name === 'Pembroke Pines') return 'Reemplazo de Techos en Pembroke Pines | Rockstar Roofing';
   const full = `Contratista de Techos en ${name}, FL | Rockstar Roofing`;
-  return full.length <= 62 ? full : `Techos en ${name}, FL | Rockstar Roofing`;
+  return full.length <= 60 ? full : `Techos en ${name}, FL | Rockstar Roofing`;
 };
 
 const slugOf = (name) => `roofing-${name.toLowerCase().replace(/ /g, '-')}`;

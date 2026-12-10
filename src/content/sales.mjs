@@ -43,7 +43,7 @@ export const SALES_PAGES = [
   },
   {
     slug: 'storm-damage',
-    title: 'Storm Damage Roof Repair in Pembroke Pines | Rockstar Roofing',
+    title: 'Storm Damage Roof Repair in Pembroke Pines | 24-Hr Response',
     desc: 'Roof damaged by a hurricane or storm in South Florida? Licensed Pembroke Pines roofer with 24-hour storm response. Call (954) 559-1847.',
     eyebrow: 'Storm damage',
     h1: 'Storm hit your roof? Call now.',
@@ -76,7 +76,7 @@ export const SALES_PAGES = [
   },
   {
     slug: 'roof-insurance',
-    title: 'Roof Too Old for Insurance? FL 15-Year Rule | Rockstar Roofing',
+    title: 'Roof Too Old for Insurance? Florida\'s 15-Year Roof Rule',
     desc: "Insurer worried about your roof's age? Check your roof in 30 seconds, learn Florida's 15-year rule, and get a free inspection. Call (954) 559-1847.",
     eyebrow: 'Roof age and insurance',
     h1: 'Insurer says your roof is too old?',

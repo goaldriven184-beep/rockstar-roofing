@@ -77,7 +77,7 @@ export const PAGES_ES_A = [
   {
     slug: 'roof-repair',
     label: 'Reparación de Techo',
-    title: 'Reparación de Techos en Pembroke Pines, FL | Rockstar Roofing',
+    title: 'Reparación de Techos y Goteras en Pembroke Pines, FL',
     desc: 'Reparación de goteras y daños por tormenta en Pembroke Pines y el sur de la Florida. Teja, shingle y metal. Respuesta en 24 horas. Llame al (954) 559-1847.',
     h1: 'Reparación de techos en el sur de la Florida que arregla la gotera desde su origen',
     lead: 'Una gotera rara vez empieza donde aparece la mancha. Seguimos el agua hasta su origen, arreglamos eso y le decimos con claridad cuánta vida le queda al resto del techo.',
@@ -266,7 +266,7 @@ export const PAGES_ES_A = [
   {
     slug: 'residential-roofing',
     label: 'Techos Residenciales',
-    title: 'Techos Residenciales en Pembroke Pines, FL | Rockstar Roofing',
+    title: 'Techos Residenciales en Pembroke Pines: Teja y Metal',
     desc: 'Techos residenciales en Pembroke Pines y el sur de la Florida: techos nuevos, reparación e inspección. Teja, shingle, metal. Licencia y seguro. (954) 559-1847.',
     h1: 'Techos residenciales en el sur de la Florida, con un equipo que sus vecinos recomiendan',
     lead: 'Nuestros clientes nos califican con {{RATING}} en {{REVIEWS}} reseñas. Reemplazamos, reparamos y cuidamos techos de casas, townhomes y villas desde nuestra base en Pembroke Pines.',

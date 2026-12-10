@@ -79,7 +79,7 @@ export const POSTS_C = [
   },
   {
     slug: 'roof-replacement-cost-pembroke-pines',
-    title: 'Roof Replacement Cost in Pembroke Pines | Rockstar Roofing',
+    title: 'Roof Replacement Cost in Pembroke Pines: What Drives It',
     desc: 'How much does a roof replacement cost in Pembroke Pines? Learn every factor behind the price and how to compare roofing quotes apples to apples.',
     h1: 'What really sets the price of a new roof in Pembroke Pines',
     date: '2026-12-10',
