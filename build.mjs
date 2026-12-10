@@ -126,6 +126,32 @@ function swatches(key) {
 }
 
 // One template for every content page: a single h1, h2 sections, h3 sub-points.
+// Topic clusters: each guide names the service page it supports (its pillar). Service pages
+// link down to their guides and guides link up, so long-tail wins lend weight to the head terms.
+const PILLAR_OF = {
+  'florida-15-year-roof-rule': 'roof-inspection', 'tile-vs-shingle-vs-metal-roof': 'roof-replacement',
+  'repair-or-replace-roof': 'roof-repair', 'roof-checklist-after-hurricane': 'roof-repair',
+  'pembroke-falls-roof-colors': 'tile-roofing', 'miami-dade-noa-roofing': 'roof-replacement',
+  'make-roof-last-longer': 'roof-maintenance',
+};
+const pillarOf = (post) => post.pillar || PILLAR_OF[post.slug];
+const guidesFor = (p) => {
+  const own = POSTS.filter((g) => pillarOf(g) === p.slug);
+  // City pages get the local guides (permits, cost, HOA, Pembroke Falls).
+  const local = p.kind === 'city' ? POSTS.filter((g) => /pembroke|permit|cost|hoa/.test(g.slug)) : [];
+  return [...new Set([...own, ...local])].slice(0, 4);
+};
+function guidesBlock(p) {
+  const g = guidesFor(p);
+  if (!g.length) return '';
+  return `
+  <section class="pg-guides" aria-labelledby="guides-title">
+    <h2 id="guides-title">Guides on this topic</h2>
+    <ul>${g.map((x) => `<li><a href="/blog/${x.slug}"><strong>${x.title.replace(/ \| Rockstar Roofing$/, '')}</strong><span>${x.lead}</span></a></li>`).join('')}</ul>
+  </section>
+`;
+}
+
 function contentPage(p, lang = 'en') {
   const es = lang === 'es';
   const labels = es ? LABELS_ES : LABELS;
@@ -239,6 +265,7 @@ function contentPage(p, lang = 'en') {
     ${p.faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('\n    ')}
   </section>
 
+${es ? '' : guidesBlock(p)}
   <section class="pg-related" aria-labelledby="related-title">
     <h2 id="related-title">Keep reading</h2>
     <ul>${p.related.map((s) => `<li><a href="/${s}">${labels[s]}</a></li>`).join('')}</ul>
@@ -572,7 +599,7 @@ function blogIndex() {
 }
 function blogPost(p) {
   const url = `/blog/${p.slug}`;
-  const more = POSTS.filter((x) => x.slug !== p.slug && x.category === p.category).concat(POSTS.filter((x) => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
+  const more = [...new Set([...POSTS.filter((x) => x.slug !== p.slug && pillarOf(x) === pillarOf(p)), ...POSTS.filter((x) => x.slug !== p.slug && x.category === p.category), ...POSTS.filter((x) => x.slug !== p.slug)])].slice(0, 3);
   const [w, h] = IMG_SIZES[`/assets/img/${p.img}.webp`] || [1200, 800];
   return blogShell({ url, og: `blog/${p.slug}`, title: p.title, desc: p.desc,
     head: [jsonLd({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.h1, inLanguage: 'en-US', articleSection: p.category, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.bl-lead'] }, description: p.desc, datePublished: p.date, dateModified: p.updated || p.date,
