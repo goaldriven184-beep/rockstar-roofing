@@ -5,9 +5,10 @@
 
 export const ES = {
   // Head
+  'Pembroke Pines Roof Replacement and Repair | Rockstar Roofing': 'Reemplazo de Techos en Pembroke Pines | Rockstar Roofing',
   'Roofing Contractor in Pembroke Pines, FL | Rockstar Roofing': 'Contratista de Techos en Pembroke Pines, FL | Rockstar Roofing',
   'Licensed, insured roofing contractor in Pembroke Pines, FL. Tile, shingle and metal roof replacement, repair and inspection. Call (954) 559-1847.':
-    'Contratista de techos con licencia y seguro en Pembroke Pines, FL. Reemplazo, reparación e inspección de techos de teja, shingle y metal. Llame al (954) 559-1847.',
+    'Techero con licencia y seguro en Pembroke Pines, FL. Reemplazo, reparación e inspección de techos de teja, shingle y metal. Llame al (954) 559-1847.',
   'Rockstar Roofing | Roofing Contractor in Pembroke Pines, FL': 'Rockstar Roofing | Contratista de Techos en Pembroke Pines, FL',
   'Tile, shingle and metal roofing for homes and businesses in Dade, Broward and Palm Beach counties. Licensed, insured, free estimates.':
     'Techos de teja, shingle y metal para casas y negocios en los condados de Dade, Broward y Palm Beach. Con licencia y seguro. Estimados gratis.',
@@ -246,6 +247,7 @@ export const ES = {
   'Privacy policy': 'Política de privacidad',
   'Terms of use': 'Términos de uso',
   'Accessibility': 'Accesibilidad',
+  'Sitemap': 'Mapa del sitio',
   'Cookie settings': 'Configuración de cookies',
   'Licensed and insured. Certified roofing contractor CCC1333039, certified general contractor CGC1530151. Based in Pembroke Pines, serving Broward, Miami-Dade and Palm Beach counties.':
     'Con licencia y seguro. Contratista de techos certificado CCC1333039, contratista general certificado CGC1530151. Con base en Pembroke Pines, atendemos los condados de Broward, Miami-Dade y Palm Beach.',

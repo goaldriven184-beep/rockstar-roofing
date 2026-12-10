@@ -9,7 +9,7 @@ export const CORE_CITIES = [
 
 const CITIES = [
   {
-    name: 'Pembroke Pines', county: 'Broward', img: '6a6389c1dc245b884fb66de1',
+    name: 'Pembroke Pines', county: 'Broward', title: 'Pembroke Pines Roof Replacement and Repair | Rockstar Roofing', img: '6a6389c1dc245b884fb66de1',
     lead: 'Pembroke Pines is home base. Our office is on NW 19 CT, so most jobs in the city are a few minutes from the shop.',
     homes: `<p>Most of west Pembroke Pines was built in the 1990s and early 2000s, almost all of it with concrete tile. Those original roofs are now reaching the age where the underlayment beneath the tile wears out, even when the tile itself still looks fine. That is the most common call we get from communities like Silver Lakes, Chapel Trail, Pembroke Falls and Towngate.</p>
 <p>East of Flamingo Road the homes are older, and you see more <a href="/shingle-roofing">shingle roofs</a> and low-slope sections. We work on both.</p>`,
@@ -97,7 +97,7 @@ export const CITY_PAGES = CITIES.map((c) => ({
   label: `Roofing in ${c.name}`,
   kind: 'city',
   city: c.name,
-  title: `Roofing Contractor in ${c.name}, FL | Rockstar Roofing`,
+  title: c.title || `Roofing Contractor in ${c.name}, FL | Rockstar Roofing`,
   desc: `Roof replacement, repair and inspection in ${c.name}, FL from a licensed Pembroke Pines roofer. Tile, shingle and metal. Free estimates: (954) 559-1847.`,
   h1: `Roofing contractor in ${c.name}, FL`,
   lead: c.lead,

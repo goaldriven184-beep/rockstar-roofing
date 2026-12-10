@@ -1,10 +1,19 @@
 // Blog posts, batch B. Body HTML starts at <h2>; the template supplies the single <h1>.
+import { STATS as S } from './jobstats.mjs';
+
+// Pembroke Falls numbers come from jobstats.mjs (completed jobs only), the same source as /pembroke-falls.
+const top = S.colors.slice(0, 11);
+const [c1, c2, c3] = top;
+const nm = (k) => k.split('|')[1], ty = (k) => k.split('|')[0].toLowerCase();
+const share = Math.round((c1[1] / S.done) * 100);
+const MAKER = S.makers.map(([k, n]) => `${k} ${n}`).join(', ');
+const PROFILE_LABEL = { High: 'High profile', Medium: 'Medium profile', Flat: 'Flat' };
 
 export const POSTS_B = [
   {
     slug: 'pembroke-falls-roof-colors',
     title: 'Popular Roof Colors in Pembroke Falls',
-    desc: 'The tile and metal roof colors Pembroke Falls homeowners choose most, from 156 roofs on our own jobs map in Pembroke Pines, FL 33028.',
+    desc: `Most-chosen tile and metal roof colors in Pembroke Falls, Pembroke Pines FL 33028, from ${S.done} completed Rockstar Roofing installs.`,
     h1: 'Pick your next roof color with real Pembroke Falls data',
     date: '2026-12-10',
     category: 'Local',
@@ -14,42 +23,30 @@ export const POSTS_B = [
     imgAlt: 'Westlake Villa 900 concrete tile roof in Espresso Blend',
     body: `
 <h2>Where these numbers come from</h2>
-<p>Rockstar Roofing keeps a map of the roofs we have installed in Pembroke Falls, Pembroke Pines, FL 33028. It holds 156 jobs: 149 completed and 7 sold and scheduled.</p>
-<p>Every figure below comes from that map. It shows what homeowners in the community picked with us, not a survey or a guess.</p>
+<p>Rockstar Roofing keeps a map of the roofs we have installed in Pembroke Falls, Pembroke Pines, FL 33028. It holds ${S.total} jobs: ${S.done} completed and ${S.scheduled} sold and scheduled.</p>
+<p>Every figure below counts the ${S.done} completed roofs only. It shows what homeowners in the community picked with us, not a survey or a guess.</p>
 
 <h2>Tile or metal?</h2>
 <p>Tile is the clear favorite, but metal has a strong following too.</p>
 <ul>
-  <li><strong>Tile:</strong> 114 roofs</li>
-  <li><strong>Metal:</strong> 42 roofs, including standing seam, Drexel and mechanical seam</li>
+  <li><strong>Concrete tile:</strong> ${S.tile} roofs</li>
+  <li><strong>Standing seam metal:</strong> ${S.metal} roofs</li>
 </ul>
-<p>By manufacturer, that breaks down to Westlake 106, Drexel 42, Eagle 7 and Crown 1.</p>
+<p>By manufacturer, that breaks down to ${MAKER}.</p>
 
 <h3>Tile profiles</h3>
-<p>Tile owners were fairly evenly split on profile:</p>
+<p>Of the ${S.profiled} tile roofs with a recorded profile, owners were fairly evenly split:</p>
 <ul>
-  <li><strong>High profile:</strong> 46</li>
-  <li><strong>Medium profile:</strong> 35</li>
-  <li><strong>Flat:</strong> 31</li>
+${S.profiles.map(([k, n]) => `  <li><strong>${PROFILE_LABEL[k] || k}:</strong> ${n}</li>`).join('\n')}
 </ul>
 <p>Profile changes the look of a house as much as color does. High profiles cast deeper shadows, while flat tile reads cleaner and more modern. Learn more on our <a href="/tile-roofing">tile roofing</a> page.</p>
 
 <h2>The most chosen colors</h2>
-<p>Here are the top colors across all 156 roofs on the map:</p>
+<p>Here are the top colors across the ${S.done} completed roofs:</p>
 <ol>
-  <li><strong>Espresso Blend</strong> (tile): 40</li>
-  <li><strong>Dark Charcoal Blend</strong> (tile): 16</li>
-  <li><strong>Midnight Bronze</strong> (metal): 13</li>
-  <li><strong>Slate Black Antique</strong> (tile): 11</li>
-  <li><strong>Antique Bronze</strong> (metal): 10</li>
-  <li><strong>Chestnut Burnt</strong> (tile): 9</li>
-  <li><strong>New Southern Blend</strong> (tile): 7</li>
-  <li><strong>Gold Dust Blend</strong> (tile): 6</li>
-  <li><strong>Charcoal Gray</strong> (metal): 6</li>
-  <li><strong>Arizona Clay</strong> (tile): 5</li>
-  <li><strong>Medium Bronze</strong> (metal): 5</li>
+${top.map(([k, n]) => `  <li><strong>${nm(k)}</strong> (${ty(k)}): ${n}</li>`).join('\n')}
 </ol>
-<p>Espresso Blend stands out. About one in four roofs on the map uses it, more than the next two colors combined.</p>
+<p>${nm(c1[0])} stands out. About ${share}% of finished roofs use it, more than the next two colors combined.</p>
 
 <h3>What the pattern tells you</h3>
 <p>Dark, warm-toned blends lead on tile. On metal, bronze shades take three of the four top spots.</p>
@@ -64,18 +61,9 @@ export const POSTS_B = [
 </ul>
 
 <h2>Neighborhoods with the most roofs</h2>
-<p>The map covers 19 neighborhoods inside Pembroke Falls. These ten have the most roofs:</p>
+<p>The map covers ${S.hoods.length} neighborhoods inside Pembroke Falls. These ten have the most finished roofs:</p>
 <ul>
-  <li>Pelican Trace: 23</li>
-  <li>Majestic Bay: 20</li>
-  <li>Cascade Classics: 16</li>
-  <li>Edgewater: 15</li>
-  <li>Tropic Isle: 12</li>
-  <li>Cascade Executives: 9</li>
-  <li>Heritage: 9</li>
-  <li>Crystal Harbour: 8</li>
-  <li>Palm Cove: 7</li>
-  <li>Serenity Bay: 6</li>
+${S.hoods.slice(0, 10).map(([h, n]) => `  <li>${h}: ${n}</li>`).join('\n')}
 </ul>
 <p>You can see every one of these roofs, with its material and color, on our <a href="/pembroke-falls">Pembroke Falls roof map</a>.</p>
 
@@ -90,7 +78,7 @@ export const POSTS_B = [
 <h2>Ready to talk about your roof?</h2>
 <p>We have done more roofs in Pembroke Falls than we can count on one page, and we are happy to bring samples to you. Call Rockstar Roofing at (954) 559-1847 for a free estimate.</p>`,
     faqs: [
-      ['What is the most popular roof color in Pembroke Falls?', 'On our own jobs map, Espresso Blend tile leads with 40 of 156 roofs. Dark Charcoal Blend tile and Midnight Bronze metal come next.'],
+      ['What is the most popular roof color in Pembroke Falls?', `On our own jobs map, ${nm(c1[0])} ${ty(c1[0])} leads with ${c1[1]} of ${S.done} completed roofs. ${nm(c2[0])} ${ty(c2[0])} and ${nm(c3[0])} ${ty(c3[0])} come next.`],
       ['Is every color on this list approved by my HOA?', 'Do not assume so. Check with your HOA or neighborhood association for its current approved colors and materials before you choose.'],
       ['Can I preview a color on my own home?', 'Yes. Upload a photo of your house to our roof visualizer on the before-and-after page and try different colors.'],
     ],

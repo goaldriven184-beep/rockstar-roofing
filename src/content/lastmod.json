@@ -200,7 +200,7 @@
   "date": "2026-12-10"
  },
  "/pembroke-falls": {
-  "hash": "90fd6fcd",
+  "hash": "eb99888c",
   "date": "2026-12-10"
  },
  "/blog": {
@@ -224,7 +224,7 @@
   "date": "2026-12-10"
  },
  "/blog/pembroke-falls-roof-colors": {
-  "hash": "1f7e3d36",
+  "hash": "464755fe",
   "date": "2026-12-10"
  },
  "/blog/miami-dade-noa-roofing": {
@@ -233,6 +233,10 @@
  },
  "/blog/make-roof-last-longer": {
   "hash": "246cc4f5",
+  "date": "2026-12-10"
+ },
+ "/sitemap": {
+  "hash": "bbd2747e",
   "date": "2026-12-10"
  }
 }

@@ -16,7 +16,7 @@ import { CITY_PAGES_ES } from './src/content/cities.es.mjs';
 
 const PAGES = [...CORE_PAGES, ...CITY_PAGES];
 const POSTS = [...POSTS_A, ...POSTS_B];
-const JOBS = JSON.parse(readFileSync('src/content/jobs.json', 'utf8'));
+import { JOBS, STATS } from './src/content/jobstats.mjs';
 // The company's public Google My Maps map of completed jobs.
 const MYMAP_ID = '1zU9CAPQlaOzWDZs-_nHgT-RuLzzju_k';
 const MYMAP_VIEW = `https://www.google.com/maps/d/viewer?mid=${MYMAP_ID}`;
@@ -55,6 +55,7 @@ const SITEMAP = [
   { path: '/pembroke-falls' },
   { path: '/blog' },
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}` })),
+  { path: '/sitemap', priority: '0.3' },
 ];
 
 const read = (p) => readFileSync(p, 'utf8');
@@ -274,6 +275,12 @@ function legalPage(p) {
   <meta property="og:site_name" content="Rockstar Roofing">
   <!--@og home-->
   <meta name="theme-color" content="#4a90c4">
+  ${jsonLd({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: p.title, description: p.desc, inLanguage: 'en-US',
+      isPartOf: { '@id': '{{SITE_URL}}/#website' }, publisher: { '@id': '{{SITE_URL}}/#business' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: '{{SITE_URL}}/' },
+      { '@type': 'ListItem', position: 2, name: p.h1 || p.title.split(' | ')[0], item: url }] }] })}
   <!--@head-->
   <!--@css nav content footer-->
 </head>
@@ -461,25 +468,21 @@ const salesPage = (p) => landingShell({
 
 // Pembroke Falls: every roof from the company's completed-jobs map, by neighborhood.
 function pembrokeFallsPage() {
-  const done = JOBS.filter((j) => j.done);
-  const count = (arr, f) => arr.reduce((m, j) => m.set(f(j), (m.get(f(j)) || 0) + 1), new Map());
-  const byHood = [...count(JOBS, (j) => j.neighborhood)].sort((a, b) => b[1] - a[1]);
-  const tile = done.filter((j) => j.type === 'Tile').length, metal = done.length - tile;
+  const { done, tile, metal } = STATS, byHood = STATS.hoods;
   const swatch = new Map([...COLORS.tile, ...COLORS.metal].map(([series, name, id]) => [name, { series, id }]));
-  const colors = [...count(done, (j) => `${j.type}|${j.color}`)].sort((a, b) => b[1] - a[1]).filter(([k]) => !/TBD|—/.test(k));
-  const withImg = colors.filter(([k]) => swatch.has(k.split('|')[1]));
-  const noImg = colors.filter(([k]) => !swatch.has(k.split('|')[1]));
+  const withImg = STATS.colors.filter(([k]) => swatch.has(k.split('|')[1]));
+  const noImg = STATS.colors.filter(([k]) => !swatch.has(k.split('|')[1]));
   const roofs = (n) => `${n} roof${n === 1 ? '' : 's'}`;
   const main = `
   <section class="lp-sec">
     <h2>Pembroke Falls, one roof at a time</h2>
     <ul class="pf-stats">
-      <li><strong>${done.length}</strong><span>roofs finished in Pembroke Falls</span></li>
+      <li><strong>${done}</strong><span>roofs finished in Pembroke Falls</span></li>
       <li><strong>${byHood.length}</strong><span>neighborhoods</span></li>
       <li><strong>${tile}</strong><span>tile roofs</span></li>
       <li><strong>${metal}</strong><span>standing seam metal roofs</span></li>
     </ul>
-    <p class="lp-fine">${JOBS.length - done.length} more are sold and scheduled. Data from our own job map.</p>
+    <p class="lp-fine">${STATS.scheduled} more are sold and scheduled. Data from our own job map.</p>
   </section>
   <section class="lp-sec lp-sec-wash">
     <h2>The colors your neighbors chose</h2>
@@ -500,19 +503,19 @@ function pembrokeFallsPage() {
   <section class="lp-sec lp-sec-wash">
     <h2>Roofs by neighborhood</h2>
     <div class="pf-hoods">${byHood.map(([hood, n]) => `
-      <details><summary><h3>${hood}</h3><span>${roofs(n)}</span></summary><ul>${JOBS.filter((j) => j.neighborhood === hood)
+      <details><summary><h3>${hood}</h3><span>${roofs(n)}${(sc => sc ? ` + ${sc} scheduled` : '')(JOBS.filter((j) => j.neighborhood === hood && !j.done).length)}</span></summary><ul>${JOBS.filter((j) => j.neighborhood === hood)
         .map((j) => `<li><b>${j.street}</b><span>${j.done ? `${j.color} ${j.type.toLowerCase()}` : '<em>Scheduled</em>'}</span></li>`).join('')}</ul></details>`).join('')}
     </div>
   </section>`;
   return landingShell({
     slug: 'pembroke-falls', og: 'pembroke-falls',
-    title: `Pembroke Falls Roofing: ${done.length} Roofs Done | Rockstar Roofing`,
-    desc: `Rockstar Roofing has finished ${done.length} tile and metal roofs in Pembroke Falls, Pembroke Pines. See every roof by neighborhood and color. Call (954) 559-1847.`,
+    title: `Pembroke Falls Roofing: ${done} Roofs Done | Rockstar Roofing`,
+    desc: `Rockstar Roofing has finished ${done} tile and metal roofs in Pembroke Falls, Pembroke Pines. See every roof by neighborhood and color. Call (954) 559-1847.`,
     photo: '/assets/img/hero-tile-poster.webp', photoAlt: 'Aerial view of tile roofs in Pembroke Pines',
-    eyebrow: 'Pembroke Falls · Pembroke Pines', h1: `${done.length} new roofs in Pembroke Falls.`,
+    eyebrow: 'Pembroke Falls · Pembroke Pines', h1: `${done} new roofs in Pembroke Falls.`,
     sub: 'Yours could be next. See what your neighbors chose, street by street.',
     main, cta: 'Ask for the roof your neighbor has',
-    schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${done.length} new roofs in Pembroke Falls`, url: '{{SITE_URL}}/pembroke-falls',
+    schema: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${done} new roofs in Pembroke Falls`, url: '{{SITE_URL}}/pembroke-falls',
       about: { '@id': '{{SITE_URL}}/#business' }, contentLocation: { '@type': 'Place', name: 'Pembroke Falls, Pembroke Pines, FL', hasMap: MYMAP_VIEW } }],
   });
 }
@@ -572,7 +575,7 @@ function blogPost(p) {
   const more = POSTS.filter((x) => x.slug !== p.slug && x.category === p.category).concat(POSTS.filter((x) => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
   const [w, h] = IMG_SIZES[`/assets/img/${p.img}.webp`] || [1200, 800];
   return blogShell({ url, og: `blog/${p.slug}`, title: p.title, desc: p.desc,
-    head: [jsonLd({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.h1, description: p.desc, datePublished: p.date, dateModified: p.updated || p.date,
+    head: [jsonLd({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.h1, inLanguage: 'en-US', articleSection: p.category, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.bl-lead'] }, description: p.desc, datePublished: p.date, dateModified: p.updated || p.date,
       image: `{{SITE_URL}}/assets/img/${p.img}.webp`, mainEntityOfPage: `{{SITE_URL}}${url}`, author: { '@id': '{{SITE_URL}}/#business' }, publisher: { '@id': '{{SITE_URL}}/#business' } }),
     jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: '{{SITE_URL}}/' }, { '@type': 'ListItem', position: 2, name: 'Guides', item: '{{SITE_URL}}/blog' },
@@ -642,6 +645,33 @@ for (const p of LEGAL_PAGES) {
 }
 writeFileSync(join(OUT, 'es.html'), toSpanish(readFileSync(join(OUT, 'index.html'), 'utf8'), { home: true }).replace(LANG_REDIRECT, ''));
 
+// HTML sitemap: every public page on one screen, grouped, for visitors and crawlers alike.
+{
+  const titleOf = (path) => {
+    const f = join(OUT, path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+    return decode((read(f).match(/<title>([^<]*)<\/title>/) || [, path])[1]).replace(/\s*\|\s*Rockstar Roofing$/, '').replace(/^Rockstar Roofing \|\s*/, '');
+  };
+  const group = (h, paths) => `<section class="sm-group"><h2>${h}</h2><ul>${paths.map((p) =>
+    `<li><a href="${p}"${p.startsWith('/es') ? ' lang="es" hreflang="es"' : ''}>${escAttr(titleOf(p))}</a></li>`).join('')}</ul></section>`;
+  const body = `<div class="sm-grid">
+${group('Main pages', ['/', '/before-and-after', '/manufacturers', '/service-areas'].filter((p) => p === '/' || SITEMAP.some((s) => s.path === p)))}
+${group('Roofing services', PAGES.filter((p) => !p.kind).map((p) => `/${p.slug}`))}
+${group('Roof types', PAGES.filter((p) => p.kind === 'type').map((p) => `/${p.slug}`))}
+${group('Areas we serve', PAGES.filter((p) => p.kind === 'city').map((p) => `/${p.slug}`))}
+${group('Free estimates and help', [...SALES_PAGES.map((p) => `/${p.slug}`), '/pembroke-falls'])}
+${group('Roofing guides', ['/blog', ...POSTS.map((p) => `/blog/${p.slug}`)])}
+${group('En español', ['/es', ...PAGES.filter((p) => ES_PAGES[p.slug]).map((p) => `/es/${p.slug}`)])}
+${group('Policies', LEGAL_PAGES.map((p) => `/${p.slug}`))}
+</div>
+<p>Search engines can read the same list as XML at <a href="/sitemap.xml">/sitemap.xml</a>. AI assistants have a plain-text summary at <a href="/llms.txt">/llms.txt</a>.</p>`;
+  const html = render(legalPage({ slug: 'sitemap', label: 'Sitemap', title: 'Sitemap: All Pages | Rockstar Roofing',
+    desc: 'Every page on the Rockstar Roofing website in one place: roofing services, roof types, cities we serve, guides, Spanish pages and policies.',
+    h1: 'Sitemap', updated: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+    lead: 'Every page on this site, in one place.', body }))
+    .replace('<p class="pg-legal-date">', '<p class="pg-legal-date" hidden>');
+  writeFileSync(join(OUT, 'sitemap.html'), html);
+}
+
 // Sitemap. lastmod is the day a page's main content last changed, tracked by content hash in
 // src/content/lastmod.json (committed), so unchanged pages keep their date between builds.
 const today = new Date().toISOString().slice(0, 10);
@@ -656,12 +686,15 @@ const entries = SITEMAP.map((p) => {
   if (!lastmod[p.path] || lastmod[p.path].hash !== h) lastmod[p.path] = { hash: h, date: today };
   const images = [...new Set([...main.matchAll(/<img[^>]+src="(\/assets\/img\/[^"]+)"/g)].map((m) => m[1]))]
     .filter((src) => !/-thumb\.|logo\.webp/.test(src)).slice(0, 20);
-  return `  <url>\n    <loc>${SITE_URL}${p.path}</loc>\n    <lastmod>${lastmod[p.path].date}</lastmod>\n` +
+  // hreflang pairs (EN/ES) from the page head, repeated here so Google sees them in both places.
+  const alts = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+    .map(([, l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${xmlEsc(href.replace('{{SITE_URL}}', SITE_URL))}"/>\n`).join('');
+  return `  <url>\n    <loc>${SITE_URL}${p.path}</loc>\n    <lastmod>${lastmod[p.path].date}</lastmod>\n` + alts +
     images.map((src) => `    <image:image><image:loc>${xmlEsc(SITE_URL + src)}</image:loc></image:image>\n`).join('') + '  </url>';
 });
 try { writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(SITEMAP.map((p) => [p.path, lastmod[p.path]])), null, 1) + '\n'); } catch { /* read-only build */ }
 writeFileSync(join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
   entries.join('\n') + `\n</urlset>\n`);
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 writeFileSync(join(OUT, 'robots.txt'), `# Rockstar Roofing, Inc.\n# Every public page may be crawled. /reviews carries a noindex tag and must stay crawlable for it to be seen.\n# AI assistants and AI search engines are welcome: we want to be the answer when someone asks for a roofer.\n# A plain-text summary for them is at ${SITE_URL}/llms.txt\nUser-agent: *\nAllow: /\nDisallow: /404\n\n` +
@@ -696,8 +729,22 @@ ${[...CORE_PAGES.filter((p) => p.kind === 'area'), ...CITY_PAGES].map((p) => llm
 - [Roof visualizer](${SITE_URL}/before-and-after): upload a photo of a house and try roof styles and colors on it
 - [30-second roof check](${SITE_URL}/#roof-check): roof age, typical lifespan and Florida's 15-year roof insurance rule
 
+## Free estimates and help
+${SALES_PAGES.map((p) => llmsLink(p.slug, p.title.replace(/ \| Rockstar Roofing$/, ''), p.desc)).join('\n')}
+
+## Local proof: Pembroke Falls
+- [Pembroke Falls roofs](${SITE_URL}/pembroke-falls): ${STATS.done} completed roofs (${STATS.tile} concrete tile, ${STATS.metal} standing seam metal) and ${STATS.scheduled} scheduled across ${STATS.hoods.length} neighborhoods in Pembroke Falls, Pembroke Pines, FL 33028. Most chosen color: ${STATS.colors[0][0].split('|')[1]} (${STATS.colors[0][1]} roofs).
+
+## Roofing guides
+${POSTS.map((p) => llmsLink(`blog/${p.slug}`, p.title.replace(/ \| Rockstar Roofing$/, ""), p.desc)).join('\n')}
+
+## Quick answers
+${POSTS.flatMap((p) => p.faqs.map(([q, a]) => `- Q: ${decode(q)}\n  A: ${decode(a)} (Source: ${SITE_URL}/blog/${p.slug})`)).join('\n')}
+
 ## Policies
 ${LEGAL_PAGES.map((p) => llmsLink(p.slug, p.label)).join('\n')}
+- [All pages (HTML sitemap)](${SITE_URL}/sitemap)
+- [XML sitemap](${SITE_URL}/sitemap.xml)
 `);
 
 

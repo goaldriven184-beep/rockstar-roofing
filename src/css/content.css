@@ -216,3 +216,11 @@
 .pg-body li + li { margin-top: 0.5em; }
 .pg-faq, .pg-related { margin-top: clamp(64px, 9vw, 112px); }
 .pg-cols { margin-top: clamp(48px, 7vw, 88px); }
+
+/* HTML sitemap */
+.sm-grid { display: grid; gap: 2.4rem 3rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin: 2rem 0 2.5rem; }
+.pg-body .sm-group h2 { margin: 0 0 .8rem; font-size: 1.05rem; letter-spacing: .02em; }
+.sm-group ul { list-style: none; margin: 0; padding: 0; }
+.sm-group li { margin: 0 0 .55rem; line-height: 1.4; }
+.sm-group a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(74,144,196,.35); }
+.sm-group a:hover { color: #4a90c4; border-color: #4a90c4; }
