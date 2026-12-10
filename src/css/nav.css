@@ -349,3 +349,7 @@ body {
 .rs-season button:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 @media (max-width: 480px) { .rs-season { font-size: 0.82rem; padding: 9px 44px; } .rs-season span { margin: 0 3px; } }
 .rs-season { z-index: 10000; }
+
+/* Sticky navigation */
+.rs-nav { position: sticky; top: 0; }
+[id] { scroll-margin-top: calc(var(--rs-nav-h, 68px) + 14px); }

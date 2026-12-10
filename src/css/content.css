@@ -104,7 +104,7 @@
 .pg-swatch span { display: block; font-size: 0.86rem; font-weight: 600; margin-top: 7px; line-height: 1.25; }
 .pg-swatch small { display: block; font-size: 0.76rem; color: #5c6670; font-weight: 400; }
 
-.pg-rail { position: sticky; top: 24px; }
+.pg-rail { position: sticky; top: 92px; }
 .pg-card { background: var(--ink); color: #fff; border-radius: 14px; padding: 26px 24px 28px; }
 .pg-card-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .pg-card p { font-size: 0.9rem; line-height: 1.55; color: #c9d3dd; margin-top: 8px; }
