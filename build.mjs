@@ -9,13 +9,17 @@ import { LEGAL_PAGES } from './src/content/legal.mjs';
 import { SALES_PAGES } from './src/content/sales.mjs';
 import { POSTS_A } from './src/content/blog.a.mjs';
 import { POSTS_B } from './src/content/blog.b.mjs';
+import { RELATED, NEXT_STEP, OFFICIAL, autolink } from './src/content/links.mjs';
+// Later guide batches are optional so a missing file never breaks the build.
+const POSTS_C = await import('./src/content/blog.c.mjs').then((m) => m.POSTS_C).catch(() => []);
+const POSTS_D = await import('./src/content/blog.d.mjs').then((m) => m.POSTS_D).catch(() => []);
 import { ES, ES_PATTERNS } from './src/i18n/es.mjs';
 import { PAGES_ES_A } from './src/content/pages.es.a.mjs';
 import { PAGES_ES_B } from './src/content/pages.es.b.mjs';
 import { CITY_PAGES_ES } from './src/content/cities.es.mjs';
 
 const PAGES = [...CORE_PAGES, ...CITY_PAGES];
-const POSTS = [...POSTS_A, ...POSTS_B];
+const POSTS = [...POSTS_A, ...POSTS_B, ...POSTS_C, ...POSTS_D];
 import { JOBS, STATS } from './src/content/jobstats.mjs';
 // The company's public Google My Maps map of completed jobs.
 const MYMAP_ID = '1zU9CAPQlaOzWDZs-_nHgT-RuLzzju_k';
@@ -57,6 +61,19 @@ const SITEMAP = [
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}` })),
   { path: '/sitemap', priority: '0.3' },
 ];
+
+const KNOWN = new Set(SITEMAP.map((s) => s.path));
+const short = (t) => t.replace(/ \| Rockstar Roofing$/, '').replace(/^Rockstar Roofing \| /, '');
+const LABEL = new Map([
+  ['/', 'Home'], ['/before-and-after', 'Roof visualizer'], ['/manufacturers', 'Manufacturers we install'], ['/blog', 'Roofing guides'],
+  ['/pembroke-falls', 'Our Pembroke Falls roofs'],
+  ...PAGES.map((p) => [`/${p.slug}`, p.label]),
+  ...SALES_PAGES.map((p) => [`/${p.slug}`, short(p.title)]),
+  ...POSTS.map((p) => [`/blog/${p.slug}`, short(p.title)]),
+]);
+const linkList = (paths) => paths.filter((h) => KNOWN.has(h)).map((h) => `<li><a href="${h}">${LABEL.get(h) || h}</a></li>`).join('');
+const officialList = (key) => (OFFICIAL[key] || []).map((o) =>
+  `<li><a href="${o.href}" target="_blank" rel="noopener">${o.label}</a><span>${o.note}</span></li>`).join('');
 
 const read = (p) => readFileSync(p, 'utf8');
 const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 8);
@@ -142,13 +159,17 @@ const guidesFor = (p) => {
   return [...new Set([...own, ...local])].slice(0, 4);
 };
 function guidesBlock(p) {
-  const g = guidesFor(p);
-  if (!g.length) return '';
-  return `
+  const g = guidesFor(p), next = NEXT_STEP[p.slug], off = officialList(p.slug);
+  return `${next && KNOWN.has(next) ? `
+  <aside class="pg-next"><p>Next step</p><a href="${next}">${LABEL.get(next)}<span aria-hidden="true">→</span></a></aside>` : ''}${off ? `
+  <section class="pg-official" aria-labelledby="official-title">
+    <h2 id="official-title">Official sources</h2>
+    <ul>${off}</ul>
+  </section>` : ''}${g.length ? `
   <section class="pg-guides" aria-labelledby="guides-title">
     <h2 id="guides-title">Guides on this topic</h2>
-    <ul>${g.map((x) => `<li><a href="/blog/${x.slug}"><strong>${x.title.replace(/ \| Rockstar Roofing$/, '')}</strong><span>${x.lead}</span></a></li>`).join('')}</ul>
-  </section>
+    <ul>${g.map((x) => `<li><a href="/blog/${x.slug}"><strong>${short(x.title)}</strong><span>${x.lead}</span></a></li>`).join('')}</ul>
+  </section>` : ''}
 `;
 }
 
@@ -182,7 +203,7 @@ function contentPage(p, lang = 'en') {
       mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     },
   ];
-  const body = p.body.replace('<!--@colors-->', () => (p.colors ? swatches(p.colors) : ''));
+  const body = (es ? p.body : autolink(p.body, `/${p.slug}`, KNOWN, 4)).replace('<!--@colors-->', () => (p.colors ? swatches(p.colors) : ''));
   const usesSheet = Boolean(p.colors);
 
   return `<!DOCTYPE html>
@@ -471,7 +492,13 @@ function landingShell({ slug, title, desc, og, photo, photoAlt, eyebrow, h1, sub
       </div>
     </div>
   </section>
-${main}
+${main}${RELATED[slug] ? `
+  <section class="lp-sec lp-more">
+    <h2>Keep reading</h2>
+    <ul class="lp-more-list">${linkList(RELATED[slug])}</ul>${OFFICIAL[slug] ? `
+    <h3>Official sources</h3>
+    <ul class="lp-official">${officialList(slug)}</ul>` : ''}
+  </section>` : ''}
   <section class="lp-cta">
     <h2>${cta}</h2>
     <p>Free estimates. Monday to Friday, 8am to 6pm. 24-hour response for storm emergencies.</p>
@@ -618,7 +645,7 @@ function blogPost(p) {
       <p class="bl-meta">Rockstar Roofing · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>
     </header>
     <figure class="bl-photo"><img src="/assets/img/${p.img}.webp" alt="${escAttr(p.imgAlt)}" width="${w}" height="${h}" fetchpriority="high"></figure>
-    <div class="bl-body pg-body">${p.body}</div>
+    <div class="bl-body pg-body">${autolink(p.body, url, KNOWN, 6)}</div>
     <aside class="bl-call"><p class="bl-call-title">Questions about your roof?</p><p>Talk to a licensed roofer. Free estimates, no pressure.</p><a class="pg-call" href="tel:+19545591847">Call (954) 559-1847</a></aside>
     <section class="bl-faq pg-faq" aria-labelledby="faq-title"><h2 id="faq-title">Quick answers</h2>
       ${p.faqs.map(([q, a]) => `<details><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('\n      ')}

@@ -4,83 +4,83 @@
   "date": "2026-12-10"
  },
  "/roof-replacement": {
-  "hash": "403c9193",
+  "hash": "13f80211",
   "date": "2026-12-10"
  },
  "/roof-repair": {
-  "hash": "c4c9fde7",
+  "hash": "b2a95250",
   "date": "2026-12-10"
  },
  "/roof-inspection": {
-  "hash": "961aa987",
+  "hash": "de6defdc",
   "date": "2026-12-10"
  },
  "/roof-maintenance": {
-  "hash": "f18ac93e",
+  "hash": "3785fc17",
   "date": "2026-12-10"
  },
  "/residential-roofing": {
-  "hash": "1294a124",
+  "hash": "d38f0efa",
   "date": "2026-12-10"
  },
  "/commercial-roofing": {
-  "hash": "9e82db37",
+  "hash": "c891e310",
   "date": "2026-12-10"
  },
  "/tile-roofing": {
-  "hash": "ce4dd298",
+  "hash": "48416f33",
   "date": "2026-12-10"
  },
  "/shingle-roofing": {
-  "hash": "0cccfbf5",
+  "hash": "d139aff1",
   "date": "2026-12-10"
  },
  "/metal-roofing": {
-  "hash": "4e1c343d",
+  "hash": "e2f6cf7c",
   "date": "2026-12-10"
  },
  "/service-areas": {
-  "hash": "36f637d0",
+  "hash": "3daf9ef7",
   "date": "2026-12-10"
  },
  "/roofing-pembroke-pines": {
-  "hash": "2dad386a",
+  "hash": "2451871b",
   "date": "2026-12-10"
  },
  "/roofing-miramar": {
-  "hash": "1a0252da",
+  "hash": "bb715200",
   "date": "2026-12-10"
  },
  "/roofing-hollywood": {
-  "hash": "2169b30c",
+  "hash": "d5f808da",
   "date": "2026-12-10"
  },
  "/roofing-davie": {
-  "hash": "09a4652a",
+  "hash": "af1fd6ff",
   "date": "2026-12-10"
  },
  "/roofing-weston": {
-  "hash": "b7278e6a",
+  "hash": "742bbc78",
   "date": "2026-12-10"
  },
  "/roofing-cooper-city": {
-  "hash": "253154d0",
+  "hash": "090ed8d2",
   "date": "2026-12-10"
  },
  "/roofing-plantation": {
-  "hash": "1cf2aa0e",
+  "hash": "e9db3ad2",
   "date": "2026-12-10"
  },
  "/roofing-fort-lauderdale": {
-  "hash": "ebb710b2",
+  "hash": "803265dd",
   "date": "2026-12-10"
  },
  "/roofing-hialeah": {
-  "hash": "07b4b1c4",
+  "hash": "03fb7d4b",
   "date": "2026-12-10"
  },
  "/roofing-miami-gardens": {
-  "hash": "56194c6c",
+  "hash": "2bd9118d",
   "date": "2026-12-10"
  },
  "/manufacturers": {
@@ -188,55 +188,87 @@
   "date": "2026-12-10"
  },
  "/free-roof-estimate": {
-  "hash": "31959192",
+  "hash": "8a4b7956",
   "date": "2026-12-10"
  },
  "/storm-damage": {
-  "hash": "203c5d7a",
+  "hash": "04f19e74",
   "date": "2026-12-10"
  },
  "/roof-insurance": {
-  "hash": "09b1cdf5",
+  "hash": "2452640b",
   "date": "2026-12-10"
  },
  "/pembroke-falls": {
-  "hash": "eb99888c",
+  "hash": "4181a427",
   "date": "2026-12-10"
  },
  "/blog": {
-  "hash": "9e12f47b",
+  "hash": "b109be50",
   "date": "2026-12-10"
  },
  "/blog/florida-15-year-roof-rule": {
-  "hash": "1d3ff7dd",
+  "hash": "d7c188f6",
   "date": "2026-12-10"
  },
  "/blog/tile-vs-shingle-vs-metal-roof": {
-  "hash": "c7b0dac3",
+  "hash": "db8c6d9c",
   "date": "2026-12-10"
  },
  "/blog/repair-or-replace-roof": {
-  "hash": "aea53da7",
+  "hash": "d35231f9",
   "date": "2026-12-10"
  },
  "/blog/roof-checklist-after-hurricane": {
-  "hash": "0ba94bda",
+  "hash": "e6ffee4f",
   "date": "2026-12-10"
  },
  "/blog/pembroke-falls-roof-colors": {
-  "hash": "464755fe",
+  "hash": "c5f6d8d1",
   "date": "2026-12-10"
  },
  "/blog/miami-dade-noa-roofing": {
-  "hash": "2aef8f6e",
+  "hash": "cdbb0696",
   "date": "2026-12-10"
  },
  "/blog/make-roof-last-longer": {
-  "hash": "246cc4f5",
+  "hash": "f7b90a8e",
+  "date": "2026-12-10"
+ },
+ "/blog/tile-roof-underlayment-replacement": {
+  "hash": "7f600ef5",
+  "date": "2026-12-10"
+ },
+ "/blog/roof-replacement-cost-pembroke-pines": {
+  "hash": "5b38731c",
+  "date": "2026-12-10"
+ },
+ "/blog/roof-permit-pembroke-pines": {
+  "hash": "0c51e958",
+  "date": "2026-12-10"
+ },
+ "/blog/florida-25-percent-roof-rule": {
+  "hash": "108527d8",
+  "date": "2026-12-10"
+ },
+ "/blog/wind-mitigation-inspection-roof": {
+  "hash": "8bb3c6a5",
+  "date": "2026-12-10"
+ },
+ "/blog/roof-leaking-during-rain": {
+  "hash": "c9303d5b",
+  "date": "2026-12-10"
+ },
+ "/blog/roof-insurance-claim-florida": {
+  "hash": "1c10c6e9",
+  "date": "2026-12-10"
+ },
+ "/blog/hoa-roof-approval-pembroke-pines": {
+  "hash": "cc7b741f",
   "date": "2026-12-10"
  },
  "/sitemap": {
-  "hash": "bbd2747e",
+  "hash": "d00ebb85",
   "date": "2026-12-10"
  }
 }

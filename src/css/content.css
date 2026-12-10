@@ -233,3 +233,14 @@
 .pg-guides a:hover { border-color: #4a90c4; transform: translateY(-2px); }
 .pg-guides strong { color: #11283f; font-size: 1.02rem; line-height: 1.35; }
 .pg-guides span { color: #5b6573; font-size: .92rem; line-height: 1.55; }
+
+/* Next step + official sources on service pages */
+.pg-next { max-width: 1100px; margin: 4rem auto 0; padding: 0 1.25rem; }
+.pg-next p { margin: 0 0 .4rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #4a90c4; font-weight: 600; }
+.pg-next a { display: inline-flex; gap: .6rem; align-items: center; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; color: #11283f; text-decoration: none; border-bottom: 2px solid #4a90c4; padding-bottom: .2rem; }
+.pg-official { max-width: 1100px; margin: 4rem auto 0; padding: 0 1.25rem; }
+.pg-official h2 { margin: 0 0 1rem; font-size: 1.15rem; }
+.pg-official ul, .lp-official { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.pg-official li, .lp-official li { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; }
+.pg-official a, .lp-official a { color: #11283f; font-weight: 600; }
+.pg-official span, .lp-official span { color: #5b6573; font-size: .9rem; }

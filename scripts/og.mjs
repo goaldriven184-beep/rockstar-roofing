@@ -16,6 +16,8 @@ import { CITY_PAGES_ES } from '../src/content/cities.es.mjs';
 import { SALES_PAGES } from '../src/content/sales.mjs';
 import { POSTS_A } from '../src/content/blog.a.mjs';
 import { POSTS_B } from '../src/content/blog.b.mjs';
+const POSTS_C = await import('../src/content/blog.c.mjs').then((m) => m.POSTS_C).catch(() => []);
+const POSTS_D = await import('../src/content/blog.d.mjs').then((m) => m.POSTS_D).catch(() => []);
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -37,7 +39,7 @@ const cards = [
   { key: 'pembroke-falls', lang: 'en', eyebrow: 'Pembroke Falls', title: `${JSON.parse(readFileSync(join(ROOT, 'src/content/jobs.json'), 'utf8')).filter((j) => j.done).length} new roofs in Pembroke Falls. Yours could be next.`, photo: '/assets/img/hero-tile-poster.webp' },
   { key: 'blog', lang: 'en', eyebrow: 'Roofing guides', title: 'Straight answers about your South Florida roof', photo: img(PAGES.find((p) => p.slug === 'roof-inspection').img) },
   ...SALES_PAGES.map((p) => ({ key: p.slug, lang: 'en', eyebrow: p.eyebrow, title: p.h1, photo: img(p.photo) })),
-  ...[...POSTS_A, ...POSTS_B].map((p) => ({ key: `blog/${p.slug}`, lang: 'en', eyebrow: `Guide · ${p.category}`, title: p.h1, photo: img(p.img) })),
+  ...[...POSTS_A, ...POSTS_B, ...POSTS_C, ...POSTS_D].map((p) => ({ key: `blog/${p.slug}`, lang: 'en', eyebrow: `Guide · ${p.category}`, title: p.h1, photo: img(p.img) })),
   ...[...PAGES, ...CITY_PAGES].flatMap((p) => [
     { key: p.slug, lang: 'en', eyebrow: p.kind === 'city' ? 'Roofing contractor' : p.label, title: p.h1, photo: img(p.img) },
     ...(ES[p.slug] ? [{ key: `es/${p.slug}`, lang: 'es', eyebrow: p.kind === 'city' ? 'Contratista de techos' : ES[p.slug].label, title: ES[p.slug].h1, photo: img(p.img) }] : []),
