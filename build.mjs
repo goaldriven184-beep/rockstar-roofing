@@ -352,10 +352,21 @@ writeFileSync(join(OUT, 'assets/js', 'es.js'), esClient);
 function langRedirect(to) { return `<script>(function(){try{if(!localStorage.getItem('rs-lang')&&/^es\\b/i.test(navigator.language||''))location.replace('${to}'+location.hash)}catch(e){}})();</script>`; }
 const LANG_REDIRECT = langRedirect('/es');
 
+// Page list for the 404 page's "closest match" and quick links.
+const PAGE_INDEX = JSON.stringify({
+  en: [{ path: '/', label: 'Homepage' }, ...PAGES.map((p) => ({ path: `/${p.slug}`, label: p.label })),
+    { path: '/manufacturers', label: 'Manufacturers we install' }, { path: '/before-and-after', label: 'Roof visualizer' },
+    { path: '/reviews', label: 'Leave a review' }, ...LEGAL_PAGES.map((p) => ({ path: `/${p.slug}`, label: p.label }))],
+  es: [{ path: '/es', label: 'Página principal' }, ...PAGES.filter((p) => ES_PAGES[p.slug]).map((p) => ({ path: `/es/${p.slug}`, label: ES_PAGES[p.slug].label })),
+    { path: '/manufacturers', label: 'Fabricantes que instalamos' }, { path: '/before-and-after', label: 'Visualizador de techos' }],
+  top: ['/', '/roof-replacement', '/roof-repair', '/roof-inspection', '/tile-roofing', '/shingle-roofing', '/metal-roofing', '/service-areas'],
+}).replace(/</g, '\\u003c');
+
 function render(html) {
   return html
     .replace('<!--@faq-schema-->', () => faqSchema(html))
     .replace('<!--@lang-redirect-->', () => LANG_REDIRECT)
+    .replace('<!--@page-index-->', () => PAGE_INDEX)
     .replace(/<!--@head-->/g, () => partial('head'))
     .replace(/<!--@include (\w+)-->/g, (_, n) => partial(n))
     .replace(/<!--@css ([\w -]+)-->/g, (_, names) =>

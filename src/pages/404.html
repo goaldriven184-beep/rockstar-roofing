@@ -5,22 +5,169 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found | Rockstar Roofing</title>
   <meta name="robots" content="noindex">
+  <script>
+    // Pick the language before anything renders, so the banner and nav come out right.
+    (function () {
+      var es = /^\/es(\/|$)/i.test(location.pathname);
+      if (!es) { try { var s = localStorage.getItem('rs-lang'); es = s ? s === 'es' : /^es\b/i.test(navigator.language || ''); } catch (e) {} }
+      if (es) document.documentElement.lang = 'es';
+    })();
+  </script>
   <!--@head-->
-  <!--@css nav-->
+  <!--@css nav footer-->
   <style>
-    .nf { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 20px; gap: 14px; }
-    .nf h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; }
-    .nf p { color: #5c5e62; font-size: 0.95rem; }
-    .nf a { display: inline-flex; align-items: center; height: 44px; padding: 0 26px; border-radius: 6px; background: #4a90c4; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.85rem; }
+    .nf { max-width: 1080px; margin: 0 auto; padding: clamp(40px, 7vw, 88px) 20px clamp(56px, 8vw, 96px); display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .nf-code { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #4a90c4; }
+    .nf h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04; color: #11283f; margin-top: 12px; }
+    .nf-lead { margin-top: 16px; color: #4d5157; font-size: 1.05rem; line-height: 1.6; max-width: 46ch; }
+    .nf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .nf-btn { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 24px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1.5px solid #11283f; color: #11283f; }
+    .nf-btn:hover { background: #11283f; color: #fff; }
+    .nf-btn.is-primary { background: #4a90c4; border-color: #4a90c4; color: #fff; }
+    .nf-btn.is-primary:hover { background: #3a7db0; border-color: #3a7db0; }
+    .nf-btn:focus-visible { outline: 2px solid #4a90c4; outline-offset: 2px; }
+
+    .nf-art { position: relative; }
+    .nf-house { width: 100%; height: auto; display: block; }
+    .nf-shingle { transform-box: fill-box; transform-origin: center; animation: nf-fall 3.6s cubic-bezier(.45,.05,.55,.95) infinite; }
+    @keyframes nf-fall {
+      0%, 18% { transform: translate(0, 0) rotate(0); opacity: 1; }
+      60% { transform: translate(70px, 150px) rotate(140deg); opacity: 1; }
+      78%, 100% { transform: translate(92px, 196px) rotate(170deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .nf-shingle { animation: none; transform: translate(92px, 196px) rotate(170deg); } }
+
+    .nf-report { margin-top: 22px; background: #11283f; color: #c7d5e3; border-radius: 12px; padding: 18px 20px; font: 0.84rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow: 0 18px 40px rgba(17, 40, 63, 0.18); }
+    .nf-report-title { color: #fff; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.74rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .nf-report-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e2574c; box-shadow: 0 0 0 3px rgba(226, 87, 76, 0.25); }
+    .nf-report dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; }
+    .nf-report dt { color: #8ea3b8; }
+    .nf-report dd { color: #fff; overflow-wrap: anywhere; }
+    .nf-report a { color: #8cc4ec; }
+
+    .nf-more { max-width: 1080px; margin: 0 auto; padding: 0 20px clamp(56px, 8vw, 96px); }
+    .nf-more h2 { font-size: 1.25rem; font-weight: 700; color: #11283f; letter-spacing: -0.01em; }
+    .nf-grid { list-style: none; margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .nf-grid a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 12px 16px; border: 1px solid #e8e8e8; border-radius: 10px; text-decoration: none; color: #171a20; font-weight: 600; font-size: 0.95rem; background: #fff; transition: border-color .15s, transform .15s; }
+    .nf-grid a::after { content: "→"; color: #4a90c4; }
+    .nf-grid a:hover { border-color: #4a90c4; transform: translateY(-1px); }
+    @media (max-width: 820px) { .nf { grid-template-columns: 1fr; } .nf-art { order: -1; max-width: 360px; margin: 0 auto; width: 100%; } .nf-btn { flex: 1 1 100%; } }
   </style>
 </head>
 <body>
 <!--@include nav-->
-<main class="nf">
-  <h1>We couldn't find that page</h1>
-  <p>Head back to the homepage, or call us at (954) 559-1847.</p>
-  <a href="/">Back to homepage</a>
+
+<main>
+  <section class="nf" aria-labelledby="nf-title">
+    <div>
+      <p class="nf-code" data-es="Error 404 · Página no encontrada">Error 404 · Page not found</p>
+      <h1 id="nf-title" data-es="Esta página se voló del techo.">This page blew off the roof.</h1>
+      <p class="nf-lead" data-es="Revisamos cada viga y no la encontramos. Puede que la dirección tenga un error o que la página se haya mudado. Estas son las mejores pistas:">We checked every rafter and could not find it. The link may have a typo, or the page has moved. Here is our best lead:</p>
+
+      <div class="nf-report" role="status">
+        <p class="nf-report-title" data-es="Reporte de inspección">Inspection report</p>
+        <dl>
+          <dt data-es="Dirección">Requested</dt><dd id="nf-path">/</dd>
+          <dt data-es="Estado">Status</dt><dd data-es="404, falta una teja">404, missing shingle</dd>
+          <dt data-es="Lo más parecido">Closest match</dt><dd id="nf-match"><a href="/" data-es="Página principal">Homepage</a></dd>
+          <dt data-es="Arreglo">Fix</dt><dd data-es="Llame al (954) 559-1847, contestamos nosotros">Call (954) 559-1847, a roofer picks up</dd>
+        </dl>
+      </div>
+
+      <div class="nf-actions">
+        <a class="nf-btn is-primary" id="nf-go" href="/" data-es="Llévenme ahí">Take me there</a>
+        <a class="nf-btn" href="tel:+19545591847" data-es="Llame al (954) 559-1847">Call (954) 559-1847</a>
+      </div>
+    </div>
+
+    <div class="nf-art" aria-hidden="true">
+      <svg class="nf-house" viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="210" cy="318" rx="190" ry="12" fill="#11283f" opacity=".08"/>
+        <rect x="78" y="160" width="264" height="150" rx="4" fill="#f7f7f7" stroke="#11283f" stroke-width="4"/>
+        <rect x="186" y="226" width="48" height="84" rx="3" fill="#4a90c4"/>
+        <rect x="108" y="196" width="50" height="42" rx="3" fill="#fff" stroke="#11283f" stroke-width="3"/>
+        <rect x="262" y="196" width="50" height="42" rx="3" fill="#fff" stroke="#11283f" stroke-width="3"/>
+        <path d="M44 172 L210 52 L376 172" fill="#4a90c4" stroke="#11283f" stroke-width="5" stroke-linejoin="round"/>
+        <g stroke="#11283f" stroke-opacity=".35" stroke-width="2">
+          <path d="M96 134 L324 134"/><path d="M128 111 L292 111"/><path d="M160 88 L260 88"/><path d="M70 156 L350 156"/>
+        </g>
+        <!-- the gap where the shingle was -->
+        <path d="M224 112 L254 112 L262 133 L232 133 Z" fill="#11283f"/>
+        <text x="243" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#fff">?</text>
+        <path class="nf-shingle" d="M224 112 L254 112 L262 133 L232 133 Z" fill="#4a90c4" stroke="#11283f" stroke-width="2.5"/>
+        <text x="210" y="30" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" font-weight="800" fill="#11283f" letter-spacing="2">404</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="nf-more" aria-labelledby="nf-more-title">
+    <h2 id="nf-more-title" data-es="O empiece por aquí">Or start here</h2>
+    <ul class="nf-grid" id="nf-grid"></ul>
+  </section>
 </main>
+
+<!--@include footer-->
+
+<script id="nf-es" type="text/plain" data-src="/assets/js/es.js"></script>
+<script id="nf-data" type="application/json"><!--@page-index--></script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('nf-data').textContent);
+  var path = decodeURIComponent(location.pathname).toLowerCase().replace(/\/+$/, '') || '/';
+  var es = document.documentElement.lang === 'es';
+  var pages = es ? data.es : data.en;
+  document.getElementById('nf-path').textContent = path;
+
+  // Score every page against the words in the broken address; a small edit-distance check
+  // catches typos like /roof-repiar or /tile-rofing.
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+  var words = path.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^\/es/, '').split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !/^(html|php|www|page|pages)$/.test(w); });
+  var best = null, bestScore = 0;
+  pages.forEach(function (p) {
+    var slug = p.path.replace(/^\/(es\/?)?/, '');
+    if (!slug) return;
+    var label = p.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var parts = slug.split('-').concat(label.split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; })), score = 0;
+    words.forEach(function (w) {
+      parts.forEach(function (s) {
+        if (s === w) score += 3;
+        else if (s.length > 3 && (s.indexOf(w) === 0 || w.indexOf(s) === 0)) score += 2;
+        else if (s.length > 3 && lev(s, w) <= (s.length > 6 ? 2 : 1)) score += 2;
+      });
+    });
+    score -= lev(slug, path.replace(/^\/(es\/)?/, '').slice(0, 40)) / 40;
+    if (score > bestScore) { bestScore = score; best = p; }
+  });
+  var home = es ? '/es' : '/';
+  var target = bestScore >= 2 ? best : { path: home, label: es ? 'Página principal' : 'Homepage' };
+  var m = document.getElementById('nf-match');
+  m.innerHTML = '';
+  var a = document.createElement('a'); a.href = target.path; a.textContent = target.label + ' (' + target.path + ')';
+  m.appendChild(a);
+  document.getElementById('nf-go').href = target.path;
+
+  var grid = document.getElementById('nf-grid');
+  data.top.forEach(function (slug) {
+    var p = pages.filter(function (x) { return x.path.replace(/^\/es/, '') === slug || (slug === '/' && x.path === home); })[0];
+    if (!p) return;
+    var li = document.createElement('li'), l = document.createElement('a');
+    l.href = p.path; l.textContent = p.label; li.appendChild(l); grid.appendChild(li);
+  });
+
+  if (es) {
+    document.title = 'Página no encontrada | Rockstar Roofing';
+    document.querySelectorAll('[data-es]').forEach(function (el) { el.textContent = el.getAttribute('data-es'); });
+    var s = document.createElement('script'); s.src = document.getElementById('nf-es').getAttribute('data-src'); document.body.appendChild(s);
+  }
+})();
+</script>
 <script src="/assets/js/nav.js" defer></script>
 </body>
 </html>
